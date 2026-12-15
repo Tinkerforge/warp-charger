@@ -1,0 +1,63 @@
+2026-12-15: 2.14.0 (36e7147d)
+- "Support anfordern"-Button hinzugefügt
+- Messwerte aller Stromzähler zur "WARP Charger"-Modbus-TCP-Registertabelle hinzugefügt (Register 30000 ff.)
+- Unterstützung für weitere Modbus-TCP-Zähler hinzugefügt: SolarEdge-Wechselrichter, EcoFlow PowerOcean [Plus] / OCEAN 2 / Stream [AC] 5000-Wechselrichter, Phoenix Contact EMpro-Stromzähler
+- Unterstützung für weitere Modbus-TCP-Batteriespeicher hinzugefügt: SolarEdge-Wechselrichter
+- Lesen von Modbus TCP/SunSpec-Registersätzen optimiert
+- Modbus TCP: Alpha ESS/Hailei-Netzanschluss-Leistungsfaktoren und -ströme repariert
+- Modbus TCP: Carlo Gavazzi EM210-Netzfrequenz repariert
+- Modbus TCP: Carlo Gavazzi EM270, EM280-Wirkleistungssummen, -Leistungsfaktoren und -CT1-L3-Blindleistungen repariert
+- Modbus TCP: Carlo Gavazzi EM24-DIN-Leistungsfaktoren repariert
+- Modbus TCP: Chint Power-Blindleistungssumme repariert
+- Modbus TCP: Duplizierten Deye-PV-Energiewert vom virtuellen Zähler "Wechselrichter" entfernt
+- Modbus TCP: Fox ESS H3 Pro, Smart-Netzströme und -Leistungsfaktoren hinzugefügt
+- Modbus TCP: Behoben, dass Fronius Verto (nicht-Plus) als Plus detektiert wurde
+- Modbus TCP: Sichergestellt, dass Fronius-SunSpec-Modus nach Wiederverbindung neu detektiert wird
+- Modbus TCP: GoodWe-Netzphasenleistungen, -ströme und -energien repariert
+- Modbus TCP: Growatt-Wechselrichter-Leistungsfaktoren repariert
+- Modbus TCP: Growatt-Netzanschluss-Leistungsfaktoren entfernt
+- Modbus TCP: Huawei SmartLogger-Netz-Import/Export-Energie repariert
+- Modbus TCP: Huawei SUN2000-Netzspannungen repariert
+- Modbus TCP: Janitza-Leistungsfaktoren repariert
+- Modbus TCP: Kostal Plenticore G3-Batteriesteuerung repariert
+- Modbus TCP: Kostal Plenticore G3-Batteriesteuerungs-Timeout hinzugefügt
+- Modbus TCP: Kostal Smart Energy Meter-Stromrichtung repariert
+- Modbus TCP: Sichergestellt, dass Notwendigkeit für Kostal-spezifische Workarounds nach Wiederverbindung neu detektiert wird
+- Modbus TCP: SDM630 TCP-Leistungsfaktoren repariert
+- Modbus TCP: Energiewerte des einphasigen Modus des Shelly Pro (3)EM repariert
+- Modbus TCP: Solis-Wechselrichter-Temperatur repariert
+- Modbus TCP: Sungrow-Wechselrichter-Leistungsfaktoren repariert
+- Modbus TCP: VARTA Element/Flex-Batteriekapazität hinzugefügt
+- Modbus TCP: VARTA Element/Flex-Netzfrequenz repariert
+- Sichergestellt, dass EEBUS-LPC-Limits sofort nach Neustart angewandt werden
+- Fernzugriff: Sichergestellt, dass angezeigte Konfiguration sofort aktualisiert wird, wenn Gerät auf dem Server gelöscht wird
+- Batteriesteuerung: Hinzugefügt, dass Register/Coils in benutzerdefinierten Registertabellen kopiert werden können
+- Sichergestellt, dass vom Ladetracker reparierter Ladevorgang sofort angezeigt wird
+- Nutzlose Längenbeschränkung der Nutzerpasswörter entfernt
+- Behoben, dass Phasenumschaltung des Lastmanagers zu konservativ war
+- Standardlademodus entfernt: Lademodus des Lastmanagers wird jetzt immer gespeichert
+- Behoben, dass das Lastmanagement alle Ladevorgänge gestoppt hat, wenn eine Wallbox während eines Ladevorgangs nicht mehr erreicht werden kann
+- Firmware des PLC-Modems aktualisiert
+- ISO 15118: Kompatibilität mit BMW iX2- und anderen Modellen mit Delta Electronics OBC verbessert, indem AVLN-Disconnect behandelt wird
+- ISO 15118: Kompatibilität mit langsamen Fahrzeugen verbessert, indem Standardverzögerung vor Wechsel auf normales Laden ohne ISO 15118 zurück auf 60 Sekunden gesetzt wurde
+- ISO 15118: Behoben, dass Ladevorgänge blockiert wurden, nachdem ISO 15118 deaktiviert wurde
+- ISO 15118: Unterstützung von Autocharge über OCPP hinzugefügt
+- Zentrale Verwaltung: Behoben, dass Zeit zwischen Anstecken des Fahrzeugs und Autorisierung zur Ladedauer gezählt wurde
+- Zentrale Verwaltung: Behandlung geänderter Wallbox-UID (z.B. durch Hardwarewechsel) repariert
+- Zentrale Verwaltung: Behoben, dass Ladevorgang nach Autorisierung, Deautorisierung und erneuter Autorisierung als anderer Nutzer dem falschen Nutzer zugeordnet wurde
+- Zentrale Verwaltung: Versand des monatlichen Ladelogs blockiert, während Ladevorgang läuft, der im alten Monat gestartet wurde
+- Zentrale Verwaltung: Aufgezeichnete Ladedauer nach Neustart repariert
+- Versand des monatlichen Ladelogs erlaubt, wenn laufender Ladevorgang im neuen Monat gestartet wurde
+- Sichergestellt, dass Nutzer-Ladefreigabe deaktiviert wird, wenn der letzte Nutzer gelöscht wird
+- Behoben, dass "Lademodus anfordern"-Automatisierungsaktion nicht aktiviert wurde
+- Doppelte Eingaben auf Tabellen verhindert
+- Validierung von Cross-Signed-TLS-Zertifikaten repariert
+- Anzeige des laufenden Ladevorgangs nach Neustart repariert
+- Robustheit und Geschwindigkeit der MQTT-Discovery verbessert
+- Robustheit des Modbus-TCP-Servers und -Clients verbessert
+- Robustheit des Fernzugriffs verbessert
+- Zeitzonendatenbank aktualisiert
+- Sichergestellt, dass Konfiguration der Displaybeleuchtung des Iskra WM3M4(C)-Zählers gespeichert wird
+- Anzeige der aktuellen Stufe des Zurücksetzens über den Fronttaster hinzugefügt
+- Kurze Wartezeit nach Abziehen des Fahrzeugs vor Test des DC-Fehlerstrom-Schutzmoduls hinzugefügt (durch Update auf Ladecontroller-Firmware 2.2.28)
+- LED-Animationsfehler behoben (durch Update auf Ladecontroller-Firmware 2.2.28)

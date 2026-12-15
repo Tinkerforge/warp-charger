@@ -1,0 +1,63 @@
+2026-12-15: 2.14.0 (36e7147d)
+- Add "request support" button
+- Add all energy meters to "WARP Charger" Modbus TCP register set (Registers 30000+)
+- Add Modbus TCP meter support: SolarEdge inverter, EcoFlow PowerOcean [Plus] / OCEAN 2 / Stream [AC] 5000 inverter, Phoenix Contact EMpro energy meter
+- Add Modbus TCP battery support: SolarEdge inverter
+- Optimize reading Modbus TCP/SunSpec register sets
+- Modbus TCP: Fix Alpha ESS/Hailei grid power factors and currents
+- Modbus TCP: Fix Carlo Gavazzi EM210 frequency
+- Modbus TCP: Fix Carlo Gavazzi EM270, EM280 active power sum, power factor and CT1 L3 reactive power
+- Modbus TCP: Fix Carlo Gavazzi EM24-DIN power factor
+- Modbus TCP: Fix Chint Power reactive power sum
+- Modbus TCP: Remove duplicated Deye PV energy value from inverter virtual meter
+- Modbus TCP: Add Fox ESS H3 Pro, Smart grid current and power factor
+- Modbus TCP: Fix Fronius Verto (non-Plus) model being detected as Plus
+- Modbus TCP: Re-detect Fronius SunSpec mode after reconnect
+- Modbus TCP: Fix GoodWe grid phase powers, currents and meter energies
+- Modbus TCP: Fix Growatt inverter power factor
+- Modbus TCP: Remove Growatt grid power factor
+- Modbus TCP: Fix Huawei SmartLogger grid import/export energy
+- Modbus TCP: Fix Huawei SUN2000 grid line voltages
+- Modbus TCP: Fix Janitza power factor
+- Modbus TCP: Fix Kostal Plenticore G3 battery control
+- Modbus TCP: Add Kostal Plenticore G3 control timeout configuration
+- Modbus TCP: Fix Kostal Smart Energy Meter current direction
+- Modbus TCP: Re-check for Kostal device quirks after reconnect
+- Modbus TCP: Fix SDM630 TCP power factor
+- Modbus TCP: Fix Shelly Pro (3)EM monophase energy values
+- Modbus TCP: Fix Solis inverter temperature
+- Modbus TCP: Fix Sungrow inverter power factor
+- Modbus TCP: Add VARTA Element/Flex battery capacity
+- Modbus TCP: Fix VARTA Element/Flex grid frequency
+- Immediately apply EEBUS LPC limits after boot-up
+- Remote Access: Immediately update shown config when device is removed on server
+- Battery control: Support copying registers/coils in custom tables
+- Fix last charges not showing a repaired charge entry without reboot
+- Remove useless length limit for user passwords
+- Fix charge manager's phase switch being too conservative
+- Remove default charge mode: Charge manager's charge mode is now always persisted
+- Fix charge manager stopping every charger if one charger becomes unreachable while charging
+- Update PLC modem firmware
+- ISO 15118: Improve compatibility with BMW iX2 models (and others with Delta Electronics OBC) by handling AVLN disconnect
+- ISO 15118: Improve compatibility with slow EVs by resetting default delay before switching to IEC 61851 charging back to 60 seconds
+- ISO 15118: Fix charging being blocked after disabling ISO 15118
+- ISO 15118: Support autocharge via OCPP
+- Central management: Fix time between vehicle plug-in and authorization being counted towards charge duration
+- Central management: Fix handling of changed charger UID (e.g. after hardware replacement)
+- Central management: Fix charge being assigned to wrong user when authorizing, deauthorizing and reauthorizing as another user
+- Central management: Don't allow monthly charge log upload if a charge that was started in old month is still in progress on any managed charger
+- Central management: Fix tracked charge duration after reboot
+- Allow monthly charge log upload when active charge was started in new month
+- Don't require user authorization when last user is removed
+- Fix request charge mode automation action not being enabled
+- Prevent duplicated table edit actions
+- Fix validation of cross-signed TLS certificates
+- Fix display of ongoing charge after reboot
+- Improve MQTT discovery robustness and responsiveness
+- Improve robustness of Modbus TCP server and client implementation
+- Improve remote access robustness
+- Update timezone database
+- Fix persisting Iskra WM3M4(C) backlight configuration
+- Show currently running stage on LED when executing reset via front button
+- Add short delay before testing DC fault protector after vehicle unplug (through EVSE 2.0 Bricklet firmware 2.2.28)
+- Fix LED animation glitch (through EVSE 2.0 Bricklet firmware 2.2.28)
