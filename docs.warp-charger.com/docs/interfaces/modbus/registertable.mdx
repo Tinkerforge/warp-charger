@@ -24,7 +24,7 @@ ausgelesen werden. Eine Steuerung der Wallbox ist über die *Holding
 Registers* und *Coils* möglich.
 
 ### Input Registers (Funktionscodes: Lesen: 4)
-{/*LAST_COMMIT_ID=50c32b3d85dce8613b87adee99a216d8fca3cc5e*/}
+{/*LAST_COMMIT_ID=8022245e6e7f6bd6f3ad779048272a33c6f4205f*/}
 {/*
   Don't edit this table.
   Update https://github.com/Tinkerforge/esp32-firmware/blob/master/software/web/src/modules/modbus_tcp/translation_de.tsx
@@ -47,7 +47,7 @@ Registers* und *Coils* möglich.
         <td>Version der Registertabelle</td>
         <td>uint32</td>
         <td>---</td>
-        <td>Aktuelle Version: 5</td>
+        <td>Aktuelle Version: 6</td>
     </tr>
     <tr>
         <td>2</td>
@@ -237,7 +237,7 @@ Registers* und *Coils* möglich.
         <td>weitere Stromzähler-Werte</td>
         <td>float32 (85x)</td>
         <td>all_values</td>
-        <td>Siehe <a href="/de/docs/interfaces/mqtt_http/api_reference/meter/#meter_all_values_any">API-Dokumentation</a></td>
+        <td><strong>Veraltet. Stattdessen die Input- und Holding-Register 30000 ff. nutzen.</strong> Siehe <a href="/de/docs/interfaces/mqtt_http/api_reference/meter/#meter_all_values_any">API-Dokumentation</a></td>
     </tr>
     <tr>
         <td>3100</td>
@@ -302,6 +302,22 @@ Registers* und *Coils* möglich.
             Kann zur Kompatibilität mit Systemen, die nur Zahltypen lesen können, beispielsweise Loxone genutzt werden.
             Aktuell verbreitete NFC-Tags benutzen IDs mit einer Länge von 4, 7 oder (bei Tag Typ 5) 8 Byte.
             Die Register 4020 bis einschließlich 4023 können also als uint64 interpretiert werden.</td>
+    </tr>
+    <tr>
+        <td>30000 bis 30999</td>
+        <td>Meter-Value-IDs des ersten Stromzählers (Index 0)</td>
+        <td>uint32 (500x)</td>
+        <td>---</td>
+        <td>Die Meter-Value-IDs geben an, wie die Zählerwerte auf den <strong>Holding</strong>-Registern 30000 bis 30999 zu interpretieren sind.
+            Siehe <a href="/de/docs/interfaces/mqtt_http/api_reference/meters/#meters_X_value_ids_any">API-Dokumentation</a>
+            Weitere konfigurierte Stromzähler folgen jeweils in Blöcken zu 1000 Registern.</td>
+    </tr>
+    <tr>
+        <td>31000 bis 30999</td>
+        <td>Meter-Value-IDs des zweiten Stromzählers (Index 1)</td>
+        <td>uint32 (500x)</td>
+        <td>---</td>
+        <td>Weitere konfigurierte Stromzähler folgen jeweils in Blöcken zu 1000 Registern.</td>
     </tr>
 </tbody>
 </table>
@@ -458,6 +474,23 @@ Registers* und *Coils* möglich.
         <td>uint8 (4x)</td>
         <td>nfc</td>
         <td>Siehe Beschreibung der Holding Register 4000 bis 4009.</td>
+    </tr>
+    <tr>
+        <td>30000 bis 30999</td>
+        <td>Zählerwerte des ersten Stromzählers (Index 0)</td>
+        <td>float (500x)</td>
+        <td>---</td>
+        <td>Die Meter-Value-IDs (auf den <strong>Input</strong>-Registern 30000 bis 30999) geben an, wie diese Zählerwerte zu interpretieren sind.
+        Siehe <a href="/de/docs/interfaces/mqtt_http/api_reference/meters/#meters_X_value_ids_any">API-Dokumentation</a>
+        Falls dieser Zähler ein API-Zähler ist, können die Holding-Register mit neuen Zählerwerten geschrieben werden.
+        Weitere konfigurierte Stromzähler folgen in Blöcken zu je 1000 Registern.</td>
+    </tr>
+    <tr>
+        <td>31000 bis 30999</td>
+        <td>Zählerwerte des zweiten Stromzählers (Index 1)</td>
+        <td>float (500x)</td>
+        <td>---</td>
+        <td>Weitere konfigurierte Stromzähler folgen in Blöcken zu je 1000 Registern.</td>
     </tr>
 </tbody>
 </table>

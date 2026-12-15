@@ -21,7 +21,7 @@ Which features the charger offers can be read via *Discrete Inputs*.
 Control of the charger is possible via the *Holding Registers* and *Coils*.
 
 ### Input Registers (Function codes: Read: 4)
-{/*LAST_COMMIT_ID=50c32b3d85dce8613b87adee99a216d8fca3cc5e*/}
+{/*LAST_COMMIT_ID=8022245e6e7f6bd6f3ad779048272a33c6f4205f*/}
 {/*
   Don't edit this table.
   Update https://github.com/Tinkerforge/esp32-firmware/blob/master/software/web/src/modules/modbus_tcp/translation_de.tsx
@@ -44,7 +44,7 @@ Control of the charger is possible via the *Holding Registers* and *Coils*.
         <td>Register table version</td>
         <td>uint32</td>
         <td>---</td>
-        <td>Current version: 5</td>
+        <td>Current version: 6</td>
     </tr>
     <tr>
         <td>2</td>
@@ -233,7 +233,7 @@ Control of the charger is possible via the *Holding Registers* and *Coils*.
         <td>Additional meter values</td>
         <td>float32 (85x)</td>
         <td>all_values</td>
-        <td>See <a href="/en/docs/interfaces/mqtt_http/api_reference/meter/#meter_all_values_any">API documentation</a></td>
+        <td><strong>Deprecated. Use Input and Holding registers starting at 30000 instead.</strong> See <a href="/en/docs/interfaces/mqtt_http/api_reference/meter/#meter_all_values_any">API documentation</a></td>
     </tr>
     <tr>
         <td>3100</td>
@@ -298,6 +298,22 @@ Control of the charger is possible via the *Holding Registers* and *Coils*.
             Can be used to be compatible with systems that are only able to read integer types, for example Loxone.
             Currently used NFC tags use IDs of length 4, 7 or (Tag type 5) 8 bytes.
             Thus the registers 4020 up to and including 4023 can be interpreted as uint64.</td>
+    </tr>
+    <tr>
+        <td>30000 to 30999</td>
+        <td>Meter value IDs of the first energy meter (index 0)</td>
+        <td>uint32 (500x)</td>
+        <td>---</td>
+        <td>Meter value IDs indicate how to interpret the meter values readable on <strong>holding</strong> registers 30000 to 30999.
+            See <a href="/en/docs/interfaces/mqtt_http/api_reference/meters/#meters_X_value_ids_any">API documentation</a>
+            Further configured energy meters follow in blocks of 1000 registers each.</td>
+    </tr>
+    <tr>
+        <td>31000 to 30999</td>
+        <td>Meter value IDs of the second energy meter (index 1)</td>
+        <td>uint32 (500x)</td>
+        <td>---</td>
+        <td>Further configured energy meters follow in blocks of 1000 registers each.</td>
     </tr>
 </tbody>
 </table>
@@ -453,6 +469,23 @@ Control of the charger is possible via the *Holding Registers* and *Coils*.
         <td>uint8 (4x)</td>
         <td>nfc</td>
         <td>See description of holding registers 4000 to 4009.</td>
+    </tr>
+    <tr>
+        <td>30000 to 30999</td>
+        <td>Meter values of the first energy meter (index 0)</td>
+        <td>float (500x)</td>
+        <td>---</td>
+        <td>The Meter value IDs (readable on the <strong>input</strong> registers 30000 to 30999) indicate how to interpret these values.
+        See <a href="/en/docs/interfaces/mqtt_http/api_reference/meters/#meters_X_value_ids_any">API documentation</a>
+        If this is an API meter, new meter values can be written to these holding registers.
+        Further configured energy meters follow in blocks of 1000 registers each.</td>
+    </tr>
+    <tr>
+        <td>31000 to 30999</td>
+        <td>Meter values of the second energy meter (index 1)</td>
+        <td>float (500x)</td>
+        <td>---</td>
+        <td>Further configured energy meters follow in blocks of 1000 registers each.</td>
     </tr>
 </tbody>
 </table>
