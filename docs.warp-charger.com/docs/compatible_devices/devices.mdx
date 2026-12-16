@@ -2,8 +2,8 @@
 sidebar_position: 3
 ---
 
-import { SortableDataTable, SortableDataButton } from "@site/src/components/SortableDataTable";
-import { columns, devices, moduleTests, manufacturer_to_bubbles } from "./devices.table";
+import { SortableDataTable } from "@site/src/components/SortableDataTable";
+import { columns, devices, manufacturer_to_bubbles } from "./devices.table";
 
 # Geräte
 
@@ -25,7 +25,8 @@ In grün dargestellt sind die unterstützten Messorte. Mögliche Messorte sind: 
 
 <table>
 <tr><td><div class="device available">Messort</div></td><td>Generell vom Gerät unterstützt. Entsprechende Hardware muss aber verbaut sein.</td></tr>
-<tr><td><div class="device maybe">Messort</div></td><td>Diese Information liegt uns nicht vor. Solltest du Informationen hierzu besitzen, schicke uns doch eine Email an [info@tinkerforge.com](mailto:info@tinkerforge.com). Wir tragen diese Information dann nach.</td></tr>
+<tr><td><div class="device optional">Messort</div></td><td>Nur bei bestimmten Modellen oder Konfigurationen verfügbar. Details stehen im Abschnitt zum Hersteller.</td></tr>
+<tr><td><div class="device maybe">Messort</div></td><td>Die Unterstützung dieses Messorts ist noch nicht bestätigt. Hinweise können per E-Mail an [info@tinkerforge.com](mailto:info@tinkerforge.com) gesendet werden.</td></tr>
 </table>
 
 
@@ -36,29 +37,24 @@ In blau dargestellt sind die unterstützten Features. Mögliche Features sind: [
 
 
 :::note
- Batteriesteuerung:
- Wir bieten die Möglichkeit Speicher mittels Modbus/TCP zu steuern. Zur Zeit werden nur wenige Geräte direkt unterstützt. Wir arbeiten daran mehr Geräte zu unterstützen. Es besteht aber die Möglichkeit eigene Modbus/TCP Registerbefehle anzulegen.
+ Der Messort **Speicher** zeigt an, dass sich Messwerte auslesen lassen. **BS** bedeutet, dass WARP den Speicher über ein Modbus/TCP-Profil oder über SunSpec steuern kann. Die unterstützten Betriebsarten hängen vom Gerät ab. Für weitere Speicher lassen sich [eigene Registertabellen](/docs/compatible_devices/batteries) anlegen.
 :::
 
 <table>
 <tr><td><div class="application available">Feature</div></td><td>Das Feature wird generell vom Gerät unterstützt. Entsprechende Hardware muss aber verbaut sein.</td></tr>
-<tr><td><div class="application maybe">Feature</div></td><td>Diese Information liegt uns nicht vor. Solltest du Informationen hierzu besitzen, schicke uns doch eine Email an [info@tinkerforge.com](mailto:info@tinkerforge.com). Wir tragen diese Information dann nach.</td></tr>
+<tr><td><div class="application optional">Feature</div></td><td>Nur bei bestimmten Modellen oder Konfigurationen verfügbar. Details stehen im Abschnitt zum Hersteller.</td></tr>
+<tr><td><div class="application maybe">Feature</div></td><td>Die Unterstützung dieses Features ist noch nicht bestätigt. Hinweise können per E-Mail an [info@tinkerforge.com](mailto:info@tinkerforge.com) gesendet werden.</td></tr>
 </table>
 
 :::note
 
 Verschiedene oder auch neue Firmwareversionen seitens der Hersteller führen dazu,
 dass sich manchmal Geräte-Schnittstellen ändern.
-Solltest du Probleme mit einem der aufgeführten Geräte haben, oder aber
-die Unterstützung eines Geräts wünschen, dann schreibe uns im Forum auf
-[Tinkerunity](https://www.tinkerunity.org/forum/13-warp-charger/).
+Probleme mit aufgeführten Geräten und Wünsche zur Unterstützung weiterer Geräte können im Forum auf
+[Tinkerunity](https://www.tinkerunity.org/forum/13-warp-charger/) gemeldet werden.
 
-Wenn du ein Gerät besitzt, das du getestet hast und dieses noch nicht
-in der Liste aufgeführt ist, schicke uns doch eine Email an
-[info@tinkerforge.com](mailto:info@tinkerforge.com) damit wir die
-Liste erweitern können. Solltest du eine eigene Modbus/TCP
-Registertabelle definiert haben, schicke uns diese gerne zu, damit wir
-diese hinterlegen können.
+Testergebnisse zu bisher nicht aufgeführten Geräten und selbst erstellte Modbus/TCP-Registertabellen können per E-Mail an
+[info@tinkerforge.com](mailto:info@tinkerforge.com) gesendet werden, damit die Geräteliste und die verfügbaren Registertabellen ergänzt werden können.
 
 :::
 
@@ -111,33 +107,34 @@ Es steht nur der Messwert für die Erzeugung (PV) bereit.
 
 ## Carlo Gavazzi
 
-### EM24 (Ethernet) Modbus/TCP Stromzähler
-{manufacturer_to_bubbles("Carlo Gavazzi")}
-Carlo Gavazzi Stromzähler mit Modbus/TCP (über Ethernet) Schnittstelle können direkt ausgelesen werden.
-Folgende Stromzähler können direkt per Ethernet ausgelesen werden:
- * EM24 in der Ausführung mit Ethernet (EM24-DIN, EM24-E1)
+Es können mehrere Stromzähler angelegt werden. Jedem Zähler wird entsprechend dem Einbauort ein Messort zugeordnet.
 
-Ein Stromzähler kann immer genau nur einem Messort zugeordnet werden. Der Messort ist abhängig vom Montageort des Stromzählers. Es können mehrere Stromzähler dieses Typs angelegt werden.
-Um die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) nutzen zu können, muss der Stromzähler am Netzanschluss verbaut sein.
+### Dreiphasige Stromzähler
+{manufacturer_to_bubbles("Carlo Gavazzi", "EM24, EM210, EM270, EM280, EM300, EM330, EM340, EM530, EM540, EM580, ET300, ET330, ET340")}
 
-### EM-Serie und ET-Serie Modbus/RTU Stromzähler
-{manufacturer_to_bubbles("Carlo Gavazzi")}
- 
-Folgende Stromzähler sind RS485 bzw. Modbus/RTU Stromzähler, so dass ein [Modbus/RTU Wandler](/docs/compatible_devices/interfaces/#modbusrtu-wandler) erforderlich ist:
- * EM100 / EM111 / EM112
- * ET100 / ET111 / ET112
+Am Netzanschluss liefern die dreiphasigen Zähler die Gesamtwirkleistung für PVÜ und die Phasenströme für dLM.
+Der EM24 mit Ethernet-Anschluss (EM24-DIN, EM24-E1) kann direkt über Modbus/TCP ausgelesen werden.
+Für die folgenden RS485-Zähler wird ein [Modbus/RTU-Wandler](/docs/compatible_devices/interfaces#modbusrtu-wandler) benötigt:
+
  * EM210
  * EM270
  * EM280
  * EM300 / EM330 / EM340
  * ET300 / ET330 / ET340
- * EM510 / EM511
  * EM530
  * EM540
  * EM580
 
-Ein Stromzähler kann immer genau nur einem Messort zugeordnet werden. Der Messort ist abhängig vom Montageort des Stromzählers. Es können mehrere Stromzähler dieses Typs angelegt werden.
-Um die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) nutzen zu können, muss der Stromzähler am Netzanschluss verbaut sein.
+### Einphasige Stromzähler
+{manufacturer_to_bubbles("Carlo Gavazzi", "EM100, EM111, EM112, EM510, EM511, ET100, ET111, ET112")}
+
+Die folgenden RS485-Zähler werden über einen [Modbus/RTU-Wandler](/docs/compatible_devices/interfaces#modbusrtu-wandler) ausgelesen:
+
+ * EM100 / EM111 / EM112
+ * EM510 / EM511
+ * ET100 / ET111 / ET112
+
+An einem einphasigen Netzanschluss ist PVÜ möglich. Für dreiphasiges dLM sind diese Zähler ungeeignet, da sie jeweils nur eine Phase messen.
 
 ## CHINT Power
 
@@ -162,8 +159,8 @@ Chisage ESS-Hybrid-Wechselrichter werden unterstützt. Getestet wurde die Implem
 
 Deye Hybrid-Wechselrichter der SUN Serie (Nieder- und Hochspannung) unterstützen Modbus/RTU.
 Mit einem Umsetzer von Modbus/RTU auf Ethernet kann auf diese auch mittels Modbus/TCP zugegriffen werden. Siehe [Modbus/RTU Wandler](/compatible_devices/interfaces.md#modbusrtu-wandler).
-Die ausgelesenen Werte für "Netz" beziehen sich auf den Netzanschluss des Wechselrichters. Der über diesen Anschluss geführte Strom wird gemessen. Das ggf. verbaute Smartmeter (Chint DSU666 etc.)
-kann anscheinend NICHT über die Modbus/TCP Schnittstelle des Wechselrichters ausgelesen werden! Ist nur ein Wechselrichter vorhanden und wird der gesamte Strom über dessen Netzanschluss geführt, kann der Messwert "Netz" für ein [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und ein [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) verwendet werden.
+Der virtuelle Zähler „Netzanschluss“ verwendet die externen Messwerte des Wechselrichters („Grid Side External“): die Phasenströme aus den Registeradressen 613 bis 615 und die Gesamtwirkleistung aus Adresse 619.
+Für PVÜ und dLM müssen diese Werte den gesamten Netzanschluss erfassen.
 
 Die Deye-Unterstützung  wird auch im Forum diskutiert: [Forumpost auf Tinkerunity](https://www.tinkerunity.org/topic/12271-weitere-wechserichter-modbustcp-supporten-deye-hybrid-wechselrichter/).
 
@@ -184,6 +181,7 @@ von Deye.
 Es werden S10 und S20 Hauskraftwerke unterstützt.
 E3DCs Hauskraftwerke unterstützen SunSpec und können somit einfach eingebunden werden. Die aktuellen E3DC Firmware (Stand 28.03.25) liefert aber keine korrekten Werte über SunSpec für den Speicher.
 Daher stellen wir ein spezifisches E3DC Modbus/TCP Profil bereit.
+Neben „PV“ kann der virtuelle Zähler „Zusätzliche Erzeugung“ ausgewählt werden. Er erfasst die Gesamtleistung weiterer Einspeiser und wird ebenfalls dem Messort „PV“ zugeordnet.
 
 Um dieses nutzen zu können müssen im Hauskraftwerk unter "Hauptmenü > Funktionen > Funktion Modbus" folgende Einstellungen vorgenommen werden:
 
@@ -199,8 +197,8 @@ E3DC stellt keine Phasenströme zur Verfügung. Daher ist das Feature [dynamisch
 
 ## Eastron
 
-### SDM630 und SMD72V2
-{manufacturer_to_bubbles("Eastron")}
+### SDM630, SDM630MCT und SDM72V2
+{manufacturer_to_bubbles("Eastron", "SDM630 (V2, V3)")}
 
 Eastron Stromzähler mit RS485 (Modbus/RTU) Schnittstelle können direkt am WARP Energy Manager angeschlossen und von diesem ausgelesen werden.
 Bei den Typen SDM630 und SDM72V2 wird der Strom über den Zähler geführt. Diese Zähler werden also direkt in die Leitungen eingebaut.
@@ -210,6 +208,30 @@ werden nur die Wandler um die Leitungen gelegt. Durch die Wahl der entsprechend 
 
 Ein Stromzähler kann immer genau nur einem Messort zugeordnet werden. Der Messort ist abhängig vom Montageort des Stromzählers. Es kann nur ein Stromzähler dieses Typs angelegt werden, da die RS485 (Modbus/RTU) Schnittstelle
 des WARP Energy Managers nur einen Stromzähler unterstützt. Um die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) nutzen zu können, muss der Stromzähler am Netzanschluss verbaut sein.
+
+### SDM630 TCP
+{manufacturer_to_bubbles("Eastron", "SDM630 TCP")}
+
+Der SDM630 TCP kann über Modbus/TCP direkt im Netzwerk ausgelesen werden. Am Netzanschluss liefert er die Gesamtwirkleistung für PVÜ und die Phasenströme für dLM.
+
+### SDM72DM
+{manufacturer_to_bubbles("Eastron", "SDM72DM (SDM72)")}
+
+Der WARP Energy Manager liest beim älteren SDM72DM die Gesamtwirkleistung aus. Damit ist am Netzanschluss PVÜ möglich. Anders als beim SDM72DMV2 fehlen die Phasenströme für dLM.
+
+## EcoFlow
+
+### PowerOcean, PowerOcean Plus und OCEAN 2
+{manufacturer_to_bubbles("EcoFlow", "PowerOcean, PowerOcean Plus, OCEAN 2")}
+
+In der Klasse Modbus/TCP wird die Registertabelle „EcoFlow PowerOcean [Plus] / OCEAN 2“ ausgewählt. Die voreingestellte Geräteadresse ist 1.
+Mit einem Zähler am Netzanschluss ist PVÜ möglich. Das Netzprofil liefert zwar die Stromstärke je Phase, aber keine Richtung für Bezug und Einspeisung. Deshalb ist damit kein dLM möglich.
+
+### STREAM 5000 und STREAM AC 5000
+{manufacturer_to_bubbles("EcoFlow", "STREAM 5000, STREAM AC 5000")}
+
+Für diese Modelle wird die Modbus/TCP-Registertabelle „EcoFlow STREAM [AC] 5000“ mit der voreingestellten Geräteadresse 1 verwendet.
+Der virtuelle Zähler „Netzanschluss“ liefert die Wirkleistung für PVÜ, aber keine Phasenströme für dLM. Welche weiteren Messwerte verfügbar sind, hängt von den angeschlossenen PV-Modulen und Speichern ab.
 
 ## elgris
 
@@ -230,10 +252,10 @@ Ein Stromzähler kann immer genau nur einem Messort zugeordnet werden. Der Messo
 des WARP Energy Managers nur einen Stromzähler unterstützt. Um die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) nutzen zu können, muss der Stromzähler am Netzanschluss verbaut sein.
 
 ### DSZ16D Stromzähler
-{manufacturer_to_bubbles("Eltako", "DSZ16D")}
+{manufacturer_to_bubbles("Eltako", "DSZ16D, DSZ16DE, DSZ16DZ, DSZ16DZE")}
 
-Der Eltako Stromzähler DSZ16D mit RS485 (Modbus/RTU) Schnittstelle kann sowohl per [Modbus/RTU Wandler](/compatible_devices/interfaces.md#modbusrtu-wandler)
-als auch direkt angeschlossen am WARP Energy Manager ausgelesen werden. Ein Stromzähler kann immer genau nur einem Messort zugeordnet werden. Der Messort ist abhängig vom Montageort des Stromzählers. Es kann nur ein Stromzähler dieses Typs angelegt werden, da die RS485 (Modbus/RTU) Schnittstelle
+Die Modelle DSZ16D, DSZ16DE, DSZ16DZ und DSZ16DZE können per [Modbus/RTU-Wandler](/compatible_devices/interfaces.md#modbusrtu-wandler) mit der Modbus/TCP-Registertabelle „Eltako DSZ16D[ZE]“ ausgelesen werden.
+Ein direkter Anschluss über RS485 am WARP Energy Manager ist ebenfalls möglich. Der Messort ist abhängig vom Montageort des Stromzählers. Es kann nur ein Stromzähler direkt angeschlossen werden, da die RS485 (Modbus/RTU) Schnittstelle
 des WARP Energy Managers nur einen Stromzähler unterstützt. Um die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) nutzen zu können, muss der Stromzähler am Netzanschluss verbaut sein.
 
 ## Fox ESS
@@ -252,15 +274,11 @@ Ein [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dyn
 ### Hybrid Serie H3 Smart, H3 Pro
 {manufacturer_to_bubbles("Fox ESS", "Hybrid Serie H3 Smart, H3 Pro")}
 
-Die mordernen Fox ESS Hybrid wechselrichter scheinen über ihren LAN Anschluss direkt Modbus/TCP bereitzustellen. Ein Wandler ist dann nicht mehr notwendig.
+Wenn der Wechselrichter Modbus/TCP über seinen LAN-Anschluss bereitstellt, ist kein Wandler erforderlich.
 
-Am Wechselrichter muss die Geräte-ID auf 247 eingestellt werden.
-
-Der Stromzähler "Netz" ist nur nutzbar wenn ein externer Hardware-Stromzähler am Netzanschluss installiert wurde und vom Wechselrichter ausgelesen werden kann. Nur in diesem Fall wird das Feature [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) unterstützt.
-Ein [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) scheint mit den Zählerdaten nicht möglich zu sein, da keine Phasenströme geliefert werden. Soll dennoch ein dynamisches Lastmanagement realisiert werden, muss ein zusätzlicher Stromzähler, der Phasenströme bereitstellt, installiert werden.
-
-
-
+Am Wechselrichter muss die Geräte-ID auf 247 eingestellt werden. Je nach Modell wird das Profil „Fox ESS H3 Smart“ oder „Fox ESS H3 Pro“ ausgewählt.
+Liest der Wechselrichter einen externen Zähler am Netzanschluss aus, stehen die Wirkleistung für PVÜ und die Phasenströme für dLM zur Verfügung.
+Bei zwei angeschlossenen Speichern können „Speicher 1“, „Speicher 2“ oder der gemeinsame Zähler „Speicher 1 + 2“ ausgewählt werden.
 
 ## Fronius
 
@@ -348,6 +366,8 @@ Die Einbindung eines Wechselrichters der EH, EM, ES, ET, ESA, GW Serie ist mitte
 Die neusten Wi-Fi/LAN Kit-20 mit aktueller Firmware ermöglichen einen Zugriff mittels Modbus/TCP. Diese Funktion muss aber vorher in der Goodwe APP (SolarGo) freigeschaltet werden.
 Dies funktioniert laut Nutzern unter "Einstellungen"->"Kommunikation Einstellung"->"Andere Einstellungen".
 
+Für den Messort „Last“ bietet das Profil die virtuellen Zähler „Last“ und „Backup-Last“ an. Letzterer erfasst die Verbraucher am Ersatzstromausgang.
+
 Der Stromzähler "Netz" ist nur nutzbar wenn ein externer Hardware-Stromzähler (z.B. GM300) am Netzanschluss installiert wurde und vom Wechselrichter ausgelesen werden kann.
 Nur in diesem Fall werden die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) unterstützt.
 Die Geräteadresse ist typischerweise 247.
@@ -355,7 +375,7 @@ Die Geräteadresse ist typischerweise 247.
 ### BT, SBP, BH-Serie Batterie-Wechselrichter
 {manufacturer_to_bubbles("Goodwe", "BT, SBP, BH-Serie Batterie-Wechselrichter")}
 Die Einbindung eines Wechselrichters der BT, SBP, BH-Serie ist mittels Modbus/TCP über das LAN bzw. WiFi+LAN Modul möglich.
-Es ist uns leider unbekannt ob ein Stromzähler Netz zur Verfügung steht und ob dieser für ein PV-Überschussladen oder dynamisches Lastmanagement genutzt werden kann.
+Das gemeinsame GoodWe-Profil enthält einen virtuellen Zähler „Netzanschluss“ mit Wirkleistung und Phasenströmen. Ob die Serien BT, SBP und BH diese Werte für PVÜ und dLM bereitstellen, ist noch nicht bestätigt.
 Die Geräteadresse ist typischerweise 247.
 
 ## Hailei
@@ -414,9 +434,15 @@ Nur in diesem Fall werden die Features [PV-Überschussladen (PVÜ)](/docs/compat
 
 Der Huawei EMMA-A02 Energiemanager kann mittels Modbus/TCP ausgelesen werden.
 
-Der Stromzähler "Netz" ist nur nutzbar wenn der EMMA am Netzanschluss als Stromzähler installiert wurde.
-Nur in diesem Fall werden die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) unterstützt. Der Stromzähler Speicher ist nur nutzbar im Zusammenspiel mit einer angeschlossenen LUNA2000 Batterie.
+Je nach Installation wird „Netzanschluss (interner Sensor)“ oder „Netzanschluss (externer Sensor)“ ausgewählt. Erfasst der gewählte Sensor den gesamten Netzanschluss, sind PVÜ und dLM möglich. Der Messort „Speicher“ setzt eine angeschlossene LUNA2000-Batterie voraus.
 
+
+## Iskra
+
+### WM3M4 und WM3M4C
+{manufacturer_to_bubbles("Iskra")}
+
+Die Zähler WM3M4 und WM3M4C können direkt über RS485 am WARP Energy Manager angeschlossen werden. Der Messort wird entsprechend dem Einbauort ausgewählt. Am Netzanschluss unterstützen beide Zähler PVÜ und dLM.
 
 ## Janitza
 
@@ -459,23 +485,36 @@ auch die Batteriedaten ausgelesen werden. Batteriewechselrichter, wie der PLENTI
 so wird typischerweise ein Kostal Smart Energy Meter (siehe oben) von den Installateuren verbaut, so dass über diesen dann die Netzdaten abgerufen werden können.
 Kundenhinweis aus Tinkerunity: [Modbus muss im Wechselrichter auf CDAB Bytereihenfolge stehen, wenn man daran nur einen Batteriespeicher und keine PV angeschlossen hat](https://www.tinkerunity.org/topic/13927-entladen-blockieren-ist-defekt/page/2/#findComment-64011).
 
-Kostal Plenticore G3, sowie Plus G2 können auch über die Batteriesteuerung gesteuert werden.
+Für die **Batteriesteuerung** gibt es Modbus/TCP-Profile für den PLENTICORE plus G2 und den PLENTICORE G3. Im Wechselrichter muss unter „Batteriesteuerung“ die Einstellung „Extern über Protokoll (Modbus TCP)“ ausgewählt werden. Beim G3 ist mindestens die Softwareversion 03.05.xxxxx erforderlich.
 
+## Lovato
 
+### DMED341MID7ER
+{manufacturer_to_bubbles("Lovato")}
 
+Der DMED341MID7ER wird über RS485 direkt am WARP Energy Manager ausgelesen. Der Messort wird entsprechend dem Einbauort ausgewählt. Am Netzanschluss liefert der Zähler die Messwerte für PVÜ und dLM.
+
+## Phoenix Contact
+
+### EMpro-Serie
+{manufacturer_to_bubbles("Phoenix Contact")}
+
+Für EMpro-Zähler mit Modbus/TCP erkennt WARP die Registertabellen 1.6.0 und 2.0.1 automatisch. Die voreingestellte Geräteadresse ist 1.
+Der Messort wird entsprechend dem Einbauort ausgewählt. Am Netzanschluss unterstützt der Zähler PVÜ und dLM.
 
 ## Q-Cells
 
 ### Q.HOME Serie
-{manufacturer_to_bubbles("Solax", "Q.HOME Serie")}
+{manufacturer_to_bubbles("Q-Cells", "Q.HOME Serie")}
 
-Q-Cells nutzt Solax Hybridwechselrichter und bietet diese unter dem Produktnamen Q.Home an.
+Für Q.HOME wird die Modbus/TCP-Registertabelle „Q-Cells Hybrid-Wechselrichter (Q.HOME-Serie)“ verwendet. Mit einem angebundenen Netzanschlusszähler sind PVÜ und dLM möglich.
+Für das dLM wird die Stromrichtung auf jeder Phase anhand des gerichteten Leistungsfaktors am Netzanschluss bestimmt.
 Siehe [Solax](/docs/compatible_devices/devices#solax).
 
 ### Q.VOLT Serie
-{manufacturer_to_bubbles("Solax", "Q.VOLT Serie")}
+{manufacturer_to_bubbles("Q-Cells", "Q.VOLT Serie")}
 
-Q-Cells nutzt Solax Stringwechselrichter und bietet diese unter dem Produktnamen Q.Volt an.
+Für Q.VOLT wird die Modbus/TCP-Registertabelle „Q-Cells String-Wechselrichter (Q.VOLT-Serie)“ verwendet. Über den virtuellen Zähler „Netzanschluss“ wird die Wirkleistung für PVÜ ausgelesen. Phasenströme werden nur am Wechselrichter erfasst und können daher nicht für dLM am Netzanschluss verwendet werden.
 Siehe [Solax](/docs/compatible_devices/devices#solax).
 
 ## RCT
@@ -489,32 +528,42 @@ Nur wenn ein Stromzähler am Netzanschluss montiert wurde, wird das Feature [PV-
 ## SAX Power
 
 ### SAX Power Home und Power Home Plus
-{manufacturer_to_bubbles("SAX Power", "Power Home und Power Home Plus")}
 
 Die SAX Power Batterien Power Home und Power Home Plus können mittels Modbus/TCP ausgelesen werden. Bei den älteren Varianten ist dazu Port 3600 und bei den neueren Varianten der Port 502 einzustellen.
-Die Einstellung "Basic Mode" ist getestet. Der "Extended Mode" konnte bisher von uns noch nicht getestet werden.
-Nur wenn ein Stromzähler am Netzanschluss montiert wurde, wird das Feature [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) unterstützt. Ein [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) ist über diesen Zähler leider nicht möglich, da keine Phasenströme übermittelt werden.
+Die Registertabelle wird passend zum eingestellten Modus ausgewählt. Für PVÜ muss der Speicher den Zähler am Netzanschluss auslesen.
 
-Die [Batteriesteuerung (BS)](/docs/compatible_devices/introduction#batteriesteuerung-bs) ist möglich, der Speicher kann allerdings nicht gezwungen werden zu Laden oder zu Entladen. 
+#### Basic Mode
+{manufacturer_to_bubbles("SAX Power", "Power Home und Power Home Plus (Basic Mode)")}
 
+Im „Basic Mode“ mit Smart Meter steht nur die gesamte Netzleistung zur Verfügung. Für dLM fehlen die Phasenströme.
+Für die Batteriesteuerung müssen die Modbus-Register 40044 und 40045 (Adressen 43 und 44) freigeschaltet sein. Laden und Entladen lassen sich blockieren, aber nicht erzwingen.
+
+#### Extended Mode
+{manufacturer_to_bubbles("SAX Power", "Power Home und Power Home Plus (Extended Mode)")}
+
+Das Profil „Extended Mode“ liest zusätzlich die drei Phasenströme für dLM aus. Eine Voreinstellung für die Batteriesteuerung gibt es in diesem Modus nicht. Wir konnten den „Extended Mode“ bisher nicht an einem Gerät testen.
 
 ## Shelly
 
-### Shelly Pro EM, Shelly Pro 3EM, Shelly 3EM
-{manufacturer_to_bubbles("Shelly")}
+Für die folgenden Shelly-Zähler wird eine Firmware mit Modbus/TCP-Unterstützung benötigt. Modbus/TCP muss unter „Settings → Modbus“ aktiviert werden.
+Es können mehrere Zähler angelegt werden. Jedem Zähler wird entsprechend dem Einbauort ein Messort zugeordnet.
 
-Alle Shelly Stromzähler, die über Modbus/TCP verfügen, werden unterstützt.
-Shelly Stromzähler sind sehr schmal und benötigen nur wenig Platz und werden für verschiedene Maximalströme angeboten. Folgende Modelle werden direkt als Template unterstützt:
+### Shelly Pro 3EM und Shelly 3EM
+{manufacturer_to_bubbles("Shelly", "Shelly Pro 3EM, Shelly 3EM (Triphase)")}
 
- * Shelly Pro EM-50 (1-phasig)
+Im Geräteprofil „Triphase“ werden alle drei Phasen erfasst. Damit sind am Netzanschluss PVÜ und dLM möglich. Folgende Modelle werden unterstützt:
+
  * Shelly Pro 3EM 120A
  * Shelly Pro 3EM 400A
  * Shelly Pro 3EM 3CT 63
- * Shelly 3EM-63T Gen3 / 3EM-63W Gen3 
+ * Shelly 3EM-63T Gen3 / 3EM-63W Gen3
 
-Wichtig ist ein Update auf die neuste Software, so dass Modbus/TCP unterstützt wird. Dieses muss dann unter Settings -> Modbus aktiviert werden.
-Ein Stromzähler kann immer genau nur einem Messort zugeordnet werden. Der Messort ist abhängig vom Montageort des Stromzählers. Es können mehrere Stromzähler dieses Typs angelegt werden.
-Nur wenn der Stromzähler am Netzanschluss montiert wurde, werden die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) unterstützt.
+Im Geräteprofil „Monophase“ wird nur ein Messkanal pro Zähler ausgelesen. Damit ist kein dreiphasiges dLM möglich.
+
+### Shelly Pro EM-50
+{manufacturer_to_bubbles("Shelly", "Shelly Pro EM-50")}
+
+Beim Shelly Pro EM-50 wird jeweils ein Messkanal ausgelesen. An einem einphasigen Netzanschluss ist PVÜ möglich. Für dreiphasiges dLM fehlen die Ströme der übrigen Phasen.
 
 ## Siemens
 
@@ -627,8 +676,8 @@ Es steht nur der Messwert für die Erzeugung (PV) bereit.
 ### Sunny Home Manager 1.0 / 2.0, SMA Energy Meter 2.0
 {manufacturer_to_bubbles("SMA", "Sunny Home Manager 1.0 / 2.0, SMA Energy Meter 2.0")}
 
-Auf die Daten vom SMA Energy Meter 2.0 oder dem Sunny Home Manager kann mittels Speedwire Protokoll werden können. Über diese beiden kann die Leistung am Netzanschluss gemessen
-werden, so dass ein [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und ein [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) mit diesen Zählerwerten möglich ist. Ein Zugriff auf andere Werte als Netzdaten ist nicht möglich (PV, Speicher etc.)
+Über Speedwire liest WARP die Messwerte eines einzelnen Zählers aus. Am Netzanschluss liefern der Sunny Home Manager und das SMA Energy Meter die Werte für PVÜ und dLM.
+Ist ein SMA Energy Meter an einem anderen Ort montiert, kann ihm stattdessen „PV“, „Speicher“ oder „Last“ zugeordnet werden. Die Zuordnung ändert nur den Messort: Ein Netzanschlusszähler liefert keine separaten Werte für PV, Speicher oder Last.
 
 Sind mehrere Speedwire Geräte im Netz vorhanden, so muss beim Anlegen des Speedwire Stromzählers das optionale Feld "Seriennummer" ausgefüllt werden. Dann werden nur Messwerte von diesem Stromzähler angezeigt.
 Wird nicht gefiltert, werden die Messwerte aller Speedwire Stromzähler kombiniert. Dies führt üblicherweise zu stark schwankenden Messwerten, da die Messwerte der jeweiligen Stromzähler zeitlich versetzt dargestellt werden.
@@ -668,16 +717,12 @@ In der App für Installateure "SetApp" (zur Inbetriebnahme) kann die Schnittstel
 
 Der Stromzähler "Netz" ist über SunSpec verfügbar und nur nutzbar wenn ein externer Hardware-Stromzähler am Netzanschluss installiert wurde und vom Wechselrichter ausgelesen werden kann.
 Nur in diesem Fall werden die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) unterstützt.
-Über SunSpec steht zwar auch das Speicherkapazitäts-Modell 713 zur Verfügung, allerdings liefert dieses nicht die Leistung der Batterie. Daher haben wir ein Modbus/TCP
-Profil erstellt um auch die Leistung und den SoC erfassen zu können (siehe nächsten Eintrag).
 
-**PV, Speicher** \
-SolarEdge stellt leider keine Leistungsdaten zur PV und Speicher per SunSpec zur Verfügung. Daher haben wir ein eigenes Modbus/TCP Profil angelegt.
-Dieses dient nur dazu die Messorte "PV" und "Speicher" erfassen zu können.
+Für PV, Speicher und Batteriesteuerung gelten die [Hinweise zum SolarEdge-Hybridprofil](#solaredge-hybridprofil).
 
 
 ### SolarEdge Nexis Wechselrichter
-{manufacturer_to_bubbles("SolarEdge", "SolarEdge Home Wechselrichter")}
+{manufacturer_to_bubbles("SolarEdge", "SolarEdge Nexis Wechselrichter")}
 
 SolarEdge Nexis Wechselrichter verfügen über eine SunSpec Schnittstelle. Der Standard-Port für SolarEdge ist nicht **502**, sondern **1502**.
 Ist die Schnittstelle nicht unter Port 1502 und auch nicht unter Port 502 freigegeben, muss die SunSpec Schnittstelle vermutlich erst aktiviert werden.
@@ -686,20 +731,20 @@ In der App für Installateure "SetApp" (zur Inbetriebnahme) kann die Schnittstel
 
 Der Stromzähler "Netz" ist über SunSpec verfügbar und nur nutzbar wenn ein externer Hardware-Stromzähler am Netzanschluss installiert wurde und vom Wechselrichter ausgelesen werden kann.
 Nur in diesem Fall werden die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) unterstützt.
-Über SunSpec steht zwar auch das Speicherkapazitäts-Modell 713 zur Verfügung, allerdings liefert dieses nicht die Leistung der Batterie. Daher haben wir ein Modbus/TCP
-Profil erstellt um auch die Leistung und den SoC erfassen zu können (siehe nächsten Eintrag).
 
-**PV, Speicher** \
-SolarEdge stellt leider keine Leistungsdaten zur PV und Speicher per SunSpec zur Verfügung. Daher haben wir ein eigenes Modbus/TCP Profil angelegt.
-Dieses dient nur dazu die Messorte "PV" und "Speicher" erfassen zu können.
+### SolarEdge-Hybridprofil
+
+Das SunSpec-Modell 713 liefert keine Batterieleistung. Bei Home- und Nexis-Hybridwechselrichtern werden PV-Leistung, Batterieleistung und Ladestand über die Modbus/TCP-Registertabelle „SolarEdge Hybrid-Wechselrichter“ ausgelesen.
+Zwei Speicher können einzeln („Speicher 1“ und „Speicher 2“) oder zusammen („Speicher 1 + 2“) ausgelesen werden.
+
+Für die Batteriesteuerung gibt es ein gleichnamiges Modbus/TCP-Profil. Es setzt voraus, dass der Wechselrichter die SolarEdge-Register zur Fernsteuerung des Speichers („Remote Control“) unterstützt.
 
 
 ## Solarmax
 {manufacturer_to_bubbles("Solarmax")}
 
 Das Speichersystem MAX.STORAGE kann mittels Modbus/TCP ausgelesen werden. Den SoC und die Leistung der Batterie werden mit dem virtuellen Stromzähler "Speicher" bereitgestellt.
-Der Stromzähler "Netz" ist nur nutzbar wenn ein externer Hardware-Stromzähler am Netzanschluss installiert wurde und vom Wechselrichter ausgelesen werden kann.
-Nur in diesem Fall werden die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) unterstützt.
+Liest der Wechselrichter einen externen Zähler am Netzanschluss aus, steht die Gesamtwirkleistung für PVÜ zur Verfügung. Das Netzprofil liefert keine Phasenströme für dLM.
 
 ## Solax
 
@@ -707,15 +752,14 @@ Nur in diesem Fall werden die Features [PV-Überschussladen (PVÜ)](/docs/compat
 {manufacturer_to_bubbles("Solax", "X1 & X3 Hybrid")}
 
 Solax Hybrid-Wechselrichter können über das WLAN Dongle mittels Modbus/TCP ausgelesen werden. Eine Einrichtungsanleitung inkl. der unterstützen Wechselrichter gibt es in der [Solax Power Academy](https://kb.solaxpower.com/de/solution/detail/ff8080818eae9899018ec71a12ca1ea6).
-Der Stromzähler "Netz" ist nur nutzbar wenn ein externer Hardware-Stromzähler am Netzanschluss installiert wurde und vom Wechselrichter ausgelesen werden kann.
-Nur in diesem Fall werden die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) unterstützt.
+Wird ein externer Zähler am Netzanschluss vom Wechselrichter ausgelesen, sind [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) möglich.
+Für das dLM werden die Stromstärken am Netzanschluss ohne Vorzeichen ausgelesen. Das Vorzeichen wird für jede Phase aus dem gerichteten Leistungsfaktor derselben Phase übernommen.
 
 ### X1 & X3 Mini Boost MIC und Pro
 {manufacturer_to_bubbles("Solax", "X1 & X3 Mini Boost MIC und Pro")}
 
 Solax String-Wechselrichter können über das WLAN Dongle mittels Modbus/TCP ausgelesen werden. Eine Einrichtungsanleitung inkl. der unterstützen Wechselrichter gibt es in der [Solax Power Academy](https://kb.solaxpower.com/de/solution/detail/ff8080818eae9899018ec71a12ca1ea6).
-Der Stromzähler "Netz" ist nur nutzbar wenn ein externer Hardware-Stromzähler am Netzanschluss installiert wurde und vom Wechselrichter ausgelesen werden kann.
-Nur in diesem Fall werden die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) unterstützt.
+Liest der Wechselrichter einen externen Zähler am Netzanschluss aus, ist PVÜ möglich. Über den virtuellen Zähler „Netzanschluss“ werden die Wirkleistungen je Phase ausgelesen, aber keine Phasenströme. Die Ströme des virtuellen Zählers „Wechselrichter“ beziehen sich auf den Wechselrichterausgang und können daher nicht für dLM am Netzanschluss verwendet werden.
 
 
 ## Solis
@@ -754,6 +798,7 @@ Bei Auffälligkeiten mit der iSolarCloud WiNet-S(2) für 1 Minute abstecken. Fal
 :::
 
 Sungrow Wechselrichter der Serien SGxxRT/SGxxRS/SGxxCX/SDxxCX-P2 können mittels Modbus/TCP ausgelesen werden. Am Wechselrichter angeschlossene Hardware-Stromzähler vom Typ DTSU666 o.ä., die von diesem ausgelesen werden können, können ebenfalls ausgelesen werden.
+Der virtuelle Zähler „Last“ ist nur bei Modellen verfügbar, die die Lastleistung ab Registernummer 5091 bereitstellen.
 Nur wenn ein Stromzähler am Netzanschluss installiert wurde, wird das Feature [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) unterstützt. Ein [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) ist mit den Zählerdaten nicht möglich, da keine Phasenströme zur Verfügung gestellt werden.
 
 Das Auslesen kann über einen WiNet-S mittels LAN/WLAN erfolgen (versionsabhängig). Hierbei scheint es aber je nach Hardwareversion und Firmware Probleme geben zu können. Sungrow empfiehlt, sofern vorhanden, direkt den LAN Anschluss
@@ -827,12 +872,17 @@ print %sml[1]%,%sml[2]%,%sml[3]%,%sml[4]%
 1,7707010060320101@#,SID,,meter_id,0
 ```
 
-Diese Lösung lässt sich nur für ein [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) verwenden, da nur die Gesamtleistung übertragen wird. Für ein [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) ist auch die Übertragung der Phasenströme notwendig. Auch diese werden von einigen Smart Metern mit übertragen. In diesem muss der API Zähler entsprechend um die zusätzlichen 3 Werte erweitert und im Skript der POST Request ergänzt werden.
+Das Beispiel überträgt nur die Gesamtwirkleistung und eignet sich damit für PVÜ. Liefert das Smart Meter auch die [Phasenströme mit Richtung](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm), ist zusätzlich dLM möglich. Dafür müssen die entsprechenden Messwerte im API-Zähler und im POST-Request des Skripts ergänzt werden.
 
 Hier der [Tinkerunity Blogpost](https://www.tinkerunity.org/topic/12255-z%C3%A4hler-des-netzbetreibers-sml-ir-hichi%E2%80%A6-f%C3%BCr-pv-%C3%BCberschuss/?do=findComment&comment=55374)
 auf dem diese Beschreibung ursprünglich basiert.
 
 ## Tinkerforge
+
+### WARP Charger mit Stromzähler
+{manufacturer_to_bubbles("Tinkerforge", "WARP Charger mit Stromzähler")}
+
+Mit der Modbus/TCP-Registertabelle „Tinkerforge WARP Charger“ kann der Stromzähler einer weiteren Wallbox als „Last“ ausgelesen werden. Die Messwerte beziehen sich auf die Wallbox. Für PVÜ und dLM werden zusätzlich die Messwerte am Netzanschluss benötigt.
 
 ### HTTP API
 {manufacturer_to_bubbles("Tinkerforge", "WARP Meters API HTTP")}
@@ -886,9 +936,15 @@ Das Feature [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#p
 Ein [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) ist mit den "System"-Zählerdaten nicht möglich, da keine Phasenströme geliefert werden. Soll dennoch ein dynamisches Lastmanagement realisiert werden, muss ein zusätzlicher Stromzähler, der Phasenströme bereitstellt, installiert werden.
 Ein Batteriespeicher angeschlossen an einem Multiplus kann über das GX-Gerät und die [Batteriesteuerung (BS)](/docs/compatible_devices/introduction#batteriesteuerung-bs) gesteuert werden.
 
-### EM540, ET340, ET112, EM24 Stromzähler
-{manufacturer_to_bubbles("Victron Energy", "EM540, ET340, ET112, EM24 Stromzähler")}
-Diese Stromzähler sind technisch Carlo Gavazzi Stromzähler und können somit als [Carlo Gavazzi Stromzähler](/docs/compatible_devices/devices#carlo-gavazzi) angelegt werden.
+### EM24, EM540, ET340 Stromzähler
+{manufacturer_to_bubbles("Victron Energy", "EM24, EM540, ET340 Stromzähler")}
+
+Die dreiphasigen Zähler EM24, EM540 und ET340 werden mit dem jeweiligen [Carlo-Gavazzi-Profil](#carlo-gavazzi) ausgelesen. Am Netzanschluss liefern sie die Messwerte für PVÜ und dLM.
+
+### ET112 Stromzähler
+{manufacturer_to_bubbles("Victron Energy", "ET112 Stromzähler")}
+
+Der ET112 wird mit dem [Carlo-Gavazzi-Profil](#carlo-gavazzi) „ET100 / ET111 / ET112“ ausgelesen. An einem einphasigen Netzanschluss ist PVÜ möglich. Für dreiphasiges dLM ist der ET112 ungeeignet, da er nur eine Phase misst.
 
 ## YTL
 
@@ -898,4 +954,3 @@ Diese Stromzähler sind technisch Carlo Gavazzi Stromzähler und können somit a
 Der YTL Stromzähler DEM4A mit RS485 (Modbus/RTU) Schnittstelle kann direkt am WARP Energy Manager angeschlossen und von diesem ausgelesen werden.
 Ein Stromzähler kann immer genau nur einem Messort zugeordnet werden. Der Messort ist abhängig vom Montageort des Stromzählers. Es kann nur ein Stromzähler dieses Typs angelegt werden, da die RS485 (Modbus/RTU) Schnittstelle
 des WARP Energy Managers nur einen Stromzähler unterstützt. Um die Features [PV-Überschussladen (PVÜ)](/docs/compatible_devices/introduction#pv-%C3%BCberschussladen-pv%C3%BC) und [dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) nutzen zu können, muss der Stromzähler am Netzanschluss verbaut sein.
-

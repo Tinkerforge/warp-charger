@@ -27,9 +27,7 @@ Bei der Konfiguration muss nur SunSpec als Klasse ausgewählt und die IP
 Adresse des Geräts ausgewählt werden. Das System listet alle erkannten
 Geräte auf, so dass diese einfach zugeordnet werden können.
 
-Auch eine [Batteriesteuerung (BS)](/docs/compatible_devices/introduction#batteriesteuerung-bs) ist mittels des SunSpec Standard möglich
-und auch von uns implementiert. Leider ist seitens der Wechselrichter-Hersteller, die eine Abfrage der Batteriemesswerte per SunSpec ermöglichen, nicht automatisch
-auch eine Steuerung des Speichers mittels SunSpec implementiert. Bei nicht von uns als kompatibel gekennzeichneten Geräten muss dies im Zweifelsfall ausprobiert werden.
+Für die [Batteriesteuerung (BS)](/docs/compatible_devices/introduction#batteriesteuerung-bs) über SunSpec muss der Wechselrichter das Modell 124 bereitstellen und Schreibzugriffe darauf erlauben. Das Auslesen von Batteriemesswerten allein reicht dafür nicht aus.
 
 ## Modbus/TCP
 
@@ -39,9 +37,7 @@ unterstützen. Der Zugriff mittels Modbus/TCP über LAN oder
 WLAN ist eine andere weit verbreitete Möglichkeit und wird von vielen
 Geräten unterstützt.
 
-Vier verschiedene Modelle für virtuelle Stromzähler stehen zur Verfügung:
-Wechselrichter, Netzanschluss, Speicher und Last. Je nach Gerät steht
-nur ein Teil dieser Stromzähler zur Verfügung.
+Je nach Registertabelle stehen virtuelle Zähler für Wechselrichter, Netzanschluss, Speicher, Last und PV zur Verfügung. Manche Geräte bieten zusätzliche Zähler, etwa für den Ersatzstromausgang oder für einzelne Speicher.
 
 Modbus/TCP wird auch genutzt um [Batteriespeicher](/docs/compatible_devices/batteries) zu steuern.
 
@@ -73,25 +69,7 @@ und die Zuordnung auf einen Zählerwert (z.B. Wirk-Leistung L1) definiert
 werden. Prinzipiell sollte damit jedes Modbus/TCP fähige Gerät unterstützt
 werden.
 
-:::note
-
-Für das PV-Überschussladen muss ein Stromzähler konfiguriert werden, der mindestens folgenden Wert enthält:
-***"Wirk­leistung (Bezug minus Ein­speisung); Σ L1, L2, L3 \[W\]***
-
-Dieser Wert wird für die Regelung verwendet. Weitere Werte können angelegt werden, sind aber technisch nicht notwendig.
-
-:::
-:::note
-
-Für das dynamisches Lastmanagement muss ein Stromzähler konfiguriert werden, der mindestens folgenden Wert enthält:
- * ***"Strom (Bezug minus Ein­speisung); L1 \[A\]*** bzw. ***"Strom (Bezug plus Ein­speisung); L1 \[A\]*** oder ***"Strom (Bezug); L1 \[A\]***
- * ***"Strom (Bezug minus Ein­speisung); L2 \[A\]*** bzw. ***"Strom (Bezug plus Ein­speisung); L2 \[A\]*** oder ***"Strom (Bezug); L2 \[A\]***
- * ***"Strom (Bezug minus Ein­speisung); L3 \[A\]*** bzw. ***"Strom (Bezug plus Ein­speisung); L3 \[A\]*** oder ***"Strom (Bezug); L3 \[A\]***
-
-Dieser Wert wird für die Regelung verwendet. Weitere Werte können angelegt werden, sind aber technisch nicht notwendig.
-Ob ***"Bezug"***, ***"Bezug minus Einspeisung"***, ***"Bezug plus Einspeisung"*** gewählt werden muss, hängt von dem jeweiligen Stromzähler ab. Dies kann im Zweifelsfall ausprobiert werden.
-
-:::
+Für [PV-Überschussladen](/docs/compatible_devices/introduction#pv-überschussladen-pvü) muss die Registertabelle die Wirkleistung am Netzanschluss liefern, für [dynamisches Lastmanagement](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) die Phasenströme mit Richtung. Die verlinkten Abschnitte beschreiben auch, aus welchen Messwerten WARP diese Werte berechnen kann.
 
 ## Modbus/RTU (Wandler)
 
@@ -207,7 +185,7 @@ Je nach verwendeter Hardware und den Einstellungen kann es sein, dass die Nachri
 :::
 
 SMA hat mit Speedwire ein eigenes netzwerkbasiertes Kommunikationsprotokoll. Dieses wird vom Sunny Home Manager, SMA Energy Meter und
-manchen Wechselrichtern unterstützt. Mit dieser Schnittstelle kann nur der Netzanschlusszähler gelesen werden.
+manchen Wechselrichtern unterstützt. Ein Speedwire-Zähler liefert die Messwerte seines Einbauorts. Der entsprechende Messort wird beim Anlegen des Zählers ausgewählt.
 
 Sind mehrere Speedwire Geräte im Netz vorhanden, so muss beim Anlegen des Speedwire Stromzählers das optionale Feld "Seriennummer" ausgefüllt werden. Dann werden nur Messwerte von diesem Stromzähler angezeigt.
 Wird nicht gefiltert, werden die Messwerte aller Speedwire Stromzähler kombiniert. Dies führt üblicherweise zu stark schwankenden Messwerten, da die Messwerte der jeweiligen Stromzähler zeitlich versetzt dargestellt werden.
@@ -226,8 +204,7 @@ Hier geht es zu den Sonnen Geräten: [SonnenBatterie](/docs/compatible_devices/d
 
 ## RCT Power Serial Communication
 
-RCT hat mit der RCT Power Serial Communikation ein netzwerkbasiertes Kommunikationsprotokoll. Dieses wird von Batteriewechselrichtern unterstützt.
-Mit dieser Schnittstelle kann ein Netzanschlusszähler und der Batteriespeicher gelesen werden.
+Über das Netzwerkprotokoll RCT Power Serial Communication lassen sich die virtuellen Zähler „Wechselrichter“, „Netzanschluss“, „Speicher“, „Last“ und „PV“ auslesen. Die Phasenströme des Wechselrichters stehen am virtuellen Zähler „Netzanschluss“ nicht zur Verfügung. Daher ist mit diesem Zähler PVÜ, aber kein dLM möglich.
 
 Hier geht es zu den unterstützten RCT Geräten: [RCT Geräte](/docs/compatible_devices/devices.mdx#rct)
 
@@ -242,25 +219,7 @@ dem WARP Energy Manager mitzuteilen. Siehe [API Referenz - Meters](/docs/interfa
 Beim Anlegen eines API-Stromzählers können vordefinierte API-Stromzähler (Vorlagen) gewählt werden, welche die benötigten Messwerte anlegen.
 Siehe [Webinterface - Stromzähler](/docs/webinterface/energy_management/energy_meters).
 
-:::note
-
-Für das PV-Überschussladen muss ein Stromzähler konfiguriert werden, der mindestens folgenden Wert enthält:
-***"Wirk­leistung (Bezug minus Ein­speisung); Σ L1, L2, L3 \[W\]***
-
-Dieser Wert wird für die Regelung verwendet. Weitere Werte können angelegt werden, sind aber technisch nicht notwendig.
-
-:::
-:::note
-
-Für das dynamisches Lastmanagement muss ein Stromzähler konfiguriert werden, der mindestens folgenden Wert enthält:
- * ***Strom (Bezug minus Ein­speisung); L1 \[A\]*** bzw. ***Strom (Bezug plus Ein­speisung); L1 \[A\]*** oder ***Strom (Bezug); L1 \[A\]***
- * ***Strom (Bezug minus Ein­speisung); L2 \[A\]*** bzw. ***Strom (Bezug plus Ein­speisung); L2 \[A\]*** oder ***Strom (Bezug); L2 \[A\]***
- * ***Strom (Bezug minus Ein­speisung); L3 \[A\]*** bzw. ***Strom (Bezug plus Ein­speisung); L3 \[A\]*** oder ***Strom (Bezug); L3 \[A\]***
-
-Dieser Wert wird für die Regelung verwendet. Weitere Werte können angelegt werden, sind aber technisch nicht notwendig.
-Ob ***"Bezug"***, ***"Bezug minus Einspeisung"***, ***"Bezug plus Einspeisung"*** gewählt werden muss, hängt von dem jeweiligen Stromzähler ab. Dies kann im Zweifelsfall ausprobiert werden.
-
-:::
+Für das [PV-Überschussladen](/docs/compatible_devices/introduction#pv-überschussladen-pvü) muss die Wirkleistung am Netzanschluss übertragen werden, für das [dynamische Lastmanagement](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) die Phasenströme mit Richtung. Die Vorlagen lassen sich um weitere Messwerte ergänzen.
 
 ### 2. Daten an API Stromzähler senden
 
@@ -293,11 +252,6 @@ Es kann genau ein Stromzähler per RS485 am WARP Energy Manager angeschlossen un
 ausgelesen werden. Mehrere Stromzähler am RS485 Anschluss sind nicht möglich.
 
 ## Messwerteupdate und Timeouts
-Das System setzt ein regelmäßiges Update der Messwerte vorraus.
-Zählerwerte sollten in einem 1-2 Sekundentakt aktualisiert werden, um dem System die Möglichkeit zu geben
-schnell genug auf Änderungen zu reagieren.
+Zählerwerte sollten alle ein bis zwei Sekunden aktualisiert werden, damit WARP schnell genug auf Änderungen reagieren kann.
 
-Werden keine neuen Messwerte empfangen, so geht das **[dynamisches Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) nach 60 Sekunden** in einen Fehler,
-beim **[PV-Überschlussladen](/tutorials/pv_excess_charging.md) ist dies nach 120 Sekunden** der Fall.
-
-Dies gilt unabhängig davon über welche Schnittstelle die Messswerte bereitgestellt werden.
+Bleiben Aktualisierungen aus, gelten die Messwerte für das [dynamische Lastmanagement (dLM)](/docs/compatible_devices/introduction#dynamisches-lastmanagement-dlm) nach **65 Sekunden** und für das [PV-Überschussladen](/tutorials/pv_excess_charging.md) nach **125 Sekunden** als veraltet. Diese Zeitgrenzen gelten unabhängig von der Schnittstelle.

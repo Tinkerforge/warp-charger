@@ -33,7 +33,7 @@ Die Liste der kompatiblen Geräte befindet sich hier: [Liste kompatibler Geräte
 
 ## Messort von Gerätedaten
 
-Wir unterscheiden zwischen vier verschiedenen Messorten von Datenquellen. Diese sind nachfolgend aufgeführt.
+Die [Geräteübersicht](/docs/compatible_devices/devices) zeigt die vier Messorte Netzanschluss, PV, Speicher und Last.
 Teilweise unterstützen Geräte mehrere Messorte parallel. So gibt es zum Beispiel Hybrid-Wechselrichter die Daten
 zu allen vier Messorten liefern.
 
@@ -53,6 +53,7 @@ Wir unterstützen verschiedene Möglichkeiten um auf diese Zähler zuzugreifen.
 ### PV
 
 PV-Wechselrichter (auch Hybrid-Wechselrichter) stellen oftmals Daten zu ihrer aktuellen PV-Erzeugung zur Verfügung.
+Der virtuelle Zähler „Wechselrichter“ misst dagegen die Leistung auf der Wechselstromseite. Bei einem Hybrid-Wechselrichter kann diese durch das Laden oder Entladen des Speichers von der PV-Erzeugung abweichen.
 
 ### Batteriespeicher
 
@@ -60,7 +61,7 @@ Ein Hybrid-Wechselrichter ist eine Kombination aus Photovoltaik-Wechselrichter u
 Diese Wechselrichter stellen oftmals neben den Daten zur PV-Erzeugung auch Daten zur aktuellen Leistung der Batterie (Laden/Entladen) bereit.
 Es gibt auch reine Batteriewechselrichter auf die zugegriffen werden kann.
 
-Zusätzlich können Batteriespeicher über Modbus/TCP gesteuert und somit das Laden und Entladen kontrolliert werden. Siehe dazu: [Batteriesteuerung](/docs/compatible_devices/introduction#batteriesteuerung-bs)
+Ob ein auslesbarer Speicher auch gesteuert werden kann, zeigt das Feature [Batteriesteuerung (BS)](#batteriesteuerung-bs).
 
 ### Last
 
@@ -69,17 +70,15 @@ Um erfassen zu können wohin die erzeugte Leistung fliest gibt es den Messort "L
 ## Features
 ### PV-Überschussladen (PVÜ)
 
-Für ein [PV-Überschlussladen](/tutorials/pv_excess_charging.md) muss
+Für das [PV-Überschussladen](/tutorials/pv_excess_charging.md) muss
 der WARP Charger oder der WARP Energy Manager Zugriff auf einen
 Stromzähler am **Netzanschluss (Netz)** haben, da nur dort der eigentliche
 PV-Überschuss ermittelt werden kann.
 
 :::note
 
-Für das PV-Überschussladen muss ein Stromzähler konfiguriert werden, der mindestens folgenden Wert enthält:
-***Wirk­leistung (Bezug minus Ein­speisung); Σ L1, L2, L3 \[W\]***
-
-Dieser Wert wird für die Regelung verwendet. Weitere Werte können angelegt werden, sind aber technisch nicht notwendig.
+Für PVÜ benötigt WARP die **Wirkleistung (Bezug minus Einspeisung) am Netzanschluss in Watt**. Ein positiver Wert bedeutet Netzbezug, ein negativer Wert Einspeisung.
+WARP kann die Gesamtleistung direkt auslesen oder aus den Wirkleistungen von L1, L2 und L3 summieren.
 
 :::
 
@@ -92,20 +91,16 @@ in ein Fahrzeug geladen anstatt in das Stromnetz zurückgespeist wird.*
 
 ### Dynamisches Lastmanagement (dLM)
 
-Für das [dynamisches Lastmanagement](/tutorials/chargemanagement.md), muss
-der WARP Charger oder der WARP Energy Manager Zugriff auf einen
-Stromzähler am **Netzanschluss (Netz)** haben, da nur dort die aktuellen
-Phasenströme ermittelt werden können.
+Für das [dynamische Lastmanagement](/tutorials/chargemanagement.md) benötigt WARP die Ströme am **Netzanschluss (Netz)**. Die Ströme am Ausgang eines Wechselrichters erfassen nicht alle Verbraucher am Netzanschluss.
 
 :::note
 
-Für das dynamisches Lastmanagement muss ein Stromzähler konfiguriert werden, der mindestens folgenden Wert enthält:
- * ***Strom (Bezug minus Ein­speisung); L1 \[A\]*** bzw. ***Strom (Bezug plus Ein­speisung); L1 \[A\]*** oder ***Strom (Bezug); L1 \[A\]***
- * ***Strom (Bezug minus Ein­speisung); L2 \[A\]*** bzw. ***Strom (Bezug plus Ein­speisung); L2 \[A\]*** oder ***Strom (Bezug); L2 \[A\]***
- * ***Strom (Bezug minus Ein­speisung); L3 \[A\]*** bzw. ***Strom (Bezug plus Ein­speisung); L3 \[A\]*** oder ***Strom (Bezug); L3 \[A\]***
+Für jede zu regelnde Phase (bei einem dreiphasigen Anschluss L1, L2 und L3) braucht WARP den **Strom mit Richtung** in Ampere. Dafür gibt es zwei Möglichkeiten:
 
-Dieser Wert wird für die Regelung verwendet. Weitere Werte können angelegt werden, sind aber technisch nicht notwendig.
-Ob ***"Bezug"***, ***"Bezug minus Einspeisung"***, ***"Bezug plus Einspeisung"*** gewählt werden muss, hängt von dem jeweiligen Stromzähler ab. Dies kann im Zweifelsfall ausprobiert werden.
+ * Der Zähler liefert direkt „Strom (Bezug minus Einspeisung)“.
+ * Der Zähler liefert „Strom (Bezug plus Einspeisung)“ und zusätzlich für dieselbe Phase den richtungsabhängigen Leistungsfaktor oder die Wirkleistung (Bezug minus Einspeisung). Daraus ermittelt WARP das Vorzeichen des Stroms.
+
+Die Gesamtwirkleistung am Netzanschluss allein reicht für dLM nicht aus.
 
 :::
 
@@ -116,7 +111,7 @@ Ob ***"Bezug"***, ***"Bezug minus Einspeisung"***, ***"Bezug plus Einspeisung"**
 Gewisse Batteriespeicher können von der Batteriesteuerung gesteuert werden. Abhängig vom aktuellen State-of-Charge (SoC), dem aktuellen dynamischen Strompreis, der PV-Prognose und weiteren Bedingungen
 kann der Speicher seinen Normalbetrieb verlassen (Überschuss lädt Speicher, Speicher gleicht Lasten aus) aus dem Netz laden, das Entladen blockieren oder in das Netz einspeisen.
 
-Zur Steuerung von Batteriespeichern ist es notwendig, dass der Speicher mittels Modbus/TCP gesteuert werden kann.
+WARP unterstützt die Steuerung über herstellerspezifische Modbus/TCP-Register oder über das SunSpec-Modell 124. Der Wechselrichter muss die entsprechenden Schreibzugriffe erlauben.
 Hierzu gibt es zwei Seiten:
 
  * [Webinterface - Batteriesteuerung (Konfiguration)](/docs/webinterface/energy_management/battery_control.md)

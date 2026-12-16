@@ -6,12 +6,7 @@ sidebar_position: 4
 
 :::note
 
-    Die Steuerung von Batteriespeichern befindet sich zur Zeit noch in der Entwicklung!
-    
-    Generell werden Speicher unterstützt, die mittels [Modbus/TCP](/docs/compatible_devices/interfaces#modbustcp) Befehlen gesteuert werden können.
-    Es können eigene (benutzerdefinierte) Registertabellen angelegt werden, mit dem ein Speicher gesteuert werden kann. 
-    Da dies ein größeres technisches Know-How benötigt arbeiten wir daran Voreinstellungen für Speicher zu bieten.
-    Wir erweitern die Liste laufend!
+In der [Geräteübersicht](/docs/compatible_devices/devices) steht **Speicher** für das Auslesen der Messwerte und **BS** für die Batteriesteuerung. Die beiden Funktionen können unterschiedliche Schnittstellen verwenden.
 
 :::
 
@@ -28,18 +23,14 @@ zu kompensieren. Mittels nutzerdefinierbarer Regeln in der Batteriesteuerung kö
 
 ## Anlegen eines Batteriespeichers
 
-:::note
+Beim Anlegen des Speichers unter [Batteriesteuerung](/docs/webinterface/energy_management/battery_control) wird die passende Klasse ausgewählt:
 
-    Das Anlegen eines Batteriespeichers ist im Webinterface beschrieben: Siehe [Batteriesteuerung](/docs/webinterface/energy_management/battery_control)
+ * **[SunSpec](/docs/compatible_devices/interfaces#sunspec)**: Der Wechselrichter muss Schreibzugriffe auf das Modell 124 erlauben. Bei [Fronius](/docs/compatible_devices/devices#fronius) wird zum Beispiel der Speicher über ein Modbus/TCP-Profil ausgelesen und über SunSpec gesteuert.
+ * **[Modbus/TCP](/docs/compatible_devices/interfaces#modbustcp)**: Hier wird die Registertabelle für den Wechselrichter oder Speicher ausgewählt. Welche Modi das Gerät umsetzen kann, hängt vom Profil ab. Beim [SAX Power Home](/docs/compatible_devices/devices#sax-power) im Basic Mode lässt sich beispielsweise das Laden blockieren, aber nicht erzwingen.
 
-:::
+Für Regeln, die vom Ladestand (SoC) abhängen, muss unter [Stromzähler](/docs/webinterface/energy_management/energy_meters) zusätzlich ein Zähler am Messort „Speicher“ angelegt werden, der den Ladestand liefert. Eine reine Leistungsmessung reicht dafür nicht aus.
 
-
-Wir ermöglichen es einen Batteriespeicher mittels [Modbus/TCP](/docs/compatible_devices/interfaces#modbustcp) zu steuern. Wir versuchen für uns bekannte Speicher Voreinstellungen zu bieten, die direkt ausgewählt werden können.
-Leider ist es nicht einfach die korrekten Werte ohne Zugriff auf eine Anlage zu ermitteln. Daher sind wir hier sehr auf die Community angewiesen. In der [Liste der kompatiblen Geräte](/docs/compatible_devices/devices) sind
-Batteriespeicher die wir steuern können mit "BS" gekennzeichnet.
-
-Ist keine Voreinstellung für einen Speicher hinterlegt, so können die jeweiligen Register händisch angelegt werden. Dazu müssen die Registersets für die nachfolgend genannten sechs verschiedenen Modi
+Ist keine Modbus/TCP-Voreinstellung für einen Speicher hinterlegt, so können die jeweiligen Register händisch angelegt werden. Dazu müssen die Registersets für die nachfolgend genannten sechs verschiedenen Modi
 implementiert werden. Es können einzelne Register, aber auch mehrere Register in einem Befehl geschrieben werden. Es wird empfohlen Register, die aufeinanderfolgend sind, als ein Block in einem Befehl zu schreiben.
 Siehe dazu den nachfolgenden Abschnitt [Benutzerdefinierte Batteriespeicher - Speichermodi](/docs/compatible_devices/batteries#benutzerdefinierte-batteriespeicher---speichermodi).
 Wichtig ist unbedingt den "Speichermodus: Normal Laden, normal Entladen" zu implementieren und in diesem die Standardparameter des Speichers zu setzen.
@@ -94,6 +85,4 @@ Um aktiv aus dem Netz zu laden wird dieser Modus verwendet. Der Speicher entläd
 
 ## Herstellerspezifische Implementierung
 
-Die Implementierung der Speichermodi ist je nach Hersteller und Gerät verschieden. Im [ESP32-Firmware Git](https://github.com/Tinkerforge/esp32-firmware/tree/master/software/src/modules/batteries_modbus_tcp)
-sind für jeden Hersteller Python-Dateien vorhanden in denen die jeweiligen Registersets definiert sind, die zur Steuerung verwendet werden.
-
+Die herstellerspezifischen Registertabellen sind in den Python-Dateien des Firmwaremoduls [batteries_modbus_tcp](https://github.com/Tinkerforge/esp32-firmware/tree/master/software/src/modules/batteries_modbus_tcp) definiert. Die Steuerung über SunSpec-Modell 124 ist im Modul [batteries_sun_spec](https://github.com/Tinkerforge/esp32-firmware/tree/master/software/src/modules/batteries_sun_spec) implementiert.
