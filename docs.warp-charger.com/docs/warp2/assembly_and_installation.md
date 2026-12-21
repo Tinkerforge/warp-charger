@@ -161,7 +161,7 @@ angeschlossen. Die Adern werden anhand der Reihenfolge und Klemmenbeschriftungen
 Klemmen gesteckt.
 
 Als Letztes muss die Kabelverschraubung festgezogen werden. Die Verschraubung hat einen
-Klemmbereich von 11 mm bis 22 mm und soll laut Hersteller mit 10 Nm angezogen werden.
+Klemmbereich von 11 mm bis 21 mm und soll laut Hersteller mit 10 Nm angezogen werden.
 
 Der korrekte Sitz der Adern und die Phasenzugehörigkeit sind nach der Installation zu
 prüfen! Alle Verschraubungen innerhalb der Wallbox sind nachzuziehen. Als Nächstes muss
@@ -176,7 +176,7 @@ Die Variante Pro verfügt aus Platzgründen nur über einen Klemmenblock für PE
 Zuleitungsadern außer PE müssen oben an den Zähler angeschlossen werden.
 
 Als Letztes muss die Kabelverschraubung festgezogen werden. Die Verschraubung hat einen
-Klemmbereich von 11 mm bis 22 mm und soll laut Hersteller mit 10 Nm angezogen werden.
+Klemmbereich von 11 mm bis 21 mm und soll laut Hersteller mit 10 Nm angezogen werden.
 
 Der korrekte Sitz der Adern und die Phasenzugehörigkeit sind nach der Installation zu
 prüfen! Alle Verschraubungen innerhalb der Wallbox sind nachzuziehen. Als Nächstes muss

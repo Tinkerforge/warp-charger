@@ -163,7 +163,7 @@ Die Adern werden anhand der Reihenfolge und Klemmenbeschriftungen in die Klemmen
 Anschließend sollten die Adern vorsichtig nach unten gedrückt werden, sodass später die
 Frontblende wieder über dem Klemmenblock angebracht werden kann. Als Letztes muss die
 Kabelverschraubung festgezogen werden. Die Verschraubung hat einen Klemmbereich von 11 mm bis
-22 mm und soll laut Hersteller mit 10 Nm angezogen werden.
+21 mm und soll laut Hersteller mit 10 Nm angezogen werden.
 
 Der korrekte Sitz der Adern und die Phasenzugehörigkeit sind nach der Installation zu prüfen!
 Fahre anschließend mit [Einstellen des Ladestroms](#einstellen-des-ladestroms) fort.

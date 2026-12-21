@@ -138,7 +138,7 @@ Reihenfolge und Klemmenbeschriftungen in die Klemmen gesteckt.
 ![image](/img/warp4/warp4_pro_connected_power.jpg)
 
 Als Letztes muss die Kabelverschraubung festgezogen werden. Die
-Verschraubung hat einen Klemmbereich von 11 mm bis 22 mm und soll laut
+Verschraubung hat einen Klemmbereich von 11 mm bis 21 mm und soll laut
 Hersteller mit 10 Nm angezogen werden.
 
 Der korrekte Sitz der Adern und die Phasenzugehörigkeit sind nach der
