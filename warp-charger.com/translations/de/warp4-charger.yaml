@@ -41,8 +41,8 @@ feature_switcher:
         - { key: "edelstahl", label: "Edelstahl", class: "swatch-edelstahl" }
         - { key: "anthrazit", label: "Anthrazit", class: "swatch-anthrazit" }
     - id: "zukunfts-laden"
-      label: "ISO15118"
-      body_html: "Ermöglicht Autocharge, also die Identifikation des Fahrzeugs über das Ladekabel. Der SoC kann ausgelesen werden. Pro-Version: Hardwareseitig vorbereitet für bidirektionales Laden (V2H/V2G)."
+      label: "AFIR-konform"
+      body_html: "Mit ISO 15118-20 erfüllt der WARP4 Charger die EU-Vorgaben (AFIR) für private Ladepunkte, die ab 2027 installiert werden. ISO 15118 ermöglicht außerdem Autocharge und das Auslesen des Ladestands (SoC). Pro-Version: Hardwareseitig vorbereitet für bidirektionales Laden (V2H/V2G)."
       image: "charger-3.webp"
     - id: "datenhoheit"
       label: "Lokal, keine Cloud"
@@ -145,6 +145,7 @@ comparison:
       feature_heading: "Features:"
       features:
         - "Förderfähig"
+        - "AFIR-konform (ISO 15118-20)"
         - "LAN/WLAN, Webinterface"
         - "NFC-Freigabe, Autocharge"
         - "Fernzugriff & Apps"
@@ -153,7 +154,6 @@ comparison:
         - "Dynamische Strompreise"
         - "Statisches oder dynamisches Lastmanagement"
         - "Ladelogbuch ohne Energieerfassung"
-        - "ISO15118"
         - "Kompatibel zu über 100 Geräten"
         - "HTTP, MQTT, Modbus/TCP, OCPP, EEBUS"
     - title: "Pro"
@@ -190,7 +190,7 @@ faq:
     - question: "Welche Geräte werden unterstützt?"
       answer_html: "Die WARP4 kommuniziert mit zahlreichen Smart-Metern, PV-Wechselrichtern, Stromspeichern und Wärmepumpen verschiedener Hersteller. Eine vollständige Kompatibilitätsliste finden Sie in der Dokumentation."
     - question: "Warum ist nur die Pro Version für das bidirektionale Laden vorbereitet und kann den SoC auslesen?"
-      answer_html: "Nur die Pro Version verfügt über einen Stromzähler. Wir gehen davon aus, dass dieser für das bidirektionale Laden notwendig ist, um auf Probleme mit dem Stromnetz zu reagieren (NA-Schutz). Der SoC eines Fahrzeugs kann per ISO15118-2 ausgelesen werden, allerdings leider nicht während eines laufenden Ladevorgangs. Die Pro kann während des Ladevorgangs den Ladezustand über den Stromzähler mitrechnen."
+      answer_html: "Nur die Pro Version verfügt über einen Stromzähler. Wir gehen davon aus, dass dieser für das bidirektionale Laden notwendig ist, um auf Probleme mit dem Stromnetz zu reagieren (NA-Schutz). Der SoC eines Fahrzeugs kann per ISO15118-2 ausgelesen werden, allerdings leider nicht während eines laufenden Ladevorgangs. Die Pro kann während des Ladevorgangs den Ladezustand über den Stromzähler mitrechnen. Beim Laden per ISO 15118-20 übermitteln kompatible Fahrzeuge den SoC laufend."
     - question: "Welche Variante ist abrechnungsgeeignet?"
       answer_html: "Für eine Abrechnung, etwa bei Dienstwagen oder am Arbeitsplatz, empfehlen wir die WARP4 Pro mit MID-zertifiziertem Zähler und Ladelogbuch mit Energieerfassung. Für Anwendungen, bei denen eine eichrechtskonforme Lösung benötigt wird, ist WARP4 zurzeit nicht geeignet."
     - question: "Was ist der Unterschied zwischen MID-geeicht und eichrechtskonform?"
@@ -199,6 +199,8 @@ faq:
       answer_html: "Ja, WARP4 steht in der Liste der förderfähigen Wallboxen unter unserem Firmennamen \"Tinkerforge GmbH\"."
     - question: "Erfüllt WARP4 den §14a EnWG?"
       answer_html: "Ja. Die WARP4 unterstützt die netzdienliche Steuerung nach §14a EnWG inklusive EEBUS-Schnittstelle zur Kommunikation mit dem Steuerbox-Standard des Netzbetreibers."
+    - question: "Ist WARP4 AFIR-konform?"
+      answer_html: "Ja. WARP4 Charger Smart und Pro erfüllen mit ISO 15118-20 die Anforderungen der AFIR (EU-Verordnung 2023/1804) an private Ladepunkte, die ab dem 1. Januar 2027 installiert oder erneuert werden. Das gilt nach einem Firmware-Update auch für bereits ausgelieferte Wallboxen. Die Herstellererklärung ist Teil der <a href=\"/documents/WARP4_Konformitaet.pdf#page=6\" class=\"prose-link\">Konformitätsunterlagen</a>."
 
 tech_specs:
   heading: "Technische Spezifikationen"
@@ -206,7 +208,8 @@ tech_specs:
   groups:
     - title: "Elektrische Leistungsdaten"
       rows:
-        - { label: "Ladestandard",        value: "DIN EN 61851-1 / ISO 15118-2 / (ISO 15118-20 über Softwareupdate)" }
+        - { label: "Ladestandard",        value: "DIN EN 61851-1 / ISO 15118-2 / ISO 15118-20" }
+        - { label: "AFIR",                value: "Konform für private Ladepunkte" }
         - { label: "Ladeleistung",        value: "1,4 kW bis 11 kW / 22 kW *" }
         - { label: "Nennspannung",        value: "230 V / 400 V / 1/3 AC" }
         - { label: "Nennfrequenz",        value: "50 Hz" }

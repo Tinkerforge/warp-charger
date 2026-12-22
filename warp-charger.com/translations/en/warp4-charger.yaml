@@ -41,8 +41,8 @@ feature_switcher:
         - { key: "edelstahl", label: "Stainless steel", class: "swatch-edelstahl" }
         - { key: "anthrazit", label: "Anthracite",      class: "swatch-anthrazit" }
     - id: "future-charging"
-      label: "ISO15118"
-      body_html: "Enables Autocharge, i.e. vehicle identification via the charging cable. The SoC can be read out. Pro version: hardware-side prepared for bidirectional charging (V2H/V2G)."
+      label: "AFIR-compliant"
+      body_html: "With ISO 15118-20, the WARP4 Charger meets the EU requirements (AFIR) for private charging points installed from 2027. ISO 15118 also enables Autocharge and reading the state of charge (SoC). Pro version: hardware-side prepared for bidirectional charging (V2H/V2G)."
       image: "charger-3.webp"
     - id: "data-sovereignty"
       label: "Data sovereignty"
@@ -145,6 +145,7 @@ comparison:
       feature_heading: "Features:"
       features:
         - "Eligible for subsidies"
+        - "AFIR-compliant (ISO 15118-20)"
         - "LAN/WLAN, web interface"
         - "NFC release, Autocharge"
         - "Remote access & apps"
@@ -153,7 +154,6 @@ comparison:
         - "Dynamic tariff"
         - "Static or dynamic load management"
         - "Charging log without energy capture"
-        - "ISO15118"
         - "Compatible with over 100 devices"
         - "HTTP, MQTT, Modbus/TCP, OCPP, EEBUS"
     - title: "Pro"
@@ -190,7 +190,7 @@ faq:
     - question: "Which devices are supported?"
       answer_html: "The WARP4 communicates with numerous smart meters, PV inverters, electricity storage systems and heat pumps from various manufacturers. A complete compatibility list is available in the documentation."
     - question: "Why is only the Pro version prepared for bidirectional charging and able to read out the SoC"
-      answer_html: "Only the Pro version has a built-in energy meter. We assume this is required for bidirectional charging in order to react to grid issues (anti-island protection / NA protection). A vehicle's SoC can be read out via ISO15118-2, but unfortunately not during an ongoing charging session. The Pro is able to keep track of the state of charge during the charging process with its energy meter."
+      answer_html: "Only the Pro version has a built-in energy meter. We assume this is required for bidirectional charging in order to react to grid issues (anti-island protection / NA protection). A vehicle's SoC can be read out via ISO15118-2, but unfortunately not during an ongoing charging session. The Pro is able to keep track of the state of charge during the charging process with its energy meter. When charging via ISO 15118-20, compatible vehicles continuously report their SoC."
     - question: "Which variant is suitable for billing?"
       answer_html: "For billing scenarios such as company EVs or in the workplace, we recommend the WARP4 Pro with MID-certified meter and charging log with energy capture. WARP4 is currently not suitable for applications that require a calibration-law-compliant (eichrechtskonform) solution."
     - question: "What is the difference between MID-calibrated and \"eichrechtskonform\"?"
@@ -199,6 +199,8 @@ faq:
       answer_html: "Yes, WARP4 is listed among the eligible chargers under our company name 'Tinkerforge GmbH'."
     - question: "Does WARP4 comply with §14a EnWG?"
       answer_html: "Yes. The WARP4 supports grid-compliant control as per §14a EnWG including an EEBUS interface for communication with the grid operator's control box standard."
+    - question: "Is WARP4 AFIR-compliant?"
+      answer_html: "Yes. The WARP4 Charger Smart and Pro use ISO 15118-20 to meet the requirements of AFIR (Regulation (EU) 2023/1804) for private charging points installed or renovated from January 1, 2027. After a firmware update, this also applies to chargers that have already been delivered. The manufacturer's declaration is part of the <a href=\"/documents/WARP4_Konformitaet.pdf#page=6\" class=\"prose-link\">conformity documentation</a>."
 
 tech_specs:
   heading: "Technical Specifications"
@@ -206,7 +208,8 @@ tech_specs:
   groups:
     - title: "Electrical performance data"
       rows:
-        - { label: "Charging standard",     value: "DIN EN 61851-1 / ISO 15118-2 / (ISO 15118-20 via software update)" }
+        - { label: "Charging standard",     value: "DIN EN 61851-1 / ISO 15118-2 / ISO 15118-20" }
+        - { label: "AFIR",                  value: "Compliant for private charging points" }
         - { label: "Charging power",        value: "1.4 kW to 11 kW / 22 kW *" }
         - { label: "Rated voltage",         value: "230 V / 400 V / 1/3 AC" }
         - { label: "Rated frequency",       value: "50 Hz" }
