@@ -121,7 +121,7 @@ white,title=Hinweis,left*=2mm,right*=2mm,boxsep=1mm,bottom=1mm,top=1mm]#1\end{tc
         \Huge
         WARP4 Charger Betriebsanleitung\\\vspace{1cm}
         \large
-        Version 1.1\\\vspace{0.25cm}
+        Version 1.2\\\vspace{0.25cm}
         \today
     \end{center}
     \vfill \gfx{./img_warp4/warp4_front.png}
@@ -791,6 +791,11 @@ white,title=Hinweis,left*=2mm,right*=2mm,boxsep=1mm,bottom=1mm,top=1mm]#1\end{tc
 	Die jeweilige Firmware-Datei kann dann manuell im Webinterface hochgeladen
 	werden.
 
+    \subsection{Laden per ISO 15118-20 (AFIR)}\label{iso15118_20}
+    Die EU-Verordnung AFIR schreibt für private Ladepunkte, die ab dem
+    1.~Januar 2027 installiert oder erneuert werden, die Unterstützung von
+    ISO 15118-20 vor. Der WARP4 Charger erfüllt diese Anforderung.
+
 	\vfill
 	\null
 	\columnbreak
@@ -967,6 +972,9 @@ white,title=Hinweis,left*=2mm,right*=2mm,boxsep=1mm,bottom=1mm,top=1mm]#1\end{tc
         Sicht der Wallbox an. Detailliertere Informationen gibt die
         Unterseite \texttt{Ladestatus}. Hier kann außerdem ein Ladeprotokoll
         erzeugt werden, welches alle Werte des Ladevorgangs aufzeichnet.
+    \paragraph*{Laden per ISO 15118-20} Startet der Ladevorgang nicht, sollte
+        \texttt{Laden per ISO 15118-20} testweise deaktiviert und das Fahrzeug
+        erneut angeschlossen werden.
     \paragraph*{Messung durch eine Elektrofachkraft} Elektrische Probleme können von
         einer Elektrofachkraft diagnostiziert werden. Sie kann prüfen, ob alle Leiter
         korrekt angeschlossen sind.
@@ -1048,7 +1056,7 @@ white,title=Hinweis,left*=2mm,right*=2mm,boxsep=1mm,bottom=1mm,top=1mm]#1\end{tc
 
         \begin{description}[leftmargin=!,labelwidth=\widthof{\textbf{Fehlerstromerkennung}}]
             \setlength{\itemsep}{3pt}
-            \item[Ladestandard] DIN EN 61851‐1 / ISO 15118
+            \item[Ladestandard] DIN EN 61851‐1 / ISO 15118-2 / ISO 15118-20 (AFIR-konform)
             \item[Ladeleistung] Einstellbar von \SI{1,4}{\kilo\watt}
                   bis \SI{11}{\kilo\watt} / \SI{22}{\kilo\watt}~\footnote[7]{\label{fn:1} je nach Variante}
             \item[Fahrzeugladestecker] Typ 2
@@ -1083,8 +1091,13 @@ white,title=Hinweis,left*=2mm,right*=2mm,boxsep=1mm,bottom=1mm,top=1mm]#1\end{tc
         \end{description}
     \end{minipage}
 
+    \vfill
+    \null
+    \columnbreak
+
     \section{Konformitätserklärung}
     Die EU-Konformitätserklärung zur Wallbox ist in einem gesonderten Dokument verfügbar.
+    Dieses enthält auch die Herstellererklärung zur AFIR (ISO 15118-20).
 
     \section{Entsorgung}
     \begin{minipage}{0.43\textwidth}
@@ -1113,6 +1126,8 @@ white,title=Hinweis,left*=2mm,right*=2mm,boxsep=1mm,bottom=1mm,top=1mm]#1\end{tc
         01.06.2026 & 1.0     & Initialversion                  \\
         29.10.2026 & 1.1     & Beschreibung des Wiederher-\\
                    &         & stellungsmodus aktualisiert \\
+        22.12.2026 & 1.2     & Laden per ISO 15118-20 (AFIR)\\
+                   &         & hinzugefügt                 \\
         \bottomrule
     \end{tabular}
 
