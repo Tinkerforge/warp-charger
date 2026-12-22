@@ -25,7 +25,7 @@ We support over 100 devices from other manufacturers and can directly access the
 The WARP4 communicates with numerous smart meters, PV inverters, electricity storage systems, and heat pumps from various manufacturers. A complete compatibility list can be found in the documentation.
 
 ### Why is only the Pro version prepared for bidirectional charging and able to read out the SoC?
-Only the Pro version has an energy meter. We assume that this is necessary for bidirectional charging in order to react to problems with the power grid (anti-islanding protection). The SoC of a vehicle can be read out via ISO15118-2, but unfortunately not during an ongoing charging process. During charging, the Pro can calculate the state of charge using the energy meter.
+Only the Pro version has an energy meter. We assume that this is necessary for bidirectional charging in order to react to problems with the power grid (anti-islanding protection). The SoC of a vehicle can be read out via ISO15118-2, but unfortunately not during an ongoing charging process. During charging, the Pro can calculate the state of charge using the energy meter. When charging via ISO 15118-20, compatible vehicles continuously report their SoC.
 
 ### Which variant is suitable for billing?
 For billing, e.g. for company cars or at the workplace, we recommend the WARP4 Pro with a MID-certified meter and a charge log with energy recording. For applications that require an Eichrecht-compliant solution, the WARP4 is currently not suitable.
@@ -38,6 +38,9 @@ Yes, the WARP4 is on the list of eligible chargers under our company name "Tinke
 
 ### Does the WARP4 comply with §14a EnWG?
 Yes. The WARP4 supports grid-friendly control according to §14a EnWG, including an EEBUS interface for communication with the grid operator's control box standard.
+
+### Is the WARP4 AFIR-compliant?
+Yes. The WARP4 Charger Smart and Pro use ISO 15118-20 to meet the AFIR requirements for private charging points installed or renovated from January 1, 2027. After a firmware update, this also applies to chargers that have already been delivered. How to enable it is described under [Charge via ISO 15118-20](/webinterface/wallbox/iso15118.md#charge-via-iso-15118-20).
 
 
 ## Hardware

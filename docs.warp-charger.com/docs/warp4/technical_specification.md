@@ -8,7 +8,7 @@ sidebar_position: 4
 
 | Eigenschaft | Wert |
 |-|-|
-| Ladestandard | DIN EN 61851‐1 / ISO 15118-2 / (ISO 15118-20 über Softwareupdate) |
+| Ladestandard | DIN EN 61851‐1 / ISO 15118-2 / ISO 15118-20 |
 | Ladeleistung | 1,4 kW bis 11 kW / 22 kW* |
 | Nennspannung | 230 V / 400 V / 1/3 AC |
 | Nennfrequenz | 50 Hz |

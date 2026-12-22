@@ -39,7 +39,7 @@ Im Webinterface unter `Wallbox` -> `ISO 15118` werden die ISO-15118-Funktionen a
 
 * **Autocharge** aktivieren, um die automatische Ladefreigabe per Fahrzeugidentifikation
   zu nutzen.
-* **SoC auslesen** aktivieren, um den Ladestand des Fahrzeugs anzuzeigen. Diese Funktion
+* **Ladestand auslesen** aktivieren, um den Ladestand des Fahrzeugs anzuzeigen. Diese Funktion
   benötigt den eingebauten Stromzähler des WARP4 Charger Pro.
 
 ![image](/img/tutorials/soc_autocharge/iso15118_settings.png)

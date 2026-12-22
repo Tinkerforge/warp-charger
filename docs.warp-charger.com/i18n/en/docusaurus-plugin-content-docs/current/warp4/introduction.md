@@ -28,6 +28,7 @@ Depending on the variant, the WARP4 Charger offers the following features:
  * Integrated phase switching (single-phase / three-phase charging)
  * Integrated CP disconnection and intelligent vehicle wake-up
  * ISO 15118: Autocharge (vehicle identification via the charging cable) and reading of the state of charge (SoC)
+ * AFIR-compliant: charging via ISO 15118-20
  * Hardware-side prepared for bidirectional charging (V2H/V2G) (Pro)
  * PV excess charging incl. Eco Mode (dynamic tariff + PV excess)
  * Integrated charge management (static, dynamic) of up to 64 WARP Chargers

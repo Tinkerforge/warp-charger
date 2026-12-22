@@ -25,7 +25,7 @@ Wir unterstützen über 100 Geräte anderer Hersteller und können direkt auf di
 Die WARP4 kommuniziert mit zahlreichen Smart-Metern, PV-Wechselrichtern, Stromspeichern und Wärmepumpen verschiedener Hersteller. Eine vollständige Kompatibilitätsliste finden Sie in der Dokumentation.
 
 ### Warum ist nur die Pro Version für das bidirektionale Laden vorbereitet und kann den SoC auslesen?
-Nur die Pro Version verfügt über einen Stromzähler. Wir gehen davon aus, dass dieser für das bidirektionale Laden notwendig ist, um auf Probleme mit dem Stromnetz zu reagieren (NA-Schutz). Der SoC eines Fahrzeugs kann per ISO15118-2 ausgelesen werden, allerdings leider nicht während eines laufenden Ladevorgangs. Die Pro kann während des Ladevorgangs den Ladezustand über den Stromzähler mitrechnen.
+Nur die Pro Version verfügt über einen Stromzähler. Wir gehen davon aus, dass dieser für das bidirektionale Laden notwendig ist, um auf Probleme mit dem Stromnetz zu reagieren (NA-Schutz). Der SoC eines Fahrzeugs kann per ISO15118-2 ausgelesen werden, allerdings leider nicht während eines laufenden Ladevorgangs. Die Pro kann während des Ladevorgangs den Ladezustand über den Stromzähler mitrechnen. Beim Laden per ISO 15118-20 übermitteln kompatible Fahrzeuge den SoC laufend.
 
 ### Welche Variante ist abrechnungsgeeignet?
 Für eine Abrechnung, etwa bei Dienstwagen oder am Arbeitsplatz, empfehlen wir die WARP4 Pro mit MID-zertifiziertem Zähler und Ladelogbuch mit Energieerfassung. Für Anwendungen, bei denen eine eichrechtskonforme Lösung benötigt wird, ist WARP4 zurzeit nicht geeignet.
@@ -38,6 +38,9 @@ Ja, WARP4 steht in der Liste der förderfähigen Wallboxen unter unserem Firmenn
 
 ### Erfüllt WARP4 den §14a EnWG?
 Ja. Die WARP4 unterstützt die netzdienliche Steuerung nach §14a EnWG inklusive EEBUS-Schnittstelle zur Kommunikation mit dem Steuerbox-Standard des Netzbetreibers.
+
+### Ist WARP4 AFIR-konform?
+Ja. WARP4 Charger Smart und Pro erfüllen mit ISO 15118-20 die Anforderungen der AFIR an private Ladepunkte, die ab dem 1. Januar 2027 installiert oder erneuert werden. Das gilt nach einem Firmware-Update auch für bereits ausgelieferte Wallboxen. Die Aktivierung ist unter [Laden per ISO 15118-20](/docs/webinterface/wallbox/iso15118#laden-per-iso-15118-20) beschrieben.
 
 
 ## Hardware

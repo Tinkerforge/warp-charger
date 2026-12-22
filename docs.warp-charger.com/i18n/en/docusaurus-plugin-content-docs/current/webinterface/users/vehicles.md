@@ -49,10 +49,13 @@ As soon as a vehicle is connected, the following information is shown:
 :::info
 
 The state of charge is read from the vehicle once via ISO 15118 at the beginning of a
-charging session (*Read SoC* option in the ISO 15118 settings) and is then updated during
+charging session (*Read state of charge* option in the ISO 15118 settings) and is then updated during
 charging based on the energy charged as well as the battery capacity and charging
 efficiency stored in the profile. This requires the built-in energy meter of the WARP4
 Charger Pro.
+
+When [charging via ISO 15118-20](/webinterface/wallbox/iso15118.md#charge-via-iso-15118-20),
+the vehicle continuously reports its state of charge instead.
 
 :::
 

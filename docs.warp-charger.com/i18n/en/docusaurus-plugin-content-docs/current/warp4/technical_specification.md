@@ -8,7 +8,7 @@ sidebar_position: 4
 
 | Property | Value |
 |-|-|
-| Charging Standard | DIN EN 61851‐1 / ISO 15118-2 / (ISO 15118-20 via software update) |
+| Charging Standard | DIN EN 61851‐1 / ISO 15118-2 / ISO 15118-20 |
 | Charging Power | 1.4 kW to 11 kW / 22 kW* |
 | Nominal Voltage | 230 V / 400 V / single-phase/three-phase AC |
 | Nominal Frequency | 50 Hz |

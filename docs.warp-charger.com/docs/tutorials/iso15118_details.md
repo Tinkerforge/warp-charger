@@ -35,8 +35,8 @@ flowchart TD
     A["Fahrzeug eingesteckt<br/>(CP = 5&nbsp;% Duty Cycle)"] --> B["SLAC<br/>Powerline-Verbindung + MAC auslesen"]
     B -->|"erfolgreich"| C["IPv6 Neighbor Discovery (NDP)"]
     B -->|"fehlgeschlagen<br/>(kein PLC-Modem im Fahrzeug)"| F["IEC 61851<br/>Laden per PWM-Signal"]
-    C --> D["SDP (SECC Discovery Protocol)<br/>Standard &amp; Verschlüsselung aushandeln"]
-    D --> E{"Unterstützter<br/>Standard?"}
+    C --> D["SDP: Adresse, Port und Verschlüsselung"]
+    D --> E{"Protokollauswahl (SAP)<br/>ggf. nach TLS"}
     E -->|"ISO 15118-2"| G["ISO 15118-2"]
     E -->|"DIN SPEC 70121"| H["DIN SPEC 70121"]
     E -->|"ISO 15118-20"| I["ISO 15118-20"]
@@ -50,10 +50,11 @@ flowchart TD
    Fahrzeug seine MAC-Adresse, womit **Autocharge** funktioniert.
 2. **IPv6 Neighbor Discovery (NDP)** richtet die Netzwerkadressierung zwischen
    den beiden Teilnehmern ein.
-3. **SDP** (SECC Discovery Protocol) ist der Schritt, in dem Fahrzeug und
-   Wallbox festlegen, welcher der drei Standards (**DIN SPEC 70121**,
-   **ISO 15118-2** oder **ISO 15118-20**) gesprochen wird und ob die Verbindung
-   unverschlüsselt oder verschlüsselt aufgebaut wird.
+3. Über **SDP** (SECC Discovery Protocol) erfährt das Fahrzeug, unter welcher
+   Adresse und welchem Port es die Wallbox erreicht und ob TLS verwendet wird.
+4. Über die TCP-Verbindung handeln Fahrzeug und Wallbox das Protokoll aus
+   (**SupportedAppProtocol**, SAP). Bei einer verschlüsselten Verbindung
+   findet vorher der TLS-Handshake statt.
 
 Unterstützt das Fahrzeug gar kein Powerline-Modem (also weder DIN 70121 noch
 ISO 15118), schlägt SLAC fehl und die Wallbox lädt ganz normal nach
@@ -92,16 +93,14 @@ ist möglich, aber optional.
 ### ISO 15118-20
 
 Laden per AC oder DC, SoC-Auslesen sowohl während der DC- als auch der
-AC-Ladung. Verschlüsselung ist vorgeschrieben. Nach aktuellem Stand gehen wir
-außerdem davon aus, dass mit ISO 15118-20 auch **bidirektionales Laden**
-(V2H/V2G), also das Zurückspeisen aus dem Fahrzeug ins Haus- oder Stromnetz,
-möglich sein wird.
+AC-Ladung. Verschlüsselung ist vorgeschrieben. Für das **bidirektionale AC-Laden**
+(V2H/V2G), also das Zurückspeisen aus dem Fahrzeug ins Haus- oder Stromnetz, ist
+zusätzlich die Erweiterung **ISO 15118-20:AMD1** notwendig.
 
-Eine verschlüsselte Verbindung kann nur aufgebaut werden, wenn Wallbox und
-Fahrzeug Zertifikate besitzen, die von einem gemeinsamen Root-Zertifikat
-abgeleitet sind, dem beide vertrauen. Diese Zertifikate müssen regelmäßig (etwa
-alle drei Monate) erneuert werden. Die Abnahmen, die man benötigt, um diese
-Zertifikate zu bekommen und zu erneuern, laufen gerade erst an.
+Die Verbindung wird per TLS 1.3 verschlüsselt. Dabei prüfen Fahrzeug und Wallbox
+gegenseitig ihre Zertifikate: Die Wallbox weist sich mit einem Zertifikat für den
+privaten Einsatz (Private Environment, PE) aus, das Fahrzeug mit einem Zertifikat
+seines Herstellers.
 
 ## Was der WARP Charger aktuell unterstützt
 
@@ -118,21 +117,16 @@ anschließend ganz normal per AC (IEC 61851). Während dieser AC-Ladung kann der
 eingebauten Stromzähler anhand der ins Fahrzeug geflossenen Energie selbst
 weiterrechnen.
 
-Aktuell gilt also, egal welchen Standard das Fahrzeug unterstützt: Es wird kurz
-eine DC-Ladung gestartet, der SoC ausgelesen, die DC-Ladung wieder beendet und
-danach per AC geladen.
+Der WARP4 Charger kann **per ISO 15118-20 laden**. Ist diese Funktion
+aktiviert und unterstützt das Fahrzeug ISO 15118-20 beim AC-Laden, wird der gesamte
+Ladevorgang darüber gesteuert. Das Fahrzeug übermittelt den SoC dann laufend, der Umweg
+über eine DC-Ladung entfällt. Wie die Funktion eingerichtet wird, steht unter
+[Laden per ISO 15118-20](/docs/webinterface/wallbox/iso15118#laden-per-iso-15118-20).
 
-Daraus ergeben sich einige Einschränkungen:
-
-- **AC-Laden per ISO 15118-2** bringt gegenüber dem "normalen" Laden per PWM
-  keine großen Vorteile und wird von vielen Fahrzeugen nur schlecht
-  unterstützt. Es ist daher aktuell nicht sinnvoll.
-- **Verschlüsselte Verbindungen** kann der WARP Charger noch nicht aufbauen
-  (siehe [Ausblick](#ausblick)).
-- Bietet ein Fahrzeug mehrere Standards gleichzeitig an, wählt die Wallbox
-  derzeit in der Reihenfolge **ISO 15118-2 → DIN SPEC 70121 → ISO 15118-20**.
-  ISO 15118-20 befindet sich noch im Teststadium, wird aber in Zukunft das
-  bevorzugte Protokoll werden.
+Bietet ein Fahrzeug mehrere Standards an, wählt die Wallbox in der Reihenfolge
+**ISO 15118-20 → ISO 15118-2 → DIN SPEC 70121**. Die beiden älteren Standards werden nur
+zum Auslesen des SoC verwendet. AC-Laden per ISO 15118-2 bietet gegenüber dem Laden per
+PWM keine großen Vorteile und wird von vielen Fahrzeugen nur schlecht unterstützt.
 
 ## Unter der Haube
 
@@ -200,19 +194,9 @@ ausgerollt wird.
 
 ## Ausblick
 
-Folgende Funktionen sind in Vorbereitung bzw. langfristig geplant:
-
-- **Laden über ISO 15118-20:** Für Fahrzeuge, die ISO 15118-20 unterstützen,
-  wird es möglich sein, den SoC kontinuierlich auszulesen und direkt über ISO
-  15118 zu laden, ohne Umweg über IEC 61851. Damit sind auch eine
-  kontinuierliche SoC-Anzeige während der AC-Ladung, beliebige
-  Phasenumschaltung und Ladeströme unter 6 A möglich.
-- **Bidirektionales Laden (V2H/V2G):** Nach aktuellem Stand gehen wir davon aus,
-  dass über ISO 15118-20 auch ins Haus- oder Stromnetz gespeist werden
-  kann, sofern das Fahrzeug es unterstützt.
-- **Verschlüsselte Verbindungen (TLS):** Sobald produktive Zertifikate verfügbar
-  sind, kann die Wallbox verschlüsselte Verbindungen aufbauen und bevorzugt die
-  höherwertigen Protokolle wählen.
+**Bidirektionales Laden (V2H/V2G)** ist noch nicht verfügbar. Dafür ist die
+Erweiterung ISO 15118-20:AMD1 notwendig. Die Aktivierung von *Laden per ISO 15118-20*
+schaltet keine Rückspeisung frei.
 
 ## Weitere Informationen
 

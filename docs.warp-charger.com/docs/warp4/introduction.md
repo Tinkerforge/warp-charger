@@ -28,6 +28,7 @@ Die WARP4 Charger Wallbox verfügt, abhängig von der Variante, über folgende F
  * Integrierte Phasenumschaltung (1-phasiges / 3-phasiges Laden)
  * Integrierte CP-Trennung und intelligentes Aufwecken von Fahrzeugen
  * ISO 15118: Autocharge (Fahrzeugidentifikation über das Ladekabel) und Auslesen des Ladezustands (SoC)
+ * AFIR-konform: Laden per ISO 15118-20
  * Hardwareseitig für bidirektionales Laden (V2H/V2G) vorbereitet (Pro)
  * PV-Überschussladen inkl. Eco-Modus (dynamische Strompreise + PV-Überschuss)
  * Integriertes Lastmanagement (statisch, dynamisch) von bis zu 64 WARP Charger Wallboxen

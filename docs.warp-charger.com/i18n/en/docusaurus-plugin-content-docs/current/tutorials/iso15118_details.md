@@ -34,8 +34,8 @@ flowchart TD
     A["Vehicle plugged in<br/>(CP = 5&nbsp;% duty cycle)"] --> B["SLAC<br/>Establish powerline link + read MAC"]
     B -->|"successful"| C["IPv6 Neighbor Discovery (NDP)"]
     B -->|"failed<br/>(no PLC modem in vehicle)"| F["IEC 61851<br/>Charging via PWM signal"]
-    C --> D["SDP (SECC Discovery Protocol)<br/>Negotiate standard &amp; encryption"]
-    D --> E{"Supported<br/>standard?"}
+    C --> D["SDP: address, port and encryption"]
+    D --> E{"Protocol selection (SAP)<br/>after TLS if used"}
     E -->|"ISO 15118-2"| G["ISO 15118-2"]
     E -->|"DIN SPEC 70121"| H["DIN SPEC 70121"]
     E -->|"ISO 15118-20"| I["ISO 15118-20"]
@@ -48,9 +48,11 @@ flowchart TD
    vehicle transmits its MAC address, which is what makes **Autocharge** work.
 2. **IPv6 Neighbor Discovery (NDP)** sets up the network addressing between the two
    participants.
-3. **SDP** (SECC Discovery Protocol) is the step in which vehicle and charger determine
-   which of the three standards (**DIN SPEC 70121**, **ISO 15118-2**, or **ISO 15118-20**)
-   is spoken and whether the connection is established unencrypted or encrypted.
+3. **SDP** (SECC Discovery Protocol) tells the vehicle which address and port to use
+   to reach the charger and whether to use TLS.
+4. The vehicle and charger negotiate the application protocol over TCP
+   (**SupportedAppProtocol**, SAP). For an encrypted connection the TLS handshake
+   takes place first.
 
 If the vehicle has no powerline modem at all (i.e. neither DIN 70121 nor ISO 15118), SLAC
 fails and the charger charges normally according to **IEC 61851** (charging via PWM signal
@@ -88,14 +90,12 @@ optional.
 ### ISO 15118-20
 
 Charging via AC or DC, reading the SoC during both DC and AC charging. Encryption is
-mandatory. Based on the current state, we also assume that ISO 15118-20 will make
-**bidirectional charging** (V2H/V2G) possible, i.e. feeding energy back from the vehicle
-into the home or grid.
+mandatory. **Bidirectional AC charging** (V2H/V2G), i.e. feeding energy back from the
+vehicle into the home or grid, additionally requires the amendment **ISO 15118-20:AMD1**.
 
-An encrypted connection can only be established if the charger and the vehicle have
-certificates derived from a common root certificate that both trust. These certificates
-have to be renewed regularly (roughly every three months). The approvals required to obtain
-and renew these certificates are only just getting started.
+The connection is encrypted with TLS 1.3. The vehicle and charger verify each other's
+certificates: the charger identifies itself with a certificate for private use (Private
+Environment, PE), the vehicle with a certificate from its manufacturer.
 
 ## What the WARP charger currently supports
 
@@ -111,19 +111,16 @@ this AC charging, the [WARP4 Charger Pro](@current-charger/introduction) can kee
 calculating the SoC itself via its built-in energy meter, based on the energy that has
 flowed into the vehicle.
 
-So currently, regardless of which standard the vehicle supports: a DC charging session is
-briefly started, the SoC is read out, the DC charging session is ended again, and charging
-then continues via AC.
+The WARP4 Charger can **charge via ISO 15118-20**. If this
+function is enabled and the vehicle supports ISO 15118-20 for AC charging, it controls the
+entire charging session. The vehicle then reports its SoC continuously, without the detour
+via a DC charging session. The setup is described under
+[Charge via ISO 15118-20](/webinterface/wallbox/iso15118.md#charge-via-iso-15118-20).
 
-This results in a few limitations:
-
-- **AC charging via ISO 15118-2** offers no major advantages over "normal" charging via
-  PWM and is only poorly supported by many vehicles. It is therefore currently not useful.
-- **Encrypted connections** cannot yet be established by the WARP charger (see
-  [Outlook](#outlook)).
-- If a vehicle offers several standards at the same time, the charger currently selects
-  them in the order **ISO 15118-2 → DIN SPEC 70121 → ISO 15118-20**. ISO 15118-20 is still
-  in the testing stage, but will become the preferred protocol in the future.
+If a vehicle offers several standards, the charger selects them in the order
+**ISO 15118-20 → ISO 15118-2 → DIN SPEC 70121**. The two older standards are only used to
+read the SoC. AC charging via ISO 15118-2 offers no major advantages over charging via PWM
+and is only poorly supported by many vehicles.
 
 ## Under the hood
 
@@ -182,18 +179,8 @@ tested with many real vehicles.
 
 ## Outlook
 
-The following functions are in preparation or planned for the long term:
-
-- **Charging via ISO 15118-20:** For vehicles that support ISO 15118-20, it will be
-  possible to read the SoC continuously and to charge directly via ISO 15118, without the
-  detour through IEC 61851. This also enables a continuous SoC display during AC charging,
-  arbitrary phase switching, and charging currents below 6 A.
-- **Bidirectional charging (V2H/V2G):** Based on the current state, we assume that
-  ISO 15118-20 will also allow feeding energy back into the home or grid, provided the
-  vehicle supports it.
-- **Encrypted connections (TLS):** As soon as productive certificates are available, the
-  charger can establish encrypted connections and preferentially choose the higher-grade
-  protocols.
+**Bidirectional charging (V2H/V2G)** is not available yet. It requires the amendment
+ISO 15118-20:AMD1. Enabling *Charge via ISO 15118-20* does not enable feeding energy back.
 
 ## Further information
 

@@ -50,10 +50,13 @@ Sobald ein Fahrzeug verbunden ist, werden folgende Informationen angezeigt:
 :::info
 
 Der Ladestand wird zu Beginn eines Ladevorgangs einmalig per ISO 15118 vom Fahrzeug
-ausgelesen (Option *SoC auslesen* in den ISO-15118-Einstellungen) und anschließend
+ausgelesen (Option *Ladestand auslesen* in den ISO-15118-Einstellungen) und anschließend
 während des Ladens anhand der geladenen Energie sowie der im Profil hinterlegten
 Batteriekapazität und Ladeeffizienz fortgeschrieben. Hierfür wird der eingebaute
 Stromzähler des WARP4 Charger Pro benötigt.
+
+Beim [Laden per ISO 15118-20](/docs/webinterface/wallbox/iso15118#laden-per-iso-15118-20)
+übermittelt das Fahrzeug den Ladestand stattdessen laufend.
 
 :::
 

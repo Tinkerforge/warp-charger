@@ -37,7 +37,7 @@ The basic procedure is:
 In the web interface, the ISO 15118 functions are enabled under `Charger` -> `ISO 15118`:
 
 * Enable **Autocharge** to use automatic charge authorization via vehicle identification.
-* Enable **Read SoC** to display the vehicle's state of charge. This function requires the
+* Enable **Read state of charge** to display the vehicle's state of charge. This function requires the
   built-in energy meter of the WARP4 Charger Pro.
 
 ![image](/img/tutorials/soc_autocharge/iso15118_settings.png)
