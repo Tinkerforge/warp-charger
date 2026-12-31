@@ -14,7 +14,7 @@ Im Lieferumfang des WARP Energy Managers 2.0 befinden sich:
     -   2-pol Schraubklemme 5 mm (230 VAC Stromversorgung (L+N))
     -   4-pol Schraubklemme 5 mm (2x Relaisausgang)
     -   4-pol Schraubklemme 3.5 mm (RS485 Modbus-RTU)
-    -   4-pol Schraubklemme 3.5 mm (SG-Ready Ausgang)
+    -   4-pol Schraubklemme 3.5 mm (SG-Ready-Ausgang)
     -   6-pol Schraubklemme 3.5 mm (4x Eingang)
 -   Betriebsanleitung inkl. individueller WLAN-Zugangsdaten
 -   RJ45-LAN-Winkeladapter
@@ -100,11 +100,11 @@ potentialfreie Kontakte. An diesen können Schließer oder
 Öffner angeschlossen werden. Das Verhalten des Energiemanagers in Bezug
 auf diese Eingänge kann im Webinterface konfiguriert werden.
 Jeweils zwei Eingänge besitzen einen Common (C)-Anschluss.
-Dieser ist mit einer Seite des Schließes/ Öffners
+Dieser ist mit einer Seite des Schließers/Öffners
 zu verbinden. Die andere Seite ist dann auf den jeweiligen
 Eingang zu legen.
 
-### SG-Ready Ausgang
+### SG-Ready-Ausgang
 
 Wärmepumpen, die über eine [SG-Ready](https://www.waermepumpe.de/normen-technik/sg-ready/)-Schnittstelle
 gesteuert werden können, können hier angeschlossen werden.

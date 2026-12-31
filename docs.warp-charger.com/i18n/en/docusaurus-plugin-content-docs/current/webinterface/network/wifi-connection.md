@@ -15,9 +15,9 @@ There is a tutorial that also covers integrating a [WARP Charger](@current-charg
 
 :::
 
-<Screenshot id="network/wifi" alt="Wi-Fi connection settings" />
+<Screenshot id="network/wifi" alt="WiFi connection settings" />
 
-By pressing the *Network Search* button, a menu opens where the desired WiFi network can be selected.
+By pressing the *Search for networks* button, a menu opens where the desired WiFi network can be selected.
 The network name (SSID) and BSSID are then automatically entered, and the connection is activated on restart. If necessary, the passphrase of the
 selected network must now be entered. Additionally, the IP configuration (DHCP, static) can be set and a reception optimization can be enabled. The reception optimization
 then uses the old 802.11b mode.

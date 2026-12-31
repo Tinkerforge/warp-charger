@@ -138,7 +138,7 @@ Further information is available in the web interface documentation: [Settings](
 ### WiFi Connection
 
 One option for integrating the WARP Charger / WARP Energy Manager into a network is
-via WiFi. By pressing the "Network Search" button, a menu opens
+via WiFi. By pressing the "Search for networks" button, a menu opens
 where the desired WiFi network can be selected.
 
 <Screenshot id="network/wifi_search" alt="Network search with the WiFi networks found" />
@@ -147,7 +147,7 @@ The network name (SSID) and BSSID are then automatically entered, and the
 connection is activated on restart. If necessary, the
 passphrase for the selected network must now be entered.
 
-<Screenshot id="network/wifi" alt="Wi-Fi connection settings" />
+<Screenshot id="network/wifi" alt="WiFi connection settings" />
 
 The configuration can now be saved with the Save button.
 The WARP Charger / WARP Energy Manager will then connect to the
@@ -170,7 +170,7 @@ it can always be active or only when the connection to another
 WiFi or LAN is not configured or has failed.
 Additionally, the access point can be completely disabled.
 
-<Screenshot id="network/wifi_access_point" alt="Wi-Fi access point settings" />
+<Screenshot id="network/wifi_access_point" alt="WiFi access point settings" />
 
 We recommend never completely disabling the access point, as otherwise
 if the connection to another network fails, the
@@ -224,5 +224,5 @@ and has the latest firmware, configuration can begin.
 
 The configuration depends on the individual circumstances.
 A WARP Charger is configured from the factory so that charging processes begin directly
-after connecting a vehicle. NFC user authorization, charge management,
+after connecting a vehicle. The charge release via NFC tag, charge management,
 setting up other devices (energy meters), or PV excess charging can now be configured.

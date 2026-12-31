@@ -39,11 +39,11 @@ dass die Zuleitung zu den Wallboxen und der Hausanschluss nicht überlastet werd
 nutzt gegebenenfalls einen vorhandenen PV-Überschuss aus (siehe [PV-Überschussladen](/tutorials/pv_excess_charging.md))
 und versucht Schaltvorgänge zu minimieren.
 
-## Schritt 1: Konfiguration fremdgesteuerte Wallboxen
+## Schritt 1: Konfiguration fremdgesteuerter Wallboxen
 
 Um das Lastmanagement zu verwenden, muss zunächst auf allen Wallboxen,
-die gesteuert werden sollen, der Fremdsteuerungsmodus unter
-`Energiemanagement` -> `Wallboxen` auf "fremdgesteuert"
+die gesteuert werden sollen, die Fremdsteuerung unter
+`Energiemanagement` -> `Wallboxen` auf "Fremdgesteuert"
 konfiguriert werden. In diesem Modus lädt eine Wallbox nur noch, wenn
 der Ladevorgang vom Lastmanager freigegeben wird.
 
@@ -64,9 +64,9 @@ zu finden und genauso durchführbar wie hier beschrieben.
 :::
 
 Auf der Wallbox, die die anderen Wallboxen steuern soll (dem
-Lastmanager), muss zunächst der Fremdsteuerungsmodus "Lastmanager"
+Lastmanager), muss zunächst die Fremdsteuerung "Lastmanager / PV-Überschussladen"
 gewählt werden. Zusätzlich muss hier jede Wallbox, die gesteuert werden
-soll, als "Kontrollierte Wallbox" hinzugefügt werden. Bei Klick auf
+soll, unter "Kontrollierte Wallboxen" hinzugefügt werden. Bei Klick auf
 "Wallbox hinzufügen" erscheinen nach wenigen Sekunden alle Wallboxen,
 die vom Lastmanager erreicht werden können. Durch Klicken auf eine
 gefundene Wallbox wird diese hinzugefügt. Wallboxen, die nicht
@@ -74,7 +74,7 @@ hinzugefügt werden können, werden grau hinterlegt.
 
 Hier kann auch die Phasenrotation einer Wallbox konfiguriert werden,
 so diese bekannt ist. Der Lastmanager kann bessere Entscheidungen treffen,
-wenn die Phasenrotation (eines Teils) der gesteuerten Wallboxen bekannst ist.
+wenn die Phasenrotation (eines Teils) der gesteuerten Wallboxen bekannt ist.
 [Siehe hier für Details](#phase_rotation)
 
 <Screenshot id="energy_management/chargers_add" alt="Hinzufügen einer Wallbox mit Liste der gefundenen Wallboxen" />
@@ -87,7 +87,7 @@ Zuleitung der Wallboxen.
 
 :::info
 Hier kann außerdem die zentrale Verwaltung aktiviert werden:
-Ladevorgänge von kontrollierten Wallboxen werden dann im Ladelogbuch des
+Ladevorgänge von kontrollierten Wallboxen werden dann im Ladetracker des
 Lastmanagers aufgezeichnet und Benutzer/NFC-Tags vom Lastmanager geprüft.
 :::
 
@@ -111,9 +111,9 @@ Zunächst muss der eben konfigurierte Stromzähler ausgewählt werden.
 
 Danach muss der **Maximale Strom am Netzanschluss** konfiguriert werden.
 Dieser ist typischerweise der Nennwert der Absicherung.
-Das dynamische Lastmanagment stellt sicher, dass dieser Wert nicht überschritten wird.
+Das dynamische Lastmanagement stellt sicher, dass dieser Wert nicht überschritten wird.
 
-Als letztes muss der zu erwartende **Stromverbrauch des größten Verbrauchers** konfiguriert werden.
+Als letztes muss der zu erwartende **Strombedarf des größten Einzelverbrauchers** konfiguriert werden.
 Dieser kann beispielsweise ein Durchlauferhitzer oder eine Wärmepumpe sein, mindestens aber
 16 Ampere aus einer Schuko-Dose. Der Wert gibt den größten zu er­war­ten­den plötz­li­chen Sprung des Strom­bezugs am Zähler an, den das dy­na­mi­sche Last­manage­ment kurz­fris­tig (in unter 30 Sekunden) kom­pen­sieren können muss.
 
@@ -147,7 +147,7 @@ werden.
 Der Watchdog erlaubt es der steuernden Wallbox, auf Ausfälle einer
 externen Steuerung zu reagieren. Falls über die API der Wallbox nicht
 mindestens alle 30 Sekunden der verfügbare Strom gesetzt wird und der
-Watchdog aktiv ist, wird der verfügbare Strom wieder zurück auf den
+Watchdog aktiv ist, wird der verfügbare Strom wieder zurück auf den Wert
 **Voreingestellt verfügbarer Strom** gesetzt. Falls die externe
 Steuerung später wieder läuft, wird der Watchdog zurückgesetzt.
 
@@ -188,9 +188,9 @@ falls PV-Überschussladen oder dynamisches Lastmanagement verwendet werden.
 
 WARP Charger Pro können den realen Strombezug des Fahrzeugs pro Phase
 messen. Mit dieser Information kann das Lastmanagement effizienter Strom
-verteilen: Falls beispielsweise der Strombezug eines Fahrzeug sinkt,
-weil der Akku bald voll ist, oder ein Fahrzeug, das nur mit 16 laden
-kann, an einer 64 Wallbox angeschlossen ist, kann der übrige Strom auf
+verteilen: Falls beispielsweise der Strombezug eines Fahrzeugs sinkt,
+weil der Akku bald voll ist, oder ein Fahrzeug, das nur mit 16 A laden
+kann, an einer 22-kW-Wallbox angeschlossen ist, kann der übrige Strom auf
 andere Wallboxen im Lastmanagementverbund verteilt werden.
 
 Damit ein Fahrzeug mehr Strom anfordern kann, darf das Lastmanagement
@@ -215,16 +215,16 @@ sobald die Startphase beendet ist. Dieser Spielraum ist notwendig, damit
 das Fahrzeug mehr Strom anfordern kann.
 
 Viele Fahrzeuge laden nicht exakt mit dem vorgegebenen Ladestrom,
-sondern unterstützen nur Abstufungen von beispielsweise 0,5. Ein solches
-Fahrzeug würde also bei einer Stromvorgabe von 6,23 nur mit 6 laden und
-müsste mehr als 6,5 zugeteilt bekommen, damit es von der Stufe 6 auf die
-Stufe 6,5 springt. Damit dieses Fahrzeug mehr Strom anfordern kann,
-müsste der Spielraum also mehr als 0,5 betragen.
+sondern unterstützen nur Abstufungen von beispielsweise 0,5 A. Ein solches
+Fahrzeug würde also bei einer Stromvorgabe von 6,23 A nur mit 6 A laden und
+müsste mehr als 6,5 A zugeteilt bekommen, damit es von der Stufe 6 A auf die
+Stufe 6,5 A springt. Damit dieses Fahrzeug mehr Strom anfordern kann,
+müsste der Spielraum also mehr als 0,5 A betragen.
 
 ### Minimaler Ladestrom
 
 Der minimale Ladestrom ist der Strom, der für eine Wallbox zur Verfügung
-stehen muss, damit diese lädt. Dieser Strom muss mindestens 6 betragen.
+stehen muss, damit diese lädt. Dieser Strom muss mindestens 6 A betragen.
 Bestimmte Fahrzeuge laden aber erst bei höheren Strömen effizient. Mit
 einem WARP Charger Pro kann der Leistungsfaktor ermittelt werden.
 
@@ -237,7 +237,7 @@ Fahrzeuge gleichzeitig laden können. Maximal sind
 Ladevorgänge gleichzeitig möglich. Falls beispielsweise nicht möglichst
 viele Fahrzeuge zwar langsam, dafür aber gleichzeitig geladen werden
 sollen, sondern mehrere Fahrzeuge möglichst schnell nacheinander geladen
-werden sollen, kann der minimale Ladestrom auf 32 gesetzt werden.
+werden sollen, kann der minimale Ladestrom auf 32 A gesetzt werden.
 
 ### Phasenrotation {#phase_rotation}
 

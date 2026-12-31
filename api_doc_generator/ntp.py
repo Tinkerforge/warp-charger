@@ -25,7 +25,7 @@ ntp = Module("ntp",
                 T({'de': "Gibt an, ob das Gerät per NTP seine Zeit synchronisieren soll. Die erhaltene Zeit wird zur Bestimmung der Startzeitpunkte von getrackten Ladevorgängen und im Ereignislog verwendet.",
                    'en': "Specifies whether the device should synchronize its time via NTP. The obtained time is used to determine the start times of tracked charging sessions and in the event log."})),
             "use_dhcp":  Elem.BOOL(
-                T({'de': "Gibt an, ob das Gerät NTP-Server per DHCP empfangen soll. Funktioniert nur, wenn DHCP zur IP-Addressvergabe verwendet wird.",
+                T({'de': "Gibt an, ob das Gerät NTP-Server per DHCP empfangen soll. Funktioniert nur, wenn DHCP zur IP-Adressvergabe verwendet wird.",
                    'en': "Specifies whether the device should receive NTP servers via DHCP. Only works if DHCP is used for IP address assignment."})),
             "timezone":  Elem.STRING(
                 T({'de': "Die Zeitzone, in der sich das Gerät befindet. z.B. \"Europe/Berlin\"",

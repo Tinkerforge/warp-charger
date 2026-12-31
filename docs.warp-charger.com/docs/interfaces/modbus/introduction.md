@@ -21,7 +21,7 @@ Folgende Zugriffsarten stehen zur Auswahl:
  * `Nur Lesezugriff (Schreibzugriffe ignorieren)`
  * `Lese-/Schreibzugriff`
 
-Zusätzlich kann der Modbus/TCP-Port eingestellt werden und eine Registertablle
+Zusätzlich kann der Modbus/TCP-Port eingestellt werden und eine Registertabelle
 ausgewählt werden:
 
  * `WARP Charger`
@@ -29,7 +29,7 @@ ausgewählt werden:
  * `Kompatibel zu Keba P30 C-Series`
  * `SunSpec (Stromzähler der Wallbox als Modell 213)`
 
-Aktuell wird die [WARP Charger Registertablle](/interfaces/modbus/registertable.mdx) sowie
+Aktuell wird die [WARP Charger Registertabelle](/interfaces/modbus/registertable.mdx) sowie
 die Registertabellen von `Bender CC613` und der `Keba C-Series` unterstützt.
 
 Wählt man eine der Fremd-Registertabellen simuliert der WARP Charger die

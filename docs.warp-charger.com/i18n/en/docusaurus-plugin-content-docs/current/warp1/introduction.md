@@ -22,7 +22,7 @@ current can be reduced from 16 A (three-phase 11 kW) or 32 A (three-phase 22 kW)
 settings in the charger. A minimum of 6 A is possible.
 
 After plugging the Type 2 charging plug into the vehicle, a blue LED on the front panel of
-the charger indicates the charging status. The charging capability of the charger can be
+the charger indicates the charge status. The charging capability of the charger can be
 disabled via a key switch. Inside the front LED there is a button with which an active
 charging process can be stopped immediately.
 
@@ -32,13 +32,13 @@ charging process can be stopped immediately.
 
 The WARP1 Charger Basic is the simplest model. With it, an electric vehicle can be charged
 according to DIN EN 61851-1 Mode 3. The maximum charging current is specified via switch
-settings in the charger. The charging status is indicated by the blue front LED.
+settings in the charger. The charge status is indicated by the blue front LED.
 
 ### WARP1 Charger Smart
 
 The WARP1 Charger Smart series is additionally equipped with a WiFi controller. This can
 open its own WiFi as an access point or be integrated into an existing network. The charger
-has its own web interface, on which the current charging status is displayed and settings
+has its own web interface, on which the current charge status is displayed and settings
 can be made. For example, the charging power can be configured via the web interface. The
 charger can also be remotely controlled via its MQTT interface.
 

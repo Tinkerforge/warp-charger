@@ -20,9 +20,9 @@ Depending on the variant, the WARP2 Charger offers the following features:
  * Single-phase or three-phase connection, available as 11 kW and 22 kW variants
  * Maximum charging current adjustable from 6 A to 16 A (three-phase 11 kW) or from 6 A to 32 A (three-phase 22 kW)
  * Status indication via the blue LED and front button for immediately aborting a charging process
- * WLAN- and LAN-capable controller with web interface (Smart, Pro)
+ * WiFi- and LAN-capable controller with web interface (Smart, Pro)
  * MQTT, HTTP, Modbus TCP and OCPP interfaces (Smart, Pro)
- * Charging authorization via NFC (RFID) (Smart, Pro)
+ * Charge release via NFC (RFID) (Smart, Pro)
  * Integrated load management for sharing a power connection (Smart, Pro)
  * Integrated MID-certified energy meter (Pro)
  * Support for §14a EnWG, "Controllable Consumption Device"
@@ -46,18 +46,18 @@ conductor cross-section of the Type 2 charging cable of the charger. The maximum
 slide switches in the charger.
 
 After inserting the Type 2 charging plug into the vehicle, the blue LED on the
-front panel of the charger indicates the charging status of the vehicle. Inside the LED there
+front panel of the charger indicates the charge status of the vehicle. Inside the LED there
 is a button with which an active charging process can be aborted immediately.
 
 ### WARP2 Charger Smart
 
-In addition to the Basic functions, the WARP2 Charger Smart is equipped with a WLAN- and
-LAN-capable controller. This can open its own WLAN as an access point
+In addition to the Basic functions, the WARP2 Charger Smart is equipped with a WiFi- and
+LAN-capable controller. This can open its own WiFi as an access point
 or be integrated into an existing network. Alternatively, a connection via LAN is possible.
 For this, a LAN cable can be routed into the charger.
 
-The web interface of the WARP2 Charger Smart can be accessed via WLAN or LAN.
-On this, the current charging status can be viewed and settings on the charger can be
+The web interface of the WARP2 Charger Smart can be accessed via WiFi or LAN.
+On this, the current charge status can be viewed and settings on the charger can be
 made. For example, the charging behavior and the maximum charging power can be configured via the web interface.
 Via various interfaces the current state of the charger can be monitored
 remotely. The integration of the charger into other systems is thus possible via these interfaces.

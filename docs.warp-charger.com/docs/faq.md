@@ -69,7 +69,7 @@ WARP4 Pro verfügt über ein Sichtfenster im Gehäuse um von außen das Display 
 
 ### Upgrade von WARP3 Smart auf WARP3 Pro
 
-Der Unterschied zwischen den beiden Versionen besteht in dem zusätzlich installierten MID geeichten Stromzähler. Bei WARP3 kann dieser nachgerüstet werden. Dazu muss nur der Klemmblock nach links geschoben werden und zusätzlich der Stromzähler installiert werden. Dieser wird mit einem Daten-Verbindungskabel am EVSE angeschlossen. Zusätzlich ist ein Verbindungskabel zwischen Klemmen und Stromzähler notwendig. Alle drei Bauteile sind im Shop erhätlich:
+Der Unterschied zwischen den beiden Versionen besteht in dem zusätzlich installierten MID geeichten Stromzähler. Bei WARP3 kann dieser nachgerüstet werden. Dazu muss nur der Klemmblock nach links geschoben werden und zusätzlich der Stromzähler installiert werden. Dieser wird mit einem Daten-Verbindungskabel am EVSE angeschlossen. Zusätzlich ist ein Verbindungskabel zwischen Klemmen und Stromzähler notwendig. Alle drei Bauteile sind im Shop erhältlich:
 
 * [Stromzähler DSZ15DZMOD-3x80A](https://shop.warp-charger.com/de/spare-parts/warp3-spare-parts/electricity-meter-dsz15dzmod-3x80a.html)
 * [Anschlusskabel für DSZ15DZMOD-3x80A](https://shop.warp-charger.com/de/catalog/product/view/id/1036/s/anschlusskabel-fuer-dsz15/category/63/)
@@ -77,7 +77,7 @@ Der Unterschied zwischen den beiden Versionen besteht in dem zusätzlich install
 
 ### Upgrade von WARP2 auf WARP3
 
-Aufgrund des modularen Aufbaus der Wallboxen ist auch ein Upgrade der Hardware prinzipiell möglich. Der Umbau ist vergleichsweise umfangreich, da die gesamte Technik der Wallbox getauscht werden muss. Nur das Ladekabel und das Gehäuse, der Stromzähler, sowie das verbaute NFC Bricklet können wiederverwendet werden. Alle Teile sind auch einzeln in unserem Shop erhätlich:
+Aufgrund des modularen Aufbaus der Wallboxen ist auch ein Upgrade der Hardware prinzipiell möglich. Der Umbau ist vergleichsweise umfangreich, da die gesamte Technik der Wallbox getauscht werden muss. Nur das Ladekabel und das Gehäuse, der Stromzähler, sowie das verbaute NFC Bricklet können wiederverwendet werden. Alle Teile sind auch einzeln in unserem Shop erhältlich:
 
 * [WARP3 Ersatzteile](https://shop.warp-charger.com/de/spare-parts/warp3-spare-parts.html)
 
@@ -92,7 +92,7 @@ Auf Tinkerunity gibt es zu dem Thema auch weitere Informationen: [Link](https://
 Die Version WARP4 Charger Pro ist hardwareseitig auf das bidirektionale Laden vorbereitet. Vollständig technisch umsetzbar ist dies zur Zeit für uns noch nicht, da gewisse technische Details noch nicht geklärt sind (z.B. NA-Schutz).
 Wir gehen aber davon aus, dass wir diese Funktion per Softwareupdate nachreichen können.
 
-Aktuell in den Medien oder von Fahrzeugherstellern beworbene Lösungen entsprechen keinem Standard und sind Insellösungen der jeweiligen Hersteller. Hierbei wurde jeweils eine properitäre Lösung geschaffen, die mit der beworbenen Kombination aus Fahrzeug und Wallbox funktioniert,
+Aktuell in den Medien oder von Fahrzeugherstellern beworbene Lösungen entsprechen keinem Standard und sind Insellösungen der jeweiligen Hersteller. Hierbei wurde jeweils eine proprietäre Lösung geschaffen, die mit der beworbenen Kombination aus Fahrzeug und Wallbox funktioniert,
 nicht aber mit anderen Fahrzeugen oder Wallboxen.
 
 

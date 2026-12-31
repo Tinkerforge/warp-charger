@@ -23,8 +23,8 @@ jeweils eine der mitgelieferten NFC-Karten zugeordnet wurde. Diese können umben
 
 Ein neuer Nutzer kann mittels Klicken auf den +-Button hinzugefügt werden. Anschließend öffnet sich
 ein Modalfenster, in dem der eigentliche Benutzername, der Anzeigename (für die Anzeige im Ladetracker) und
-der dem Nutzer erlaube maximale Ladestrom eingestellt werden können. Zusätzlich kann dem Nutzer ein Passwort
-fur die HTTP-Anmeldung (siehe folgenden Abschnitt) gegeben werden.
+der dem Nutzer erlaubte maximale Ladestrom eingestellt werden können. Zusätzlich kann dem Nutzer ein Passwort
+für die HTTP-Anmeldung (siehe folgenden Abschnitt) gegeben werden.
 
 <Screenshot id="users/edit" alt="Bearbeiten eines Benutzers mit NFC-Tag und Fahrzeug" />
 
@@ -46,7 +46,7 @@ Es können beliebige NFC-Tags der Typen 1 bis 5 sowie Mifare Classic angelernt w
 Sollen mehrere Nutzer angelegt werden, so empfehlen wir, diese direkt nacheinander anzulegen. Anschließend müssen
 die Änderungen gespeichert und die Wallbox neugestartet werden, damit die Änderungen übernommen werden.
 
-Damit Ladevorgänge nur für berechtige Benutzer erlaubt sind, muss dann die Ladefreigabe aktiviert werden.
+Damit Ladevorgänge nur für berechtigte Benutzer erlaubt sind, muss dann die Ladefreigabe aktiviert werden.
 
 :::info
 Falls mehrere Wallboxen die gleichen Benutzer/NFC-Tags verwenden sollen,
@@ -87,7 +87,7 @@ kein Passwort gegeben wird.
 :::note
 
 Wenn die Zugangsdaten der HTTP-Anmeldung verloren
-gegangen sind, kann nur uber den Wiederherstellungsmodus
+gegangen sind, kann nur über den Wiederherstellungsmodus
 oder nach einem Zurücksetzen auf den Werkszustand wieder darauf
 zugegriffen werden.
 

@@ -22,9 +22,8 @@ einzuspeisen. Die Maximierung der Eigenstromnutzung steht hier im Vordergrund. D
 
 Folgende Einstellungen können auf der Seite vorgenommen werden:
  * **Überschussladen aktiviert**: Schaltet den PV-Überschussregler ein oder aus.
- * **Standardlademodus**: Der Lademodus, der bei einem Neustart des WARP3 Chargers verwendet wird.
  * **Stromzähler**: Der Stromzähler, mit dem der PV-Überschuss gemessen wird. Dieser Stromzähler muss unter [Stromzähler](/docs/webinterface/energy_management/energy_meters) angelegt werden.
- * **Min+PV: Mindestladeleistung**: Legt fest, welche Leistung im *Min+PV*-Lademodus aus dem Netz bezogen werden darf.
+ * **Min + PV: Mindestladeleistung**: Legt fest, welche Leistung im *Min + PV*-Lademodus aus dem Netz bezogen werden darf.
  * **Regelverhalten**: Legt fest, auf welchen Netzbezug geregelt werden soll, damit beispielsweise ein Batteriespeicher höher oder niedriger priorisiert wird als das Laden von Fahrzeugen.
  * **Wolkenfilter**: Stellt die Trägheit der Regelung ein. Bei wechselnd bewölktem Wetter ist es sinnvoll, dass die Regelung träge reagiert, damit kurze Schwankungen der PV-Leistung geglättet werden.
 
@@ -32,7 +31,7 @@ Ist ein Batteriespeicher vorhanden regelt dieser gegen die PV-Überschussregelun
 Dazu müssen folgende Einstellungen vorgenommen werden:
  * **Stromzähler**: Der Stromzähler, der dem Batteriespeicher zugeordnet ist
  * **Speicherpriorität**: Hier kann konfiguriert werden ob Wallboxen oder der Speicher höher priorisiert werden.
- * **Bezugs- und Einspeisetoleranz**: Der Regelwert auf dem geregelt wird.
+ * **Bezugs- und Einspeise-Toleranz**: Der Regelwert, auf den geregelt wird.
 
 ## Anforderungen an den Stromzähler
 

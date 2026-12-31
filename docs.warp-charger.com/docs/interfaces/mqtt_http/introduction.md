@@ -59,7 +59,7 @@ mosquitto_pub -t "warp/AbCd/evse/global_current_update" -m "{\"current\": 8000}"
 
 :::info
 
-Zur Vereinfachung wird hier [`evse/global_current_update`](api_reference/evse.mdx#evse_global_current) verwendet. Der mit dieser API gesetzte Strom wird im Flash des Ladecontrollers gespeichert und sollte deshalb **nicht häufig** gesetzt werden, um den Flash zu schonen. Häufige Änderungen des Ladestroms (z.B. für eine externe Steuerung, ein PV-Überschussladen ö.Ä. ) sollten stattdessen über die API [`evse/external_current_update`](api_reference/evse.mdx#evse_external_current) erfolgen, die auf der Unterseite Wallbox -> Einstellung mit dem Punkt "Externe Steuerung" aktiviert werden kann.
+Zur Vereinfachung wird hier [`evse/global_current_update`](api_reference/evse.mdx#evse_global_current) verwendet. Der mit dieser API gesetzte Strom wird im Flash des Ladecontrollers gespeichert und sollte deshalb **nicht häufig** gesetzt werden, um den Flash zu schonen. Häufige Änderungen des Ladestroms (z.B. für eine externe Steuerung, ein PV-Überschussladen o.Ä.) sollten stattdessen über die API [`evse/external_current_update`](api_reference/evse.mdx#evse_external_current) erfolgen.
 
 :::
 
@@ -144,7 +144,7 @@ curl -X PUT -d "{\"current\":8000}" warp-AbCd/evse/global_current_update
 
 :::info
 
-Zur Vereinfachung wird hier [`evse/global_current_update`](api_reference/evse.mdx#evse_global_current) verwendet. Der mit dieser API gesetzte Strom wird im Flash des Ladecontrollers gespeichert und sollte deshalb **nicht häufig** gesetzt werden, um den Flash zu schonen. Häufige Änderungen des Ladestroms (z.B. für eine externe Steuerung, ein PV-Überschussladen ö.Ä. ) sollten stattdessen über die API [`evse/external_current_update`](api_reference/evse.mdx#evse_external_current) erfolgen, die auf der Unterseite Wallbox -> Einstellung mit dem Punkt "Externe Steuerung" aktiviert werden kann.
+Zur Vereinfachung wird hier [`evse/global_current_update`](api_reference/evse.mdx#evse_global_current) verwendet. Der mit dieser API gesetzte Strom wird im Flash des Ladecontrollers gespeichert und sollte deshalb **nicht häufig** gesetzt werden, um den Flash zu schonen. Häufige Änderungen des Ladestroms (z.B. für eine externe Steuerung, ein PV-Überschussladen o.Ä.) sollten stattdessen über die API [`evse/external_current_update`](api_reference/evse.mdx#evse_external_current) erfolgen.
 
 :::
 

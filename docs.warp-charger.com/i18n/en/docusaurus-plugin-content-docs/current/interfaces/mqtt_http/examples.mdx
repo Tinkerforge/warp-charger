@@ -13,13 +13,13 @@ import Admonition from '@theme/Admonition';
 
 The charging process can be controlled using the following APIs:
 
-- [`evse/start_charging`](api_reference/evse.mdx#evse_start_charging) starts a charging process. A charging process starts automatically unless manual charging authorization (under Wallbox -> Settings or [`evse/auto_start_charging`](api_reference/evse.mdx#evse_auto_start_charging)) is enabled.
+- [`evse/start_charging`](api_reference/evse.mdx#evse_start_charging) starts a charging process. A charging process starts automatically unless the manual charge release (under Charger -> Settings or [`evse/auto_start_charging`](api_reference/evse.mdx#evse_auto_start_charging)) is enabled.
 - [`evse/stop_charging`](api_reference/evse.mdx#evse_stop_charging) stops a charging process. A stopped charging process can be reactivated with [`evse/start_charging`](api_reference/evse.mdx#evse_start_charging).
-- [`evse/external_current`](api_reference/evse.mdx#evse_external_current) sets a charging current limit. For this, external control (under Wallbox -> Settings or [`evse/external_enabled`](api_reference/evse.mdx#evse_external_enabled)) must be enabled.
+- [`evse/external_current`](api_reference/evse.mdx#evse_external_current) sets a charging current limit for external control.
 
 :::tip
 
-A charging process can also be stopped or blocked for other reasons, for example because load management, NFC authorization, or OCPP are blocking. For details see TODO LINK LADESLOTS
+A charging process can also be stopped or blocked for other reasons, for example because charge management, the charge release via NFC, or OCPP are blocking. For details see [Charging Current Limits](/webinterface/wallbox/charge_status.md#charging-current-limits).
 
 :::
 
@@ -185,11 +185,11 @@ So that the controller can react quickly to available PV excess, the measured va
 
 An API meter can be configured as follows:
 
-1. Create a new energy meter on the energy meter subpage
+1. Create a new energy meter on the Energy Meters page
    <Screenshot id="energy_management/meters_add" alt="Button to add an energy meter" />
 2. Enter energy meter class `API` and display name, then add value
    <Screenshot id="energy_management/meters_add_api" alt="Adding an API meter" />
-3. Select the active power (sum of all phases) consumption minus feed-in as value
+3. Select "Active power (draw minus feed)", sum of all phases (Σ L1, L2, L3), as value
    <Screenshot id="energy_management/meters_add_api_value" alt="Selecting a meter value" />
 
 Alternatively, the API meter can be configured via API:

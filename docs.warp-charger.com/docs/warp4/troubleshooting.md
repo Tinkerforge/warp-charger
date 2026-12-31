@@ -96,7 +96,7 @@ Treten Ladeabbrüche auf, so kann dies verschiedene Ursachen haben. Mögliche Ur
 
  * **Sitz des Typ-2-Steckers:** Ein nicht vollständig eingesteckter Typ-2-Stecker kann dazu führen, dass ein Fahrzeug nicht oder nur in einem Notlademodus mit minimaler Leistung lädt. Ein Indiz hierfür kann sein, dass das Fahrzeug den Typ-2-Stecker nicht korrekt verriegelt.
  * **Inspektion aller Komponenten:** Es sollten alle Komponenten auf Beschädigungen und Nässe kontrolliert werden.
- * **Webinterface der Wallbox:** Steht nur bei den Varianten Smart und Pro zur Verfügung. Die Statusseite gibt den Ladestatus, den erlaubten Ladestrom und den Grund für eventuelle Limitierungen aus Sicht der Wallbox an. Detailliertere Informationen gibt die Unterseite Ladestatus. Hier kann außerdem ein Ladeprotokoll erzeugt werden,
+ * **Webinterface der Wallbox:** Steht nur bei den Varianten Smart und Pro zur Verfügung. Die Statusseite gibt den Ladestatus, den erlaubten Ladestrom und den Grund für eventuelle Limitierungen aus Sicht der Wallbox an. Detailliertere Informationen gibt die Unterseite Ladestatus. Hier kann außerdem ein EVSE-Protokoll erzeugt werden,
 welches alle Werte des Ladevorgangs aufzeichnet.
  * **Messung durch eine Elektrofachkraft:** Elektrische Probleme können von einer Elektrofachkraft diagnostiziert werden. Sie kann prüfen, ob alle Leiter korrekt angeschlossen sind.
 

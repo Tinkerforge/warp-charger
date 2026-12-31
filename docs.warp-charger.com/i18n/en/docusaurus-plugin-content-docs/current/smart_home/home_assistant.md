@@ -61,7 +61,7 @@ Autodiscovery automatically adds various sensors and controls. Which ones are ad
 
 Autodiscovery removes automatically added entities if the corresponding function is disabled or the configured meter no longer supports the measured value. Disabling discovery or changing the discovery topic prefix deletes the previous discovery messages.
 
-When MQTT is configured for read-only access (`read_only`), controls are unavailable. To control the charging current limit, **External control** must also be enabled under **Charger → Settings**.
+When MQTT is configured for read-only access (`read_only`), controls are unavailable.
 
 #### Automatically Added Entities
 The following entities are provided via autodiscovery:

@@ -19,7 +19,7 @@ with which energy consumption at home can be monitored, controlled and optimized
 
 ![image](/img/wem2/wem2_face_side.jpg)
 
-The WARP Energy Manager can control heat pumps via the SG-Ready interface depending on dynamic tariffs,
+The WARP Energy Manager can control heat pumps via the SG Ready interface depending on dynamic tariffs,
 photovoltaic excess or current load at the grid connection, switch additional consumers
 on or off, and charge electric vehicles in conjunction with WARP Charger chargers. Control of battery storage charging and discharging processes will also be possible in the future.
 
@@ -28,7 +28,7 @@ on or off, and charge electric vehicles in conjunction with WARP Charger charger
 The WARP Energy Manager has the following features:
 
  * Integrated local energy monitoring (data storage on the device)
- * Control of heat pumps via SG-Ready interface
+ * Control of heat pumps via SG Ready interface
  * Four inputs for potential-free contacts, e.g.: §14a EnWG - Controllable Consumption Device
  * Two relay outputs for controlling additional consumers
  * Control of up to 64 WARP Charger chargers
@@ -60,8 +60,8 @@ Energy Manager then regulates the chargers so that the set maximum current at th
 With various settings, you can define under which conditions and with how much power vehicles are charged.
 
 
-### SG-Ready Interface for Controlling Heat Pumps
-The WARP Energy Manager has an [SG-Ready interface](/webinterface/energy_management/heater.md) with which heat pumps can be controlled. According to the standard, this consists of two relay outputs. One output can completely
+### SG Ready Interface for Controlling Heat Pumps
+The WARP Energy Manager has an [SG Ready interface](/webinterface/energy_management/heater.md) with which heat pumps can be controlled. According to the standard, this consists of two relay outputs. One output can completely
 block the heat pump, for example when the electricity price exceeds a threshold. The second output can put the heat pump into extended operation
 mode, in which the heating circuit and hot water temperatures are slightly increased. This allows efficient use of
 photovoltaic excess or cheap electricity prices. If neither output is switched,
@@ -78,7 +78,7 @@ reduce the power of chargers and heat pumps controlled by the Energy Manager acc
 
 ### Front Button with Display
 A 320x240 pixel TFT display shows system information. The display of six tiles on the
-display can be configured. For example, the power at the grid connection, status information of chargers, the status of the SG-Ready interface,
+display can be configured. For example, the power at the grid connection, status information of chargers, the status of the SG Ready interface,
 the value of the dynamic tariff, etc. can be displayed. The display turns off after 5 minutes of inactivity.
 
 Additionally, the WARP Energy Manager has a front button. Pressing this button switches between different screens. Additionally,
@@ -107,7 +107,7 @@ operate one charger at 22kW (32A) if the second charger is not being used. [Stat
 
 The WARP Energy Manager can handle static load management for the chargers. No energy meter is necessary here; only the
 maximum current of the supply line needs to be defined. This current must be available at all times. The energy manager distributes the current
-among the controlled chargers according to demand.
+among the managed chargers according to demand.
 
 ### Dynamic Load Management
 

@@ -75,10 +75,10 @@ Module im Webinterface des Energy Managers aktiviert wurden.
 
 Auf der Status-Seite des Energy Managers werden Informationen zu den
 aktuellen **Leistungen** von Stromzählern dargestellt. Wurden die Stromzähler
-konfiguriert, so kann hier ein Überblick über den Leistungsverlauf bezogen auf
-die PV-Erzeugung, dem Netzbezug oder Netzeinspeisung, dem Hausakku und dem Verbrauch.
+konfiguriert, so wird hier ein Überblick über den Leistungsverlauf bezogen auf
+die PV-Erzeugung, den Netzbezug oder die Netzeinspeisung, den Hausakku und den Verbrauch angezeigt.
 
-Der Zustand der **SG-Ready** Schnittstelle (Heizung) und Informationen zum aktuellen
+Der Zustand der **SG-Ready**-Schnittstelle (Heizung) und Informationen zum aktuellen
 Strompreis (**Aktueller Börsenpreis** und **Durchschnittspreis**) werden ebenfalls dargestellt.
 
 Dieser WARP Energy Manager wurde als Lastmanager für Wallboxen konfiguriert.
@@ -87,5 +87,5 @@ Lademodus dauerhaft für alle kontrollierten Wallboxen gesetzt werden.
 Welche Lademodi angeboten werden, hängt davon ab ob der Energy Manager für ein
 PV-Überschussladen konfiguriert wurde und ob der Eco-Modus aktiviert wurde.
 
-Zusätzlich ist ein **Eco-Ladeplan** aktiv, bei dem eine tägliche Abfahrtszeit von 08:00 Uhr
-mit einer Ladedauer von 7 Stunden konfiguriert wurde.
+Zusätzlich wird der **Eco-Ladeplan** angezeigt, bei dem eine tägliche Abfahrtszeit von 08:00 Uhr
+mit einer Ladedauer von 4 Stunden konfiguriert wurde.

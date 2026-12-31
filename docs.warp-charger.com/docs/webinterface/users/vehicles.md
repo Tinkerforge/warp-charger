@@ -62,7 +62,7 @@ Beim [Laden per ISO 15118-20](/docs/webinterface/wallbox/iso15118#laden-per-iso-
 
 ## Fahrzeug-Profile
 
-In der Tabelle *Fahrzeug-Profile* werden alle angelegten Fahrzeuge mit Name, MAC-Adresse,
+In der Tabelle *Fahrzeug-Profile* werden alle angelegten Fahrzeuge mit Anzeigename, MAC-Adresse,
 Kapazität und Effizienz aufgelistet. Es können bis zu 16 Fahrzeug-Profile angelegt werden.
 
 Ein bestehendes Profil kann über das Stift-Symbol bearbeitet oder über das Mülleimer-Symbol
@@ -85,13 +85,13 @@ folgenden Eingabefeldern.
   Verwaltung aktiviert ist (siehe Abschnitt
   [Wallboxen](/docs/webinterface/energy_management/wallboxes)), werden hier auch
   MAC-Adressen aufgelistet, die von einer der kontrollierten Wallboxen gesehen wurden.
-  In diesem Fall wird zusätzlich der Ladecontroller angegeben, an dem das Fahrzeug
+  In diesem Fall wird zusätzlich die Wallbox angegeben, an der das Fahrzeug
   gesehen wurde.
-* **Name:** Ein frei wählbarer Name zur Identifikation des Fahrzeugs (maximal 16 Zeichen).
+* **Anzeigename:** Ein frei wählbarer Name zur Identifikation des Fahrzeugs (maximal 16 Zeichen).
 * **MAC-Adresse:** Die MAC-Adresse des Fahrzeugs im Format `AA:BB:CC:DD:EE:FF`. Üblicherweise
   wird diese über die Liste *Zuletzt gesehene MACs* übernommen, sie kann aber auch manuell
   eingegeben werden.
-* **Wechselnde Adresse:** Manche Fahrzeuge ändern einen Teil ihrer MAC-Adresse zwischen
+* **Wechselnde MAC-Adresse:** Manche Fahrzeuge ändern einen Teil ihrer MAC-Adresse zwischen
   Ladevorgängen (z.B. VW ID-Modelle). Ist dieser Schalter aktiviert, wird nur der feste
   vordere Teil der Adresse (die ersten drei Blöcke, der Herstellerteil) zur Identifikation
   verwendet; die hinteren Blöcke werden als `XX:XX:XX` dargestellt und ignoriert.

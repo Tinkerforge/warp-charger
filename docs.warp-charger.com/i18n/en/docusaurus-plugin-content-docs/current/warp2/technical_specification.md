@@ -15,7 +15,7 @@ The WARP2 Charger has the following technical specification:
 | Nominal Voltage | 230 V (1-phase) / 400 V (3-phase) AC (depending on variant) |
 | Nominal Frequency | 50 Hz |
 | Nominal Current | 16 A / 32 A (depending on variant) |
-| Power Consumption | Basic / Smart ≤ 3 W; Pro ≤ 5 W (Standby, WLAN active) |
+| Power Consumption | Basic / Smart ≤ 3 W; Pro ≤ 5 W (Standby, WiFi active) |
 | Operating Temperature | -25 °C to +50 °C (average over 24 h: ≤ 35 °C) |
 | Fault Current Detection | DC 6 mA (integrated) |
 | Current Measurement | Integrated MID-certified energy meter according to EU Measuring Instruments Directive 2014/32/EU (Pro only) |

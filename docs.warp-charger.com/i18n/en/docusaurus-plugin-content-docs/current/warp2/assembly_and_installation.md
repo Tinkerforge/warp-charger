@@ -329,8 +329,8 @@ For the charger to limit its power, select the signal source "Charger shutdown i
 Instead of routing a control line all the way into the charger, there is also the option to connect the
 inputs of the WARP Energy Manager to the ripple control receiver or the control box.
 The WARP Energy Manager then controls the power of the charger(s) via the
-network (LAN/WLAN). A separate control line is not required. The WARP Energy Manager must
-be configured as the load manager of the relevant charger(s) for this. Afterwards, select the
+network (LAN/WiFi). A separate control line is not required. The WARP Energy Manager must
+be configured as the charge manager of the relevant charger(s) for this. Afterwards, select the
 signal source "WARP Energy Manager input" and the input used under Energy Management -> §14a EnWG
 of the WARP Energy Manager and enable "Managed chargers", see
 [§14a EnWG](/docs/webinterface/energy_management/p14a_enwg).
@@ -376,5 +376,5 @@ both cases the connection to the vehicle must be disconnected and then reestabli
 (unplug and replug the cable).
 
 Additionally, the Smart and Pro charger variants have an NFC module, which enables a
-charging authorization e.g. via chip card. A detailed description can be found in the
+a charge release e.g. via chip card. A detailed description can be found in the
 section [User Management](/docs/webinterface/users/user_management).

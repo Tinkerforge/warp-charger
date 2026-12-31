@@ -22,18 +22,18 @@ The WARP Energy Manager can also be configured as a charge manager for up to 64 
 
 <Screenshot id="energy_management/chargers" alt="Settings of the managed chargers" />
 
-On this page, the controlled chargers are configured. The settings made here
+On this page, the managed chargers are configured. The settings made here
 affect the [charge management](/tutorials/chargemanagement.md) between the chargers.
 
 Type 2 chargers communicate the maximum available charging current to the connected vehicles.
 The vehicle decides whether this charging current is fully utilized and whether a charging process is carried out single-phase, two-phase, or three-phase.
 
 
-For a WARP Charger, the first setting to configure is how the charger is controlled (**External Control**):
+For a WARP Charger, the first setting to configure is how the charger is controlled (**Charge management mode**):
 
  * **Disabled**: No charge management takes place. The charger is completely independent.
- * **Externally Controlled**: The charger is managed by another charge manager. No further settings need to be made.
- * **Charge Manager/PV Excess Charging**: The charger operates as a charge manager. This is also the case when it should only perform the [PV excess charging](/tutorials/pv_excess_charging.md) function independently. Further settings must be made.
+ * **Externally controlled**: The charger is managed by another charge manager. No further settings need to be made.
+ * **Charge manager / PV excess charging**: The charger operates as a charge manager. This is also the case when it should only perform the [PV excess charging](/tutorials/pv_excess_charging.md) function independently. Further settings must be made.
 
 
 ## Charge Manager Configuration
@@ -58,9 +58,9 @@ Other consumers besides WARP Chargers that cannot be controlled by the charge ma
 
 ### Central Management
 
-Additionally to the static and/or dynamic load mangement and PV excess charging, the central management can be enabled here.
+Additionally to the static and/or dynamic load management and PV excess charging, the central management can be enabled here.
 
-When active, Charges are only started after a user authenticates themself (for example via NFC tag or the charge manager's status page).
+When active, charges are only started after a user authenticates themself (for example via NFC tag or the charge manager's status page).
 To configure Users and NFC tags, go to the charge manager's [User management](/docs/webinterface/users/user_management).
 
 Additionally configured charger's charges are tracked in the charge manager's [Charge Tracker](/docs/webinterface/energy_management/charge_tracker).
@@ -69,16 +69,16 @@ There, charge logs containing the collected charges of all chargers can be downl
 :::note
 
 The central management's release of charges has no relationship to a possibly configured (local) charge release of a configured charger's [User management](/docs/webinterface/users/user_management).
-It is possible to enable both the central management, as well as the (local) charge release. Users and NFC tags must then be configured on both the charge manager and the controlled charger. **We recommend to use only one of the central management or the (local) charge release**
+It is possible to enable both the central management, as well as the (local) charge release. Users and NFC tags must then be configured on both the charge manager and the managed charger. **We recommend to use only one of the central management or the (local) charge release.**
 
 :::
 
-### Controlled Chargers
+### Managed Chargers
 
-At the end of the page, the *Controlled Chargers* managed by the charge manager are configured and displayed.
+At the end of the page, the **Managed chargers** of the charge manager are configured and displayed.
 Additional chargers can be added by clicking *+*. For this, the display name and IP address or hostname of the
-charger must be entered and confirmed by clicking *add*. Automatically detected chargers that are not yet
-controlled by the charge manager are displayed as a list. For each charger, the phase rotation can additionally be set. This information is relevant for dynamic load management.
+charger must be entered and confirmed by clicking *Add*. Automatically detected chargers that are not yet
+managed by the charge manager are displayed as a list. For each charger, the phase rotation can additionally be set. This information is relevant for dynamic load management.
 
 
 :::note

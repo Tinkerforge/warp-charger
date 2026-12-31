@@ -9,12 +9,12 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wc2', 'wc3', 'wc4', 'wem1', 'wem2']} />
 
 
-If a dynamic electricity tariff (e.g. via Tibber or Awattar) is available, the dynamic tariffs can be used to improve the [heating control](/webinterface/energy_management/heater.md) ([WARP Energy Manager](@current-wem/introduction)) and the [charging schedule of Eco Mode](/webinterface/energy_management/eco_mode.md) ([WARP Charger](@current-charger/introduction)).
+If a dynamic electricity tariff (e.g. via Tibber or Awattar) is available, the dynamic tariffs can be used to improve the [heating control](/webinterface/energy_management/heater.md) ([WARP Energy Manager](@current-wem/introduction)) and the [charge plan of Eco Mode](/webinterface/energy_management/eco_mode.md) ([WARP Charger](@current-charger/introduction)).
 
 :::note
 
 Instead of implementing a different interface for each electricity provider, the system retrieves the general electricity exchange data (day-ahead prices) from the European Network of Transmission System Operators for Electricity (ENTSO-E).
-The respective dynamic tariff (from Tibber, Awattar, etc.) is composed of these electricity costs, as well as provider-specific additional costs (grid fees, taxes, price surcharges, VAT).
+The respective dynamic tariff (from Tibber, Awattar, etc.) is composed of these electricity costs, as well as provider-specific extra costs (grid fees, taxes, price surcharges, VAT).
 By configuring these according to the respective provider, the dynamic tariff of the provider is calculated.
 :::
 
@@ -24,9 +24,9 @@ The source can be set to either **Automatic via spot market** or **Push via API*
 
 When using the automatic source, the **Region** (Germany, Austria, Luxembourg or Belgium) and the **Resolution** (15 or 60 minutes, depending on the electricity provider) must be configured.
 
-### Additional costs
+### Extra costs
 
-Optionally, electricity provider-specific additional costs can be specified. The dynamic exchange electricity prices are only part of the electricity costs. Additional fixed taxes, grid fees, and surcharges apply. The amounts can be found in the electricity provider's invoice.
+Optionally, electricity provider-specific extra costs can be specified. The dynamic exchange electricity prices are only part of the electricity costs. Additional fixed taxes, grid fees, and surcharges apply. The amounts can be found in the electricity provider's invoice.
 
 * **Value-added tax**: Applied to the exchange price and the calendar price (currently 19 % in Germany).
 * **Grid fees and taxes**: In ct/kWh.
@@ -39,7 +39,7 @@ There are three sensible options for the optional settings:
 * Leave VAT at 0 and enter the net price in the fees: The net electricity price including fees is displayed.
 * Enter VAT correctly and enter the gross price in the fees: The gross electricity price including fees is displayed.
 
-The additional costs are only used to display the prices, not for regulation.
+The extra costs are only used to display the prices, not for regulation.
 
 ## Price Calendar
 

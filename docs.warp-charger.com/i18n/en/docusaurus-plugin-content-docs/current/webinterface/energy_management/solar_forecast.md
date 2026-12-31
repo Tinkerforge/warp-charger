@@ -8,25 +8,25 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 <DeviceCompatibility supported={['wc2', 'wc3', 'wc4', 'wem1', 'wem2']} />
 
-If a PV system is available, a solar forecast can be used to improve the [heater control](/webinterface/energy_management/heater.md) (Energy Manager) and the [charging schedule of Eco Mode](/webinterface/energy_management/eco_mode.md).
+If a PV system is available, a solar forecast can be used to improve the [heater control](/webinterface/energy_management/heater.md) (Energy Manager) and the [charge plan of Eco Mode](/webinterface/energy_management/eco_mode.md).
 
 <Screenshot id="energy_management/solar_forecast" alt="Settings of the solar forecast" />
 
 The source can be set to either **Automatic via forecast service** or **Push via API**. In the automatic variant, the forecast is obtained from [forecast.solar](https://forecast.solar/). In push mode, the forecast data is provided via the API endpoint [solar_forecast/planes/X/forecast_update](/docs/interfaces/mqtt_http/api_reference/solar_forecast).
 
-Up to six PV surfaces with different positions and orientations can be added.
+Up to six PV planes with different positions and orientations can be added.
 
 <Screenshot id="energy_management/solar_forecast_plane" alt="Settings of a PV plane" />
 
-For each surface, the following data must be known for a successful solar forecast:
+For each plane, the following data must be known for a successful solar forecast:
 
 * Latitude,
 * Longitude,
-* Tilt,
+* Declination,
 * Azimuth and
-* Peak power of the PV surface in kWp.
+* Peak power of the PV plane in kWp.
 
-Additionally, a display name can be assigned to the surface.
+Additionally, a display name can be assigned to the plane.
 
 ## Status
 

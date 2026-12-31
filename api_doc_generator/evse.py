@@ -25,7 +25,7 @@ SLOTS_DESC_INTRO = {'de': "Die Indizes haben folgende Bedeutung:", 'en': "The in
 
 SLOTS_DESC = T({locale: "\n\n" + SLOTS_DESC_INTRO[locale] + "\n\n" + "\n".join("- **[{}]** {}".format(i, s[locale]) for i, s in enumerate(SLOTS)) + "\n" for locale in SLOTS_DESC_INTRO})
 
-evse = Module("evse", T({'de': "Ladecontroller (EVSE)", 'en': "Charge Controller (EVSE)"}), "", T({'de': "Das `evse`-Modul verwaltet Zustand und Konfiguration des Ladecontrollers.", 'en': "The `evse` module manages the state and configuration of the charge controller."}), Version.WARPX.with_desc('**Benötigt das Feature <a href="#features_evse"><code>"evse"</code></a>**'),[
+evse = Module("evse", T({'de': "Ladecontroller (EVSE)", 'en': "Charge Controller (EVSE)"}), "", T({'de': "Das `evse`-Modul verwaltet Zustand und Konfiguration des Ladecontrollers.", 'en': "The `evse` module manages the state and configuration of the charge controller."}), Version.WARPX.with_desc(T({'de': '**Benötigt das Feature <a href="#features_evse"><code>"evse"</code></a>**', 'en': '**Requires the feature <a href="#features_evse"><code>"evse"</code></a>**'})),[
     Func("state", FuncType.STATE, Elem.OBJECT(T({'de': "Der Zustand des Ladecontrollers.", 'en': "The state of the charge controller."}), members={
             "iec61851_state": Elem.INT(T({'de': "Der aktuelle Zustand nach IEC 61851", 'en': "The current state according to IEC 61851"}), constants=[
                     Const(0, T({'de': "A: Nicht verbunden", 'en': "A: Not connected"})),
@@ -355,8 +355,8 @@ evse = Module("evse", T({'de': "Ladecontroller (EVSE)", 'en': "Charge Controller
         })
     ),
 
-    Func("user_current", FuncType.STATE, Elem.OBJECT(T({'de': "Der von der Benutzerautorisierung erlaubte Ladestrom.", 'en': "The charging current allowed by user authorization."}), members={
-            "current": Elem.INT(T({'de': "Der von der Benutzerautorisierung erlaubte Ladestrom. 6000 (=6 Ampere) bis 32000 (=32 Ampere) oder 0 falls der Slot blockiert.", 'en': "The charging current allowed by user authorization. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked."}), unit=Units.mA)
+    Func("user_current", FuncType.STATE, Elem.OBJECT(T({'de': "Der von der Benutzerautorisierung erlaubte Ladestrom.", 'en': "The charging current allowed by the charge release."}), members={
+            "current": Elem.INT(T({'de': "Der von der Benutzerautorisierung erlaubte Ladestrom. 6000 (=6 Ampere) bis 32000 (=32 Ampere) oder 0 falls der Slot blockiert.", 'en': "The charging current allowed by the charge release. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked."}), unit=Units.mA)
         })
     ),
 
@@ -447,7 +447,7 @@ evse = Module("evse", T({'de': "Ladecontroller (EVSE)", 'en': "Charge Controller
         })
     ),
 
-    Func("user_calibration", FuncType.CONFIGURATION, Elem.OBJECT(T({'de': "Erlaubt es, die werksseitige Kalibrierung des EVSEs auszulesen und zu überschreiben. Um die Kalibierung auf den Werkszustand zurückzusetzen, kann ein Payload mit user_calibration_active auf false geschickt werden. Die weiteren Werte werden dann ignoriert.", 'en': "Allows reading and overwriting the factory calibration of the EVSE. To reset the calibration to factory state, a payload with user_calibration_active set to false can be sent. The other values are then ignored."}), members={
+    Func("user_calibration", FuncType.CONFIGURATION, Elem.OBJECT(T({'de': "Erlaubt es, die werksseitige Kalibrierung des EVSEs auszulesen und zu überschreiben. Um die Kalibrierung auf den Werkszustand zurückzusetzen, kann ein Payload mit user_calibration_active auf false geschickt werden. Die weiteren Werte werden dann ignoriert.", 'en': "Allows reading and overwriting the factory calibration of the EVSE. To reset the calibration to factory state, a payload with user_calibration_active set to false can be sent. The other values are then ignored."}), members={
             "user_calibration_active": Elem.BOOL(T({'de': "Gibt an, ob die werksseitige Kalibrierung überschrieben wurde.", 'en': "Indicates whether the factory calibration has been overwritten."})),
             "voltage_diff": Elem.INT(T({'de': "Einer der Kalibrierungsparameter.", 'en': "One of the calibration parameters."})),
             "voltage_mul": Elem.INT(T({'de': "Einer der Kalibrierungsparameter.", 'en': "One of the calibration parameters."})),
@@ -463,7 +463,7 @@ evse = Module("evse", T({'de': "Ladecontroller (EVSE)", 'en': "Charge Controller
         })
     ),
 
-    Func("control_pilot_disconnect", FuncType.CONFIGURATION, Elem.OBJECT(T({'de': "Gibt an, ob ein Abziehen und Anstecken des Ladekabels vorgetäuscht ist. (Control-Pilot-Trennung/CP-Trennung) <strong>Aktualisierungen werden ignoriert, falls das Lastmanagement aktiviert ist.</strong> Siehe {{{ref:evse/management_enabled}}}.  Benötigt das Feature <a href=\"#features_cp_disconnect\"><code>\"cp_disconnect\"</code></a>", 'en': "Indicates whether unplugging and plugging in the charging cable is simulated. (Control Pilot disconnect/CP disconnect) <strong>Updates are ignored if load management is enabled.</strong> See {{{ref:evse/management_enabled}}}.  Requires the feature <a href=\"#features_cp_disconnect\"><code>\"cp_disconnect\"</code></a>"}), version=Version.WARP2 | Version.WARP3 | Version.WARP4, members={
+    Func("control_pilot_disconnect", FuncType.CONFIGURATION, Elem.OBJECT(T({'de': "Gibt an, ob ein Abziehen und Anstecken des Ladekabels vorgetäuscht ist. (Control-Pilot-Trennung/CP-Trennung) <strong>Aktualisierungen werden ignoriert, falls das Lastmanagement aktiviert ist.</strong> Siehe {{{ref:evse/management_enabled}}}.  Benötigt das Feature <a href=\"#features_cp_disconnect\"><code>\"cp_disconnect\"</code></a>", 'en': "Indicates whether unplugging and plugging in the charging cable is simulated. (Control Pilot disconnect/CP disconnect) <strong>Updates are ignored if charge management is enabled.</strong> See {{{ref:evse/management_enabled}}}.  Requires the feature <a href=\"#features_cp_disconnect\"><code>\"cp_disconnect\"</code></a>"}), version=Version.WARP2 | Version.WARP3 | Version.WARP4, members={
             "disconnect": Elem.BOOL(T({'de': "true falls CP getrennt ist, sonst false", 'en': "true if CP is disconnected, otherwise false"}))
         })
     ),

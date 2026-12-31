@@ -154,7 +154,7 @@ Fahrzeugs sein. Folgende Punkte sollten überprüft werden:
 
  * **Sitz des Typ-2-Steckers:** Ein nicht vollständig eingesteckter Typ-2-Stecker kann dazu führen, dass ein Fahrzeug nicht oder nur in einem Notlademodus mit minimaler Leistung lädt. Ein Indiz kann hier sein, dass das Fahrzeug den Typ-2-Stecker nicht korrekt verriegelt.
  * **Inspektion aller Komponenten:** Es sollten alle Komponenten auf Beschädigungen und Nässe kontrolliert werden.
- * **Webinterface der Wallbox:** Steht nur bei den Varianten Smart und Pro zur Verfügung. Die Statusseite gibt den Ladestatus, den erlaubten Ladestrom und den Grund für eventuelle Limitierungen aus Sicht der Wallbox an. Detailliertere Informationen gibt die Unterseite Ladestatus. Hier kann auch ein Ladeprotokoll erzeugt werden, welches alle Werte des Ladevorgangs aufzeichnet.
+ * **Webinterface der Wallbox:** Steht nur bei den Varianten Smart und Pro zur Verfügung. Die Statusseite gibt den Ladestatus, den erlaubten Ladestrom und den Grund für eventuelle Limitierungen aus Sicht der Wallbox an. Detailliertere Informationen gibt die Unterseite Ladestatus. Hier kann auch ein EVSE-Protokoll erzeugt werden, welches alle Werte des Ladevorgangs aufzeichnet.
  * **Messung durch einen Elektriker:** Elektrische Probleme können von einem Elektriker diagnostiziert werden. Er kann prüfen, ob alle Leiter korrekt angeschlossen sind.
 
 ## Lastmanagementfehler
@@ -169,9 +169,9 @@ erläutert:
 
  * **Kommunikationsfehler / Wallbox nicht erreichbar:** Eine Wallbox kann nicht zuverlässig erreicht werden. Eventuell liegt ein Verbindungsproblem vor. In diesem Fall die Netzwerkverbindung bzw. das Netzwerkkabel und die IP-Konfiguration der Wallbox prüfen.
  * **Firmware inkompatibel:** Das Lastmanagement benötigt kompatible Firmwares auf allen beteiligten Wallboxen. Die jeweils aktuellsten Firmwares sollten zueinander kompatibel sein, auch wenn WARP Charger verschiedener Generationen in einem Lastmanagementverbund verwendet werden.
- * **Lastmanagement deaktiviert:** Bei einer der zu steuernden Wallboxen ist das Lastmanagement deaktiviert. Damit ist keine Steuerung durch den Lastmanager möglich. Das Lastmanagement kann auf der Ladecontroller-Unterseite aktiviert werden.
+ * **Fremdsteuerung deaktiviert:** Bei einer der zu steuernden Wallboxen ist die Fremdsteuerung deaktiviert. Damit ist keine Steuerung durch den Lastmanager möglich. Die Fremdsteuerung kann auf der Wallboxen-Unterseite aktiviert werden.
  * **Ladecontroller nicht erreichbar:** Der Ladecontroller einer Wallbox kann nicht erreicht werden, die Wallbox selbst aber schon. In diesem Fall sollte das Ereignis-Log der betroffenen Wallbox geprüft werden.
- * **Ladecontroller reagiert nicht:** Der Ladecontroller einer Wallbox reagiert nicht auf Stromzuweisungen. Eventuell ist auf diesem das Lastmanagement deaktiviert.
+ * **Ladecontroller reagiert nicht:** Der Ladecontroller einer Wallbox reagiert nicht auf Stromzuweisungen. Eventuell ist auf dieser die Fremdsteuerung deaktiviert.
 
 ## Ersatzteile
 

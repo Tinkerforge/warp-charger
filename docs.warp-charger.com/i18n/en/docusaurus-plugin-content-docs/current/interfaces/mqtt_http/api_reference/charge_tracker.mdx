@@ -267,7 +267,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/charge_tracker/current_charge
     <th scope="row" style={{whiteSpace: "nowrap"}}>`authorization_type`<br/>int</th>
     <td>
         Indicates how the charging session was authorized.
-        - **0** - User authorization disabled, charging session was authorized when vehicle was connected. authorization_info is null.
+        - **0** - Charge release disabled, charging session was authorized when vehicle was connected. authorization_info is null.
         - **1** - Authorization type was lost because the ESP restarted during the charging session. authorization_info is null.
         - **2** - Charging session was authorized by NFC tag. NFC tag was physically held to the WARP Charger. authorization_info contains tag_id and tag_type.
         - **3** - Charging session was authorized by NFC tag. NFC tag was spoofed via [`nfc/inject_tag`](/interfaces/mqtt_http/api_reference/nfc.mdx#nfc_inject_tag). authorization_info contains tag_id and tag_type.
@@ -362,7 +362,7 @@ offset      timestamp | kwh_start | id | duration | kwh_end
 0x00000010: f4fc b301 | 2738 8e45 | 00 | ae 9300  | a846 8f45
 0x00000020: 2c02 b401 | df46 8f45 | 00 | 0b 6d00  | be58 9045
 ```
-Dieses Beispiel enthält die selben Ladevorgänge wie das [`charge_tracker/last_charges`](/interfaces/mqtt_http/api_reference/charge_tracker.mdx#charge_tracker_last_charges)-Beispiel
+This example contains the same charges as the [`charge_tracker/last_charges`](/interfaces/mqtt_http/api_reference/charge_tracker.mdx#charge_tracker_last_charges) example
 
 
         </TabItem>
@@ -773,7 +773,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/charge_tracker/current_charge
     <th scope="row" style={{whiteSpace: "nowrap"}}>`authorization_type`<br/>int</th>
     <td>
         Indicates how the charging session was authorized.
-        - **0** - User authorization disabled, charging session was authorized when vehicle was connected. authorization_info is null.
+        - **0** - Charge release disabled, charging session was authorized when vehicle was connected. authorization_info is null.
         - **1** - Authorization type was lost because the ESP restarted during the charging session. authorization_info is null.
         - **2** - Charging session was authorized by NFC tag. NFC tag was physically held to the WARP Charger. authorization_info contains tag_id and tag_type.
         - **3** - Charging session was authorized by NFC tag. NFC tag was spoofed via [`nfc/inject_tag`](/interfaces/mqtt_http/api_reference/nfc.mdx#nfc_inject_tag). authorization_info contains tag_id and tag_type.
@@ -868,7 +868,7 @@ offset      timestamp | kwh_start | id | duration | kwh_end
 0x00000010: f4fc b301 | 2738 8e45 | 00 | ae 9300  | a846 8f45
 0x00000020: 2c02 b401 | df46 8f45 | 00 | 0b 6d00  | be58 9045
 ```
-Dieses Beispiel enthält die selben Ladevorgänge wie das [`charge_tracker/last_charges`](/interfaces/mqtt_http/api_reference/charge_tracker.mdx#charge_tracker_last_charges)-Beispiel
+This example contains the same charges as the [`charge_tracker/last_charges`](/interfaces/mqtt_http/api_reference/charge_tracker.mdx#charge_tracker_last_charges) example
 
 
         </TabItem>
@@ -1279,7 +1279,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/charge_tracker/current_charge
     <th scope="row" style={{whiteSpace: "nowrap"}}>`authorization_type`<br/>int</th>
     <td>
         Indicates how the charging session was authorized.
-        - **0** - User authorization disabled, charging session was authorized when vehicle was connected. authorization_info is null.
+        - **0** - Charge release disabled, charging session was authorized when vehicle was connected. authorization_info is null.
         - **1** - Authorization type was lost because the ESP restarted during the charging session. authorization_info is null.
         - **2** - Charging session was authorized by NFC tag. NFC tag was physically held to the WARP Charger. authorization_info contains tag_id and tag_type.
         - **3** - Charging session was authorized by NFC tag. NFC tag was spoofed via [`nfc/inject_tag`](/interfaces/mqtt_http/api_reference/nfc.mdx#nfc_inject_tag). authorization_info contains tag_id and tag_type.
@@ -1374,7 +1374,7 @@ offset      timestamp | kwh_start | id | duration | kwh_end
 0x00000010: f4fc b301 | 2738 8e45 | 00 | ae 9300  | a846 8f45
 0x00000020: 2c02 b401 | df46 8f45 | 00 | 0b 6d00  | be58 9045
 ```
-Dieses Beispiel enthält die selben Ladevorgänge wie das [`charge_tracker/last_charges`](/interfaces/mqtt_http/api_reference/charge_tracker.mdx#charge_tracker_last_charges)-Beispiel
+This example contains the same charges as the [`charge_tracker/last_charges`](/interfaces/mqtt_http/api_reference/charge_tracker.mdx#charge_tracker_last_charges) example
 
 
         </TabItem>
@@ -1785,7 +1785,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/charge_tracker/current_charge
     <th scope="row" style={{whiteSpace: "nowrap"}}>`authorization_type`<br/>int</th>
     <td>
         Indicates how the charging session was authorized.
-        - **0** - User authorization disabled, charging session was authorized when vehicle was connected. authorization_info is null.
+        - **0** - Charge release disabled, charging session was authorized when vehicle was connected. authorization_info is null.
         - **1** - Authorization type was lost because the ESP restarted during the charging session. authorization_info is null.
         - **2** - Charging session was authorized by NFC tag. NFC tag was physically held to the WARP Charger. authorization_info contains tag_id and tag_type.
         - **3** - Charging session was authorized by NFC tag. NFC tag was spoofed via [`nfc/inject_tag`](/interfaces/mqtt_http/api_reference/nfc.mdx#nfc_inject_tag). authorization_info contains tag_id and tag_type.
@@ -1880,7 +1880,7 @@ offset      timestamp | kwh_start | id | duration | kwh_end
 0x00000010: f4fc b301 | 2738 8e45 | 00 | ae 9300  | a846 8f45
 0x00000020: 2c02 b401 | df46 8f45 | 00 | 0b 6d00  | be58 9045
 ```
-Dieses Beispiel enthält die selben Ladevorgänge wie das [`charge_tracker/last_charges`](/interfaces/mqtt_http/api_reference/charge_tracker.mdx#charge_tracker_last_charges)-Beispiel
+This example contains the same charges as the [`charge_tracker/last_charges`](/interfaces/mqtt_http/api_reference/charge_tracker.mdx#charge_tracker_last_charges) example
 
 
         </TabItem>
@@ -2300,7 +2300,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/charge_tracker/current_charge
         
         
         
-        - **0** - User authorization disabled, charging session was authorized when vehicle was connected. authorization_info is null.
+        - **0** - Charge release disabled, charging session was authorized when vehicle was connected. authorization_info is null.
         - **1** - Authorization type was lost because the ESP restarted during the charging session. authorization_info is null.
         - **2** - Charging session was authorized by NFC tag. NFC tag was physically held to the WARP Charger. authorization_info contains tag_id and tag_type.
         - **3** - Charging session was authorized by NFC tag. NFC tag was spoofed via [`nfc/inject_tag`](/interfaces/mqtt_http/api_reference/nfc.mdx#nfc_inject_tag). authorization_info contains tag_id and tag_type.
@@ -2398,7 +2398,7 @@ offset      timestamp | kwh_start | id | duration | kwh_end
 0x00000010: f4fc b301 | 2738 8e45 | 00 | ae 9300  | a846 8f45
 0x00000020: 2c02 b401 | df46 8f45 | 00 | 0b 6d00  | be58 9045
 ```
-Dieses Beispiel enthält die selben Ladevorgänge wie das [`charge_tracker/last_charges`](/interfaces/mqtt_http/api_reference/charge_tracker.mdx#charge_tracker_last_charges)-Beispiel
+This example contains the same charges as the [`charge_tracker/last_charges`](/interfaces/mqtt_http/api_reference/charge_tracker.mdx#charge_tracker_last_charges) example
 
 
         </TabItem>

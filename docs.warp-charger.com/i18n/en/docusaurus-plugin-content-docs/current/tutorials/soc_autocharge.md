@@ -13,7 +13,7 @@ charge) and Autocharge.
 
 * **SoC display:** The charger reads out the vehicle's state of charge (SoC) and keeps
   estimating it during charging.
-* **Autocharge:** Automatic charge authorization via vehicle identification. The charger
+* **Autocharge:** Automatic charge release via vehicle identification. The charger
   recognizes the vehicle by its MAC address and authorizes charging automatically, without
   the need for an NFC tag.
 
@@ -30,13 +30,13 @@ The basic procedure is:
 1. Enable SoC reading and/or Autocharge.
 2. Connect the vehicle so that it is detected by the charger.
 3. Create the detected vehicle as a vehicle profile.
-4. Assign the vehicle to a user (for Autocharge with charge authorization and charge log).
+4. Assign the vehicle to a user (for Autocharge with charge release and charge log).
 
 ## Step 1: Enable SoC reading and/or Autocharge
 
 In the web interface, the ISO 15118 functions are enabled under `Charger` -> `ISO 15118`:
 
-* Enable **Autocharge** to use automatic charge authorization via vehicle identification.
+* Enable **Autocharge** to use the automatic charge release via vehicle identification.
 * Enable **Read state of charge** to display the vehicle's state of charge. This function requires the
   built-in energy meter of the WARP4 Charger Pro.
 
@@ -74,8 +74,8 @@ Clicking the + button next to the address copies it directly into the *MAC addre
 
 Then enter the remaining details:
 
-* **Name:** A freely selectable name to identify the vehicle.
-* **Changing address:** Enable this option if the vehicle changes part of its MAC address
+* **Display name:** A freely selectable name to identify the vehicle.
+* **Changing MAC address:** Enable this option if the vehicle changes part of its MAC address
   between charging sessions (e.g. for VW ID models). In that case, only the fixed front
   part of the address is used for identification.
 * **Battery capacity** and **charging efficiency:** These values are used to estimate the
@@ -107,15 +107,15 @@ via the + button and assigned to the user.
 <Screenshot id="users/add_vehicle" alt="Adding a vehicle to a user" />
 
 So that charging sessions are actually only authorized for permitted vehicles, the **charge
-authorization** must additionally be enabled in the user management, analogous to
-authorization via NFC tag. If charge authorization is not enabled, every vehicle charges.
+release** must additionally be enabled in the user management, analogous to
+the release via NFC tag. If the charge release is not enabled, every vehicle charges.
 The assigned vehicle is then only used for attribution in the charge log.
 
 :::note
 
-If the central management of a charge manager is used, charge authorization is active
+If the central management of a charge manager is used, the charge release is active
 automatically: charging sessions at the managed chargers are then only authorized after
-authentication anyway. In that case, the (local) charge authorization does not need to be
+authentication anyway. In that case, the (local) charge release does not need to be
 enabled additionally. See [Chargers](/webinterface/energy_management/wallboxes.md).
 
 :::
@@ -127,6 +127,6 @@ Further information on this can be found in the web interface documentation:
 
 After the setup, the charger automatically recognizes the vehicle when it is connected:
 
-* The charging session is authorized via Autocharge (with charge authorization enabled,
+* The charging session is authorized via Autocharge (with the charge release enabled,
   only for known, assigned vehicles) and attributed to the assigned user in the charge log.
 * The vehicle's state of charge is read out, estimated, and displayed.

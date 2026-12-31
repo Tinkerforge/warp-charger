@@ -13,7 +13,7 @@ The following settings are available in the WARP4 Charger firmware:
  * [Status](/docs/webinterface/status)
  * Charger
    * [Settings](/docs/webinterface/wallbox/settings)
-   * [Charging Status](/docs/webinterface/wallbox/charge_status)
+   * [Charge Status](/docs/webinterface/wallbox/charge_status)
    * [ISO 15118](/docs/webinterface/wallbox/iso15118)
    * [Charge Tracker](/docs/webinterface/wallbox/charge_tracker)
    * [Automation](/docs/webinterface/wallbox/automation)

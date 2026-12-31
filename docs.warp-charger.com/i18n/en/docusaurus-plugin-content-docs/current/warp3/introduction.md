@@ -43,30 +43,30 @@ available in 11 kW and 22 kW variants. The 11kW and 22kW variants differ only in
 Type 2 charging cable of the charger. The maximum charging current can be set via a configuration switch in the charger during installation by a qualified electrician
 from 6 A to 16 A (three-phase 11 kW) or from 6 A to 32 A (three-phase 22 kW).
 
-After inserting the Type 2 charging plug into the vehicle, the RGB LED on the front panel of the charger displays the vehicle's charging status. Inside the
+After inserting the Type 2 charging plug into the vehicle, the RGB LED on the front panel of the charger displays the vehicle's charge status. Inside the
 LED ring there is a button.
 
 ### WARP3 Charger Smart
 
 ![image](/img/warp3/warp3_smart_open.jpg)
 
-The WARP3 Charger Smart is equipped with a WLAN and LAN-capable controller in comparison to the Basic variant.
-This can open its own WLAN as an access point or be integrated into an existing network.
+The WARP3 Charger Smart is equipped with a WiFi and LAN-capable controller in comparison to the Basic variant.
+This can open its own WiFi as an access point or be integrated into an existing network.
 Alternatively, a connection via LAN is possible. For this, a LAN cable can be routed
-into the charger. The WARP3 Charger Smart's web interface can be accessed via WLAN or LAN. On this, you can
-view the current charging status and make settings on the charger. For example, the charging behavior
+into the charger. The WARP3 Charger Smart's web interface can be accessed via WiFi or LAN. On this, you can
+view the current charge status and make settings on the charger. For example, the charging behavior
 and maximum charging power can be configured via the web interface.
 
 If the charger is to be integrated into other systems, the interfaces MQTT, HTTP, Modbus TCP
 and OCPP are available. The WARP3 Charger Smart offers the ability to authorize charging processes via NFC (RFID). NFC tags can be
 learned and managed via the website. Charging processes can be recorded locally on the charger. The charger enables you to create a
-charging logbook of charging processes with timestamp, duration and the NFC card used as a PDF or CSV file.
+charge log of charging processes with timestamp, duration and the NFC card used as a PDF or CSV file.
 
 Multiple WARP3 Chargers can share a power connection. The built-in charge management can dynamically limit the total current of all chargers.
 The integrated energy management enables direct connection of the charger to photovoltaic inverters or energy meters and enables photovoltaic-controlled
 excess charging. For this purpose, the charger can switch between single-phase and three-phase charging (phase switching). This means an electric vehicle can be charged with an excess
 of 1.4 kW (single-phase charging with 6 A charging current). Custom ideas can be implemented using automation rules. The rules are based on a condition
-and an associated action. For example, you can define charging times or switch between different charging modes
+and an associated action. For example, you can define charging times or switch between different charge modes
 depending on the recognized NFC card or a received MQTT message.
 
 In addition to pure PV excess charging, the charger can also use dynamic tariffs. For this, the charger can retrieve current electricity generation costs from the electricity exchange.
@@ -81,11 +81,11 @@ to charge the vehicle, or whether it should wait for PV excess. You simply need 
 ![image](/img/warp3/warp3_pro_open.jpg)
 
 The WARP3 Charger Pro offers all the functions of the Smart variant. Additionally, it is equipped with a MID-certified energy meter (EU Measuring Instruments Directive 2014/32/EU) that measures how much energy
-(kWh) has been charged. When the charging logbook is activated, the charged energy is recorded for each charging process and thus enables, for example, billing of charging processes for company cars. The energy meter mounted on the DIN rail in the
+(kWh) has been charged. When the charge log is activated, the charged energy is recorded for each charging process and thus enables, for example, billing of charging processes for company cars. The energy meter mounted on the DIN rail in the
 WARP3 Charger Pro is manufactured by Eltako and is a MID-certified German brand product.
 
 WARP3 Charger Pro chargers have an additional advantage compared to WARP3 Charger Smart chargers when used in shared dynamic load management:
-Since the charge manager can determine the phase currents to the vehicles using the internal energy meters of the chargeres, more efficient dynamic load management can be realized.
+Since the charge manager can determine the phase currents to the vehicles using the internal energy meters of the chargers, more efficient dynamic load management can be realized.
 
 ### Optional Equipment
 

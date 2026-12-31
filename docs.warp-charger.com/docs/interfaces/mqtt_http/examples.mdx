@@ -15,11 +15,11 @@ Der Ladevorgang kann mit folgenden APIs gesteuert werden:
 
 - [`evse/start_charging`](api_reference/evse.mdx#evse_start_charging) startet einen Ladevorgang. Ein Ladevorgang startet automatisch, es sei denn die manuelle Ladefreigabe (unter Wallbox -> Einstellungen bzw. [`evse/auto_start_charging`](api_reference/evse.mdx#evse_auto_start_charging)) ist aktiviert.
 - [`evse/stop_charging`](api_reference/evse.mdx#evse_stop_charging) stoppt einen Ladevorgang. Ein gestoppter Ladevorgang kann mit [`evse/start_charging`](api_reference/evse.mdx#evse_start_charging) wieder aktiviert werden.
-- [`evse/external_current`](api_reference/evse.mdx#evse_external_current) setzt ein Ladestromlimit. Dafür muss die externe Steuerung (unter Wallbox -> Einstellungen bzw. [`evse/external_enabled`](api_reference/evse.mdx#evse_external_enabled))  aktiviert werden.
+- [`evse/external_current`](api_reference/evse.mdx#evse_external_current) setzt ein Ladestromlimit für die externe Steuerung.
 
 :::tip
 
-Ein Ladevorgang kann auch aus anderen Gründen gestoppt bzw. blockiert sein, beispielsweise weil das Lastmanagement, die NFC-Freigabe oder OCPP blockieren. Details siehe TODO LINK LADESLOTS
+Ein Ladevorgang kann auch aus anderen Gründen gestoppt bzw. blockiert sein, beispielsweise weil das Lastmanagement, die Ladefreigabe per NFC oder OCPP blockieren. Details siehe [Ladestromgrenzen](/webinterface/wallbox/charge_status.md#ladestromgrenzen).
 
 :::
 
@@ -81,7 +81,7 @@ Ein Ladevorgang kann auch aus anderen Gründen gestoppt bzw. blockiert sein, bei
 
 Eine Ladestromgrenze kann auch über [`evse/global_current`](api_reference/evse.mdx#evse_global_current) gesetzt werden.
 Diese Grenze wird allerdings im Flash des Ladecontrollers gespeichert.
-Bei häufigem Setzen der Ladestromgrenze sollte (um den Flash des Ladecontrollers) zu schonen, deshalb [`evse/external_current`](api_reference/evse.mdx#evse_external_current) verwendet werden.
+Bei häufigem Setzen der Ladestromgrenze sollte (um den Flash des Ladecontrollers zu schonen) deshalb [`evse/external_current`](api_reference/evse.mdx#evse_external_current) verwendet werden.
 
 :::
 
@@ -185,11 +185,11 @@ Damit der Regler schnell auf vorhandenen PV-Überschuss reagieren kann, sollten 
 
 Ein API-Zähler kann wie folgt konfiguriert werden:
 
-1. Auf der Stromzählerunterseite einen neuen Stromzähler anlegen
+1. Auf der Stromzähler-Unterseite einen neuen Stromzähler anlegen
    <Screenshot id="energy_management/meters_add" alt="Schaltfläche zum Hinzufügen eines Stromzählers" />
 2. Stromzählerklasse `API` und Anzeigename eingeben, dann Wert hinzufügen
    <Screenshot id="energy_management/meters_add_api" alt="Hinzufügen eines API-Stromzählers" />
-3. Als Wert die Wirkleistung (Summe aller Phasen) Bezug minus Einspeisung auswählen
+3. Als Wert "Wirkleistung (Bezug minus Einspeisung)", Summe aller Phasen (Σ L1, L2, L3), auswählen
    <Screenshot id="energy_management/meters_add_api_value" alt="Auswahl eines Messwertes" />
 
 Alternativ kann der API-Zähler per API konfiguriert werden:

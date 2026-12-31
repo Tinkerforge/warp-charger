@@ -14,7 +14,7 @@ The WARP Energy Manager 2.0 delivery includes:
     -   2-pin screw terminal 5 mm (230 VAC power supply (L+N))
     -   4-pin screw terminal 5 mm (2x relay output)
     -   4-pin screw terminal 3.5 mm (RS485 Modbus-RTU)
-    -   4-pin screw terminal 3.5 mm (SG-Ready output)
+    -   4-pin screw terminal 3.5 mm (SG Ready output)
     -   6-pin screw terminal 3.5 mm (4x input)
 -   Operating manual incl. individual WiFi access data
 -   RJ45 LAN angle adapter
@@ -102,9 +102,9 @@ This must be connected to one side of the normally open/normally closed contact.
 The other side must then be connected to the respective
 input.
 
-### SG-Ready Output
+### SG Ready Output
 
-Heat pumps that can be controlled via an [SG-Ready](https://www.waermepumpe.de/normen-technik/sg-ready/)
+Heat pumps that can be controlled via an [SG Ready](https://www.waermepumpe.de/normen-technik/sg-ready/)
 interface can be connected here.
 For this, the WARP Energy Manager 2.0 offers two relay outputs rated for voltages up to
 125 V AC or 110 V DC and currents up to 2 A.
@@ -114,24 +114,24 @@ activated when the heat pump should receive a
 recommendation to switch on for extended operation
 for space heating and hot water preparation (operating state 3).
 
-<ThemedDrawing src="/img/wem2/sg_ready_wiring_en.svg" alt="SG-Ready wiring diagram: the two potential-free relay contacts of the WARP Energy Manager 2.0 are connected to SG-Ready inputs 1 and 2 of the heat pump via a 4-core control cable" />
+<ThemedDrawing src="/img/wem2/sg_ready_wiring_en.svg" alt="SG Ready wiring diagram: the two potential-free relay contacts of the WARP Energy Manager 2.0 are connected to SG Ready inputs 1 and 2 of the heat pump via a 4-core control cable" />
 
 A single control cable is sufficient for the connection to the heat pump. Since
 both outputs are independent potential-free contacts, four cores are required,
 e.g. J-Y(ST)Y 2×2×0.8 or LiYY 4×0.5 mm². As the contacts only switch the heat
 pump's control signals, 0.5 to 0.75 mm² is sufficient. If the heat pump's two
-SG-Ready inputs share a common reference terminal, three cores are enough. In
+SG Ready inputs share a common reference terminal, three cores are enough. In
 this case, one terminal each of output 1 and output 2 is bridged at the WARP
 Energy Manager and connected to the heat pump's common terminal. Refer to the heat
 pump's manual for the exact terminal assignment.
 
 :::note
 
-Heat pumps that require 230 V AC at their SG-Ready inputs
+Heat pumps that require 230 V AC at their SG Ready inputs
 (e.g. Viessmann Vitocal 250-A) must not be connected directly to the
-WARP Energy Manager's SG-Ready outputs. In this case, a suitable coupling relay
-must be installed between the SG-Ready output and the heat pump. The relay must be
-controlled via the SG-Ready output within the voltage and current limits stated above.
+WARP Energy Manager's SG Ready outputs. In this case, a suitable coupling relay
+must be installed between the SG Ready output and the heat pump. The relay must be
+controlled via the SG Ready output within the voltage and current limits stated above.
 The coupling relay's switching contact switches the 230 V AC required by the heat pump.
 
 :::

@@ -261,7 +261,7 @@ depending on the operating state. The behavior when the button is pressed
 can be configured in the charger web interface.
 
 Additionally, the charger has an NFC module, installed on the right side
-of the housing, that allows charging authorization e.g. via chip card. A
+of the housing, that allows a charge release e.g. via chip card. A
 detailed description can be found in the section
 [user management](/webinterface/users/user_management.md).
 

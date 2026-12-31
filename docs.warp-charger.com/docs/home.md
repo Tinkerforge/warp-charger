@@ -76,14 +76,14 @@ LAN oder WLAN ins Netzwerk gebracht werden. Zusätzlich muss ein
 Stromzähler am Hausanschluss verfügbar sein, der von der Wallbox
 ausgewertet werden kann. Mittels der Leistungs-Messwerte von diesem
 Stromzähler erfolgt dann das PV-Überschussladen. Einer Übersicht über
-die aktuell unterstützen Geräte, die die Leistung am Hausanschluss
+die aktuell unterstützten Geräte, die die Leistung am Hausanschluss
 messen können, lassen sich im Artikel
 [kompatible Geräte](/compatible_devices/introduction.md) finden.
 
 #### Heizung mit dem Photovoltaik-Überschuss betreiben
 
 Analog zum PV-Überschussladen kann ein WARP Energy Manager
-genutzt werden um eine [Wärmepumpe mit SG-Ready Schnittstelle](/webinterface/energy_management/heater.md) in den erweiterten
+genutzt werden um eine [Wärmepumpe mit SG-Ready-Schnittstelle](/webinterface/energy_management/heater.md) in den erweiterten
 Betrieb zu versetzen. Somit kann der PV-Überschuss auch für die Heizung genutzt werden.
 
 ### Dynamische Strompreise
@@ -123,6 +123,6 @@ dass keine der drei Phasen überlastet
 wird. Ist ein geeigneter Stromzähler am Netzanschluss vorhanden, der die
 Phasenströme messen kann, so kann das dynamische Lastmanagement direkt
 von einem WARP Charger übernommen werden. Einer Übersicht über die
-aktuell unterstützen Geräte, die die Leistung am Hausanschluss
+aktuell unterstützten Geräte, die die Leistung am Hausanschluss
 messen können, lassen sich im Artikel
 [kompatible Geräte](/docs/compatible_devices/introduction.md) finden.

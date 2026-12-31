@@ -110,10 +110,10 @@ curl http://$HOST/meters/1/update -d '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -130,10 +130,10 @@ mosquitto_pub -h $BROKER -t $PREFIX/meters/1/update -m '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -386,23 +386,23 @@ The configuration of the X. electricity meter. The union tag specifies the meter
 curl http://$HOST/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
 ```bash
-curl http://$HOST/meters/1/config -d '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+curl http://$HOST/meters/1/config -d '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
         <TabItem value="mqtt" label="MQTT (mosquitto)">
@@ -416,12 +416,12 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
@@ -429,13 +429,13 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 
 
 ```bash
-mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
     </Tabs>
@@ -2871,7 +2871,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/last_reset
 ```jsx
 { "last_reset": 1714728252 }
 ```
-Zuletzt zurückgesetzt 2024-05-03T11:24:12+02:00
+Last reset 2024-05-03T11:24:12+02:00
 
 :::
 
@@ -3104,10 +3104,10 @@ curl http://$HOST/meters/1/update -d '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -3124,10 +3124,10 @@ mosquitto_pub -h $BROKER -t $PREFIX/meters/1/update -m '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -3380,23 +3380,23 @@ The configuration of the X. electricity meter. The union tag specifies the meter
 curl http://$HOST/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
 ```bash
-curl http://$HOST/meters/1/config -d '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+curl http://$HOST/meters/1/config -d '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
         <TabItem value="mqtt" label="MQTT (mosquitto)">
@@ -3410,12 +3410,12 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
@@ -3423,13 +3423,13 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 
 
 ```bash
-mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
     </Tabs>
@@ -5853,7 +5853,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/last_reset
 ```jsx
 { "last_reset": 1714728252 }
 ```
-Zuletzt zurückgesetzt 2024-05-03T11:24:12+02:00
+Last reset 2024-05-03T11:24:12+02:00
 
 :::
 
@@ -6086,10 +6086,10 @@ curl http://$HOST/meters/1/update -d '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -6106,10 +6106,10 @@ mosquitto_pub -h $BROKER -t $PREFIX/meters/1/update -m '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -6362,23 +6362,23 @@ The configuration of the X. electricity meter. The union tag specifies the meter
 curl http://$HOST/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
 ```bash
-curl http://$HOST/meters/1/config -d '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+curl http://$HOST/meters/1/config -d '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
         <TabItem value="mqtt" label="MQTT (mosquitto)">
@@ -6392,12 +6392,12 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
@@ -6405,13 +6405,13 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 
 
 ```bash
-mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
     </Tabs>
@@ -8835,7 +8835,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/last_reset
 ```jsx
 { "last_reset": 1714728252 }
 ```
-Zuletzt zurückgesetzt 2024-05-03T11:24:12+02:00
+Last reset 2024-05-03T11:24:12+02:00
 
 :::
 
@@ -9107,10 +9107,10 @@ curl http://$HOST/meters/1/update -d '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -9127,10 +9127,10 @@ mosquitto_pub -h $BROKER -t $PREFIX/meters/1/update -m '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -9383,23 +9383,23 @@ The configuration of the X. electricity meter. The union tag specifies the meter
 curl http://$HOST/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
 ```bash
-curl http://$HOST/meters/1/config -d '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+curl http://$HOST/meters/1/config -d '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
         <TabItem value="mqtt" label="MQTT (mosquitto)">
@@ -9413,12 +9413,12 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
@@ -9426,13 +9426,13 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 
 
 ```bash
-mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
     </Tabs>
@@ -11923,7 +11923,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/last_reset
 ```jsx
 { "last_reset": 1714728252 }
 ```
-Zuletzt zurückgesetzt 2024-05-03T11:24:12+02:00
+Last reset 2024-05-03T11:24:12+02:00
 
 :::
 
@@ -12156,10 +12156,10 @@ curl http://$HOST/meters/1/update -d '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -12176,10 +12176,10 @@ mosquitto_pub -h $BROKER -t $PREFIX/meters/1/update -m '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -12432,23 +12432,23 @@ The configuration of the X. electricity meter. The union tag specifies the meter
 curl http://$HOST/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
 ```bash
-curl http://$HOST/meters/1/config -d '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+curl http://$HOST/meters/1/config -d '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
         <TabItem value="mqtt" label="MQTT (mosquitto)">
@@ -12462,12 +12462,12 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
@@ -12475,13 +12475,13 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 
 
 ```bash
-mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
     </Tabs>
@@ -14905,7 +14905,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/last_reset
 ```jsx
 { "last_reset": 1714728252 }
 ```
-Zuletzt zurückgesetzt 2024-05-03T11:24:12+02:00
+Last reset 2024-05-03T11:24:12+02:00
 
 :::
 
@@ -15177,10 +15177,10 @@ curl http://$HOST/meters/1/update -d '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -15197,10 +15197,10 @@ mosquitto_pub -h $BROKER -t $PREFIX/meters/1/update -m '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -15453,23 +15453,23 @@ The configuration of the X. electricity meter. The union tag specifies the meter
 curl http://$HOST/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
 ```bash
-curl http://$HOST/meters/1/config -d '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+curl http://$HOST/meters/1/config -d '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
         <TabItem value="mqtt" label="MQTT (mosquitto)">
@@ -15483,12 +15483,12 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
@@ -15496,13 +15496,13 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 
 
 ```bash
-mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
     </Tabs>
@@ -17926,7 +17926,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/last_reset
 ```jsx
 { "last_reset": 1714728252 }
 ```
-Zuletzt zurückgesetzt 2024-05-03T11:24:12+02:00
+Last reset 2024-05-03T11:24:12+02:00
 
 :::
 
@@ -18159,10 +18159,10 @@ curl http://$HOST/meters/1/update -d '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -18179,10 +18179,10 @@ mosquitto_pub -h $BROKER -t $PREFIX/meters/1/update -m '[
 ]'
 ```
 
-Beispiel für einen Zähler, der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-Die korrekte Konfiguration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) für diesen Zähler wäre
+Example for a meter that measures current (draw + feed) and active power (draw - feed) per phase.
+The correct configuration ([`meters/X/config`](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_config)) for this meter would be
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
 
         </TabItem>
@@ -18435,23 +18435,23 @@ The configuration of the X. electricity meter. The union tag specifies the meter
 curl http://$HOST/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
 ```bash
-curl http://$HOST/meters/1/config -d '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+curl http://$HOST/meters/1/config -d '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
         <TabItem value="mqtt" label="MQTT (mosquitto)">
@@ -18465,12 +18465,12 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/config
 ```
 ```jsx
-[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]
+[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]
 ```
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
 
 #### Write
@@ -18478,13 +18478,13 @@ der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung)
 
 
 ```bash
-mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API-Zähler", "value_ids": [13, 17, 21, 39, 48, 57] }]'
+mosquitto_pub -h $BROKER -t $PREFIX/meters/1/config_update -m '[4, { "display_name": "API meter", "value_ids": [13, 17, 21, 39, 48, 57] }]'
 ```
 
-Konfiguriert für den Stromzähler-Slot 1
-einen über [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update) mit Werten befüllbaren Stromzähler,
-der pro Phase Strom (Bezug + Einspeisung) und Wirkleistung (Bezug - Einspeisung) misst.
-4 ist das Union-Tag des API-Stromzählers.
+Configures an energy meter for energy meter slot 1
+that can be filled with values via [meters/1/update](/interfaces/mqtt_http/api_reference/meters.mdx#meters_X_update)
+and measures current (draw + feed) and active power (draw - feed) per phase.
+4 is the union tag of the API energy meter.
 
         </TabItem>
     </Tabs>
@@ -21235,7 +21235,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/meters/1/last_reset
 ```jsx
 { "last_reset": 1714728252 }
 ```
-Zuletzt zurückgesetzt 2024-05-03T11:24:12+02:00
+Last reset 2024-05-03T11:24:12+02:00
 
 :::
 

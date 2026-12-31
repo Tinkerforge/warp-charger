@@ -9,10 +9,10 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wem2']} />
 
 
-The WARP Energy Manager 2.0 can control a heat pump using the SG-Ready interface. This can be configured on this page. In
-normal operation of the heat pump, it is not controlled. However, using SG-Ready, the heat pump can also be
+The WARP Energy Manager 2.0 can control a heat pump using the SG Ready interface. This can be configured on this page. In
+normal operation of the heat pump, it is not controlled. However, using SG Ready, the heat pump can also be
 put into blocking operation. This means the heat pump does not run. Alternatively, the
-heater can also be requested to run in enhanced operation mode. Depending on the heat pump configuration,
+heater can also be requested to run in extended operation. Depending on the heat pump configuration,
 it increases the target temperatures for hot water and heating flow.
 
 The following is a brief summary of the settings. Further information and configuration examples
@@ -20,16 +20,15 @@ are available in the help texts in the web interface.
 
 <Screenshot id="energy_management/heating" alt="Heating settings" />
 
-- **Energy meter**: A previously configured energy meter at the grid connection must be selected here so that the PV excess can be measured.
-- **Minimum hold time**: Minimum time for which the state of the SG-Ready outputs is maintained.
-- **Remaining hold time**: The current remaining hold time for the outputs is displayed here. This is the running minimum hold time. For testing, the remaining hold time can also be reset.
-- **SG-Ready output 1+2**: Configuration of the outputs.
+- **Power meter**: A previously configured energy meter at the grid connection must be selected here so that the PV excess can be measured.
+- **Minimum holding time**: Minimum time for which the state of the SG Ready outputs is maintained.
+- **Remaining holding time**: The current remaining holding time for the outputs is displayed here. This is the running minimum holding time. For testing, the remaining holding time can also be reset.
+- **SG Ready Output 1 and 2**: Configuration of the outputs.
 - **Control period**: Time period to be considered for the following rules.
-- **Extended logging**: When active, additional information is output in the event log.
 
-## Enhanced Operation Mode
+## Extended Operation
 
-Enhanced operation mode is activated,
+Extended operation is activated,
 - always when the threshold for **PV excess** is exceeded (PV excess utilization).
 - or in a time-based control:
  - **for the cheapest X hours** within the **control period**
@@ -37,17 +36,17 @@ Enhanced operation mode is activated,
 
 <Screenshot id="energy_management/heating_extended" alt="Settings for the extended operation" />
 
-## Blocking Operation Mode
+## Blocking Operation
 
-Blocking operation mode is activated,
+Blocking operation is activated,
 - in a time-based control:
 - **during the most expensive X hours** within the **control period**
 If the threshold of the previously configured PV excess at the grid connection is exceeded,
-the blocking operation mode is lifted and the heat pump is put into enhanced operation mode.
+the blocking operation is lifted and the heat pump is put into extended operation.
 
 <Screenshot id="energy_management/heating_blocking" alt="Settings for the blocking operation" />
 
-At most, the sum of the configured hours for enhanced and blocking
+At most, the sum of the configured hours for extended and blocking
 operation can correspond to the set control period. In this case, the heat pump is never in normal operation.
 
 ## Temperature Heating Curve
@@ -69,7 +68,7 @@ and when the heater is blocked (red).
 If time blocks are not marked, then the heat pump is in normal operation.
 The heating plan is optimized to respect the configured **minimum holding time**.
 Instead of selecting scattered individual time slots, contiguous blocks are chosen.
-The graph does not take into account the activation of enhanced operation mode in case of
+The graph does not take into account the activation of extended operation in case of
 PV excess, but only the time-based control.
 
 <Screenshot id="energy_management/heating_status" alt="Price-based heating plan and heating status" />

@@ -68,7 +68,7 @@ Technisch ist für das Modul 3 ein intelligentes Messsystem notwendig (iMSys = S
 Über eine daran angeschlossene Steuerbox wird die Steuerbare Verbrauchseinrichtung gesteuert. Diese Steuerbox gibt es in zwei Ausführungen.
 
 #### Steuerbox mit Schaltausgängen (stufenweise Leistungsreduzierung)
-Diese Steuerbox besitzt Schaltausgänge mit denen die Leistung der Verbrauchseinrichtungen reduziert werden können. Dies ist Vergleichbar mit den
+Diese Steuerbox besitzt Schaltausgänge mit denen die Leistung der Verbrauchseinrichtungen reduziert werden kann. Dies ist vergleichbar mit den
 alten Rundsteuerempfängern. Für das Auslesen von Schaltausgängen bieten wir mehrere Möglichkeiten der Umsetzung, die nachfolgend beschrieben sind.
 
 #### Steuerbox mit digitaler Schnittstelle (dynamische Leistungsreduzierung)

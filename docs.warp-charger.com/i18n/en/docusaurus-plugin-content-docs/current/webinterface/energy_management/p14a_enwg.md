@@ -91,8 +91,8 @@ Determines at which input state the power limit becomes active:
 This section configures which consumers the power limit should be applied to:
 
 - **This charger** (WARP Charger only): Applies the power limit to the local charger.
-- **Managed chargers**: Applies the power limit to all chargers [controlled by the charge manager](/docs/webinterface/energy_management/wallboxes#controlled-chargers). This device must be the charge manager of these chargers.
-- **Heating** (WARP Energy Manager 2.0 only): Applies the power limit to the connected heating system (heat pump via SG-Ready).
+- **Managed chargers**: Applies the power limit to all chargers [controlled by the charge manager](/docs/webinterface/energy_management/wallboxes#managed-chargers). This device must be the charge manager of these chargers.
+- **Heating** (WARP Energy Manager 2.0 only): Applies the power limit to the connected heating system (heat pump via SG Ready).
 
 ### Heating max. power (WARP Energy Manager 2.0 only)
 
@@ -126,5 +126,5 @@ To test the configuration, **Active on** can temporarily be set to **Open** and 
 ## Further information
 
 - [Controllable Consumption Device According to §14a EnWG (Tutorial)](/tutorials/verbrauchseinrichtung.md): Overview of the various implementation options
-- [Heating](/webinterface/energy_management/heater.md): SG-Ready control configuration
+- [Heating](/webinterface/energy_management/heater.md): SG Ready control configuration
 - [EEBUS interface](/docs/interfaces/eebus): Details on the EEBUS connection

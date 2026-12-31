@@ -80,7 +80,7 @@ und einer damit verknüpften Aktion. Zum Beispiel kann man Ladezeiten definieren
 zwischen verschiedenen Lademodi wechseln.
 
 Neben dem reinen PV-Überschussladen kann die Wallbox auch dynamische Strompreise nutzen. Dazu kann die Wallbox die aktuellen Stromerzeugungskosten von der Strombörse abrufen.
-Weitere Kostenanteile kannst du spezifisch für deinen Stromanbieter konfigurieren. Mit einer PV-Ertragsprognose kann die Wallbox die zu erwartenen PV-Erträge ermitteln. Bis zu sechs
+Weitere Kostenanteile kannst du spezifisch für deinen Stromanbieter konfigurieren. Mit einer PV-Ertragsprognose kann die Wallbox die zu erwartenden PV-Erträge ermitteln. Bis zu sechs
 Dachflächen mit verschiedenen Ausrichtungen können hierzu konfiguriert werden.
 
 Im Eco+PV Modus kann die Wallbox mit den Daten des dynamischen Strompreises und der PV-Ertragsprognose dann selbst entscheiden ob Nachts der günstige Strom zum Laden

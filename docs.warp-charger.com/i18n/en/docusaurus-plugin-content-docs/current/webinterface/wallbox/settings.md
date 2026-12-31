@@ -16,10 +16,10 @@ Various settings of the charge controller can be modified on this page:
 ## Manual Charge Release
 
 When manual charge release is enabled, a charging process is never started automatically.
-Each charging process must be started via the web interface, the API, or (depending on button settings)
+Each charging process must be started via the web interface, the API, or (depending on the button configuration)
 the button. Manual charge release blocks in addition to any other active
 charging current limits. This means that it does not need to be enabled if charging processes are controlled,
-for example, with user authorization via NFC tag, or control via OCPP.
+for example, with the charge release via NFC tag, or control via OCPP.
 
 
 ## Status LED Control
@@ -50,12 +50,12 @@ next or current charging process on the status page.
 Sets a general energy limit for charging processes on the WARP Charger Pro. This function
 is configured analogously to the time limit.
 
-## Button Setting
+## Button Configuration
 
 This configures the function of the button on the front of the WARP Charger. In semi-public spaces,
 for example, it may be useful to prohibit stopping charging via button.
 
-If the button setting is set to "Request charge mode", the button can be used to switch the charge mode of the charger.
+If the button configuration is set to "Request charge mode", the button can be used to switch the charge mode of the charger.
 The colors and blink codes vary between charger versions and configured modes.
 
 
@@ -84,15 +84,15 @@ The setting here then stays at "Not configured". An older setting that limits to
 [Controllable Consumption Device according to §14a EnWG](/tutorials/verbrauchseinrichtung.md).
 
 
-## Vehicle Wake-up Call
+## Vehicle Wakeup
 
 The charging electronics of some vehicles enter a power-saving mode if a
-charging process is not started within a certain time. The vehicle wake-up call attempts to automatically
+charging process is not started within a certain time. The vehicle wakeup attempts to automatically
 wake such charging electronics if the vehicle does not respond within 30 seconds when
 power is available. This is implemented by briefly disconnecting the control pilot or CP signal.
 
 
-## Automatic Phase Switching
+## Automatic Phase Switch
 
 :::note
 
@@ -106,7 +106,7 @@ the option is enabled, during an ongoing charging process the internal energy me
 vehicle is only charging single-phase. If this is the case, the charger automatically switches to single-phase charging.
 
 
-## Supply Line
+## Supply
 
 Here you configure whether the charger is connected three-phase or
 single-phase. If the charger is only connected single-phase and configured as such here,

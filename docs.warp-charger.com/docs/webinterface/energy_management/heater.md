@@ -21,18 +21,17 @@ gibt es in den Hilfetexten im Webinterface.
 <Screenshot id="energy_management/heating" alt="Einstellungen der Heizung" />
 
 - **Stromzähler**: Hier muss ein zuvor konfigurierter Stromzähler am Netzanschluss ausgewählt werden, damit der PV-Überschuss gemessen werden kann.
-- **Mindesthaltezeit**: Mindestzeit für die der Zustand der SG-Ready Ausgänge beibehalten wird.
+- **Mindesthaltezeit**: Mindestzeit für die der Zustand der SG-Ready-Ausgänge beibehalten wird.
 - **Resthaltezeit**: Hier wird die aktuelle Resthaltezeit für die Ausgänge dargestellt. Dabei handelt es sich um die ablaufende Mindesthaltezeit. Für Tests kann die Resthaltezeit auch zurückgesetzt werden.
-- **SG-Ready-Ausgang 1+2**: Konfiguration der Ausgänge.
-- **Regelzeit**: Zeitraum, der für die nachfolgenden Regeln betrachtet werden soll.
-- **Erweitertes Logging**: Wenn aktiv werden im Ereignis-Log weitere Informationen ausgegeben.
+- **SG-Ready-Ausgang 1 und 2**: Konfiguration der Ausgänge.
+- **Regelzeitraum**: Zeitraum, der für die nachfolgenden Regeln betrachtet werden soll.
 
 ## Erweiterter Betrieb
 
 Der erweiterte Betrieb wird geschaltet,
 - immer wenn der Schwellwert zum **PV-Überschuss** überschritten wird (PV-Überschussnutzung).
 - oder in einer zeitbasierten Steuerung:
- - **für die günstigsten X Stunden** innerhalb der **Regelzeit**
+ - **für die günstigsten X Stunden** innerhalb des **Regelzeitraums**
  - aber nur wenn die **PV-Ertragsprognose** für den betrachteten Zeitraum unter dem eingestellten Schwellwert liegt.
 
 <Screenshot id="energy_management/heating_extended" alt="Einstellungen für den erweiterten Betrieb" />
@@ -41,14 +40,14 @@ Der erweiterte Betrieb wird geschaltet,
 
 Der blockierende Betrieb wird geschaltet,
 - in einer zeitbasierten Steuerung:
-- **bei den teuersten X Stunden** innerhalb der **Regelzeit**
-Wird der Schwellwert des zuvor konfigurierten PV-Überschuss am Netzanschluss überschritten,
+- **bei den teuersten X Stunden** innerhalb des **Regelzeitraums**
+Wird der Schwellwert des zuvor konfigurierten PV-Überschusses am Netzanschluss überschritten,
 so wird der blockierende Betrieb aufgehoben und die Wärmepumpe in den erweiterten Betrieb versetzt.
 
 <Screenshot id="energy_management/heating_blocking" alt="Einstellungen für den blockierenden Betrieb" />
 
-Maximal kann die Summe der konfigurierten Stunden für den erweiterten und dem blockierenden
-Betrieb der eingestellten Regelzeit entsprechen. In diesem Fall befindet sich die Wärmepumpe nie im Normalbetrieb.
+Maximal kann die Summe der konfigurierten Stunden für den erweiterten und den blockierenden
+Betrieb dem eingestellten Regelzeitraum entsprechen. In diesem Fall befindet sich die Wärmepumpe nie im Normalbetrieb.
 
 ## Temperatur-Heizkurve
 
@@ -70,7 +69,7 @@ Werden Zeitblöcke nicht markiert, dann befindet sich die Wärmepumpe hier im No
 Der Heizplan wird so optimiert, dass die eingestellte **Mindesthaltezeit** eingehalten wird.
 Es werden also keine einzelnen verstreuten Zeitfenster gewählt, sondern zusammenhängende Blöcke.
 Im Graph wird nicht das Einschalten des erweiterten Betriebs für den Fall eines
-PV-Überschuss berücksichtigt, sondern nur die zeitbasierte Steuerung.
+PV-Überschusses berücksichtigt, sondern nur die zeitbasierte Steuerung.
 
 <Screenshot id="energy_management/heating_status" alt="Preisbasierter Heizplan und Status der Heizung" />
 

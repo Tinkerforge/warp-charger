@@ -151,7 +151,7 @@ Another option is to configure the WARP Energy Manager as a charge manager. This
 
 ### Why can't I reach the web interface from my phone/tablet via the charger's access point?
 
-Typically, the problem is that on the phone/tablet, in addition to the WLAN connection to the charger's access point, the mobile data connection is also active. When the mobile data connection is disabled, the web interface should be accessible at [http://10.0.0.1](http://10.0.0.1).
+Typically, the problem is that on the phone/tablet, in addition to the WiFi connection to the charger's access point, the mobile data connection is also active. When the mobile data connection is disabled, the web interface should be accessible at [http://10.0.0.1](http://10.0.0.1).
 
 ### Why can't I reach the web interface from my Samsung device?
 

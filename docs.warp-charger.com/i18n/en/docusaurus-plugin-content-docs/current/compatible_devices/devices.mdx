@@ -170,7 +170,7 @@ Deye support is also discussed in the forum: [Forum post on Tinkerunity](https:/
 Storage systems connected to SUN series hybrid inverters can be controlled via [Battery Control (BC)](/compatible_devices/introduction.md#battery-control-bc).
 
 :::note
-Apparently, depending on the firmware version, the Deye WLAN dongle also directly provides Modbus/TCP. Port 8899 must then be selected instead of 502 as the Modbus/TCP port.
+Apparently, depending on the firmware version, the Deye WiFi dongle also directly provides Modbus/TCP. Port 8899 must then be selected instead of 502 as the Modbus/TCP port.
 However, it appears that the dongle does not speak compliant Modbus/TCP, making it unusable for us. Unfortunately, there are conflicting reports online and no official information
 from Deye.
 :::
@@ -240,8 +240,8 @@ of the WARP Energy Manager only supports one energy meter. To use the PV excess 
 ### Hybrid Series H3/AC3
 {manufacturer_to_bubbles("Fox ESS", "Hybrid Series H3/AC3")}
 
-Older Fox ESS inverters do not seem to be readable via Modbus/TCP via the Fox ESS LAN or WLAN dongle. However, they can be read via RS485 (Modbus/RTU).
-If an RS485 to LAN or WLAN converter is installed (see [Modbus/RTU Converter](/compatible_devices/interfaces.md#modbusrtu-converter)), these inverters can also be read.
+Older Fox ESS inverters do not seem to be readable via Modbus/TCP via the Fox ESS LAN or WiFi dongle. However, they can be read via RS485 (Modbus/RTU).
+If an RS485 to LAN or WiFi converter is installed (see [Modbus/RTU Converter](/compatible_devices/interfaces.md#modbusrtu-converter)), these inverters can also be read.
 The device ID on the inverter must be set from 000 (Modbus/RTU deactivated) to 247. The setting can be found under Settings -> Communication -> RS485 -> Device ID.
 The inverter password is set to 0000 by default.
 
@@ -692,14 +692,14 @@ Only in this case are the PV excess charging (PVE) and dynamic load management (
 ### X1 & X3 Hybrid
 {manufacturer_to_bubbles("Solax", "X1 & X3 Hybrid")}
 
-Solax hybrid inverters can be read via the WLAN dongle using Modbus/TCP. A setup guide including the supported inverters is available in the [Solax Power Academy](https://kb.solaxpower.com/de/solution/detail/ff8080818eae9899018ec71a12ca1ea6).
+Solax hybrid inverters can be read via the WiFi dongle using Modbus/TCP. A setup guide including the supported inverters is available in the [Solax Power Academy](https://kb.solaxpower.com/de/solution/detail/ff8080818eae9899018ec71a12ca1ea6).
 The "Grid" energy meter is only usable if an external hardware energy meter has been installed at the grid connection and can be read by the inverter.
 Only in this case are the PV excess charging (PVE) and dynamic load management (DLM) applications supported.
 
 ### X1 & X3 Mini Boost MIC and Pro
 {manufacturer_to_bubbles("Solax", "X1 & X3 Mini Boost MIC and Pro")}
 
-Solax string inverters can be read via the WLAN dongle using Modbus/TCP. A setup guide including the supported inverters is available in the [Solax Power Academy](https://kb.solaxpower.com/de/solution/detail/ff8080818eae9899018ec71a12ca1ea6).
+Solax string inverters can be read via the WiFi dongle using Modbus/TCP. A setup guide including the supported inverters is available in the [Solax Power Academy](https://kb.solaxpower.com/de/solution/detail/ff8080818eae9899018ec71a12ca1ea6).
 The "Grid" energy meter is only usable if an external hardware energy meter has been installed at the grid connection and can be read by the inverter.
 Only in this case are the PV excess charging (PVE) and dynamic load management (DLM) applications supported.
 
@@ -741,7 +741,7 @@ If there are issues with iSolarCloud, disconnect WiNet-S(2) for 1 minute. If iss
 Sungrow inverters of the SGxxRT/SGxxRS/SGxxCX/SDxxCX-P2 series can be read via Modbus/TCP. Hardware energy meters of type DTSU666 or similar connected to the inverter that can be read by it can also be read.
 Only if an energy meter has been installed at the grid connection is the PV excess charging (PVE) application supported. Dynamic load management (DLM) is not possible with the meter data, as no phase currents are provided.
 
-Reading can be done via a WiNet-S using LAN/WLAN (version dependent). However, there may be problems depending on the hardware version and firmware. Sungrow recommends using the LAN connection
+Reading can be done via a WiNet-S using LAN/WiFi (version dependent). However, there may be problems depending on the hardware version and firmware. Sungrow recommends using the LAN connection
 of the inverter directly if available. The Modbus/TCP connection often only seems to support one client.
 
 An older dongle of type ***WiNet-S*** always seems to provide Modbus/TCP via port 502. If a newer dongle of type **WiNet-S2** is available, the option "Modbus TCP port 502 ON/OFF" must be activated. This is probably only possible via the installer access.
@@ -766,7 +766,7 @@ Sungrow inverters of the SHxxRT/SHxxRS/SHxxT series can be read via Modbus/TCP. 
 Only if an energy meter has been installed at the grid connection is the PV excess charging (PVE) application supported. Dynamic load management (DLM) is not possible with the meter data, as no phase currents are provided.
 A battery storage system connected to the inverter can be controlled via [Battery Control (BC)](/compatible_devices/introduction.md#battery-control-bc).
 
-Reading can be done via a WiNet-S using LAN/WLAN (version dependent). However, there may be problems depending on the hardware version and firmware. Sungrow recommends using the LAN connection
+Reading can be done via a WiNet-S using LAN/WiFi (version dependent). However, there may be problems depending on the hardware version and firmware. Sungrow recommends using the LAN connection
 of the inverter directly if available. The Modbus/TCP connection often only seems to support one client.
 
 An older dongle of type ***WiNet-S*** always seems to provide Modbus/TCP via port 502. If a newer dongle of type **WiNet-S2** is available, the option "Modbus TCP port 502 ON/OFF" must be activated. This is probably only possible via the installer access.
@@ -788,7 +788,7 @@ ESP32 and a photodiode. However, there are also ready-made solutions such as the
 Technically, the corresponding [Smart Meter Descriptor](https://tasmota.github.io/docs/Smart-Meter-Interface/#smart-meter-descriptors) must be stored in the ESP32 of the reading head for the respective meter model.
 If the meter can be read via this, the power measurement value (from Tasmota version 13.x) can be sent to a WARP Charger or WARP Energy Manager using the [HTTP API](/interfaces/mqtt_http/api_reference/meters.mdx).
 
-For this, an API energy meter is configured on the WARP Energy Manager or WARP Charger. This receives only the single value "Active power (consumption minus feed-in); Σ L1, L2, L3 \[W\]".
+For this, an API energy meter is configured on the WARP Energy Manager or WARP Charger. This receives only the single value "Active power (draw minus feed); Σ L1, L2, L3 \[W\]".
 This value is then transmitted from the Tasmota SML script using the following line:
 
 ```

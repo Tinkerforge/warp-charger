@@ -720,7 +720,7 @@ curl http://$HOST/{api_name(f, module)}
 
         version_desc = ""
         if version == Version.ANY:
-            version_desc = self.version.desc if hasattr(self.version, "desc") and self.version.desc is not None else self.version.label(row=True, locale=locale)
+            version_desc = _ensure_T(self.version.desc).get(locale) if hasattr(self.version, "desc") and self.version.desc is not None else self.version.label(row=True, locale=locale)
 
         content = f'## `{f.api_name(module)}` {{#{(f.api_name(module)).replace("/", "_") + "_" + version.name.lower()}}}\n'
 

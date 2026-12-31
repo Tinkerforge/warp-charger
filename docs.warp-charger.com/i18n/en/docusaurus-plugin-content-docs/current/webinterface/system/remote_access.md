@@ -66,4 +66,4 @@ Remote access uses an HTTPS connection (port 443/TCP) and a UDP connection (Wire
 ## Troubleshooting
 | Error | Possible Solution |
 | :---: | :---: |
-| The connection is established, but the page remains white | Reduce the MTU in the expert settings |
+| The connection is established, but the page remains white | Reduce the MTU in the advanced settings |

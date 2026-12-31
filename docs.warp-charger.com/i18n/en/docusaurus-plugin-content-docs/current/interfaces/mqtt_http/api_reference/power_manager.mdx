@@ -153,30 +153,30 @@ mosquitto_pub -h $BROKER -t $PREFIX/power_manager/config_update -m '{
     <td>
         
         - **0** - Automatic switching between three-phase and single-phase charging. Only possible if contactor_installed is true.
-        - **1** - Always single-phase
-        - **2** - Always three-phase
-        - **4** - Single-phase PV mode, three-phase fast mode
+        - **1** - Deprecated, uses automatic switching instead
+        - **2** - Deprecated, uses automatic switching instead
+        - **4** - Deprecated, uses automatic switching instead
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`target_power_from_grid`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charging mode. This can also influence the priority relative to a battery storage system.
+        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charge mode. This can also influence the priority relative to a battery storage system.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`guaranteed_power`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Minimum charging power used for Min + PV charging mode. This power is (partially) drawn from the grid when PV excess is insufficient.
+        Minimum charging power used for Min + PV charge mode. This power is (partially) drawn from the grid when PV excess is insufficient.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`cloud_filter_mode`<br/>int</th>
     <td>
-        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charging mode.
+        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charge mode.
         - **0** - No cloud filter.
         - **1** - Weak cloud filter.
         - **2** - Medium cloud filter.
@@ -755,30 +755,30 @@ mosquitto_pub -h $BROKER -t $PREFIX/power_manager/config_update -m '{
     <td>
         
         - **0** - Automatic switching between three-phase and single-phase charging. Only possible if contactor_installed is true.
-        - **1** - Always single-phase
-        - **2** - Always three-phase
-        - **4** - Single-phase PV mode, three-phase fast mode
+        - **1** - Deprecated, uses automatic switching instead
+        - **2** - Deprecated, uses automatic switching instead
+        - **4** - Deprecated, uses automatic switching instead
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`target_power_from_grid`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charging mode. This can also influence the priority relative to a battery storage system.
+        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charge mode. This can also influence the priority relative to a battery storage system.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`guaranteed_power`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Minimum charging power used for Min + PV charging mode. This power is (partially) drawn from the grid when PV excess is insufficient.
+        Minimum charging power used for Min + PV charge mode. This power is (partially) drawn from the grid when PV excess is insufficient.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`cloud_filter_mode`<br/>int</th>
     <td>
-        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charging mode.
+        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charge mode.
         - **0** - No cloud filter.
         - **1** - Weak cloud filter.
         - **2** - Medium cloud filter.
@@ -1357,30 +1357,30 @@ mosquitto_pub -h $BROKER -t $PREFIX/power_manager/config_update -m '{
     <td>
         
         - **0** - Automatic switching between three-phase and single-phase charging. Only possible if contactor_installed is true.
-        - **1** - Always single-phase
-        - **2** - Always three-phase
-        - **4** - Single-phase PV mode, three-phase fast mode
+        - **1** - Deprecated, uses automatic switching instead
+        - **2** - Deprecated, uses automatic switching instead
+        - **4** - Deprecated, uses automatic switching instead
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`target_power_from_grid`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charging mode. This can also influence the priority relative to a battery storage system.
+        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charge mode. This can also influence the priority relative to a battery storage system.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`guaranteed_power`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Minimum charging power used for Min + PV charging mode. This power is (partially) drawn from the grid when PV excess is insufficient.
+        Minimum charging power used for Min + PV charge mode. This power is (partially) drawn from the grid when PV excess is insufficient.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`cloud_filter_mode`<br/>int</th>
     <td>
-        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charging mode.
+        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charge mode.
         - **0** - No cloud filter.
         - **1** - Weak cloud filter.
         - **2** - Medium cloud filter.
@@ -1959,30 +1959,30 @@ mosquitto_pub -h $BROKER -t $PREFIX/power_manager/config_update -m '{
     <td>
         
         - **0** - Automatic switching between three-phase and single-phase charging. Only possible if contactor_installed is true.
-        - **1** - Always single-phase
-        - **2** - Always three-phase
-        - **4** - Single-phase PV mode, three-phase fast mode
+        - **1** - Deprecated, uses automatic switching instead
+        - **2** - Deprecated, uses automatic switching instead
+        - **4** - Deprecated, uses automatic switching instead
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`target_power_from_grid`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charging mode. This can also influence the priority relative to a battery storage system.
+        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charge mode. This can also influence the priority relative to a battery storage system.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`guaranteed_power`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Minimum charging power used for Min + PV charging mode. This power is (partially) drawn from the grid when PV excess is insufficient.
+        Minimum charging power used for Min + PV charge mode. This power is (partially) drawn from the grid when PV excess is insufficient.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`cloud_filter_mode`<br/>int</th>
     <td>
-        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charging mode.
+        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charge mode.
         - **0** - No cloud filter.
         - **1** - Weak cloud filter.
         - **2** - Medium cloud filter.
@@ -2561,9 +2561,9 @@ mosquitto_pub -h $BROKER -t $PREFIX/power_manager/config_update -m '{
     <td>
         
         - **0** - Automatic switching between three-phase and single-phase charging. Only possible if contactor_installed is true.
-        - **1** - Always single-phase
-        - **2** - Always three-phase
-        - **4** - Single-phase PV mode, three-phase fast mode
+        - **1** - Deprecated, uses automatic switching instead
+        - **2** - Deprecated, uses automatic switching instead
+        - **4** - Deprecated, uses automatic switching instead
         - **3** - External control via [`power_manager/external_control`](/interfaces/mqtt_http/api_reference/power_manager.mdx#power_manager_external_control). Only possible if excess_charging_enable is false.
     </td>
 </tr>
@@ -2571,21 +2571,21 @@ mosquitto_pub -h $BROKER -t $PREFIX/power_manager/config_update -m '{
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`target_power_from_grid`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charging mode. This can also influence the priority relative to a battery storage system.
+        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charge mode. This can also influence the priority relative to a battery storage system.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`guaranteed_power`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Minimum charging power used for Min + PV charging mode. This power is (partially) drawn from the grid when PV excess is insufficient.
+        Minimum charging power used for Min + PV charge mode. This power is (partially) drawn from the grid when PV excess is insufficient.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`cloud_filter_mode`<br/>int</th>
     <td>
-        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charging mode.
+        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charge mode.
         - **0** - No cloud filter.
         - **1** - Weak cloud filter.
         - **2** - Medium cloud filter.
@@ -3164,30 +3164,30 @@ mosquitto_pub -h $BROKER -t $PREFIX/power_manager/config_update -m '{
     <td>
         
         - **0** - Automatic switching between three-phase and single-phase charging. Only possible if contactor_installed is true.
-        - **1** - Always single-phase
-        - **2** - Always three-phase
-        - **4** - Single-phase PV mode, three-phase fast mode
+        - **1** - Deprecated, uses automatic switching instead
+        - **2** - Deprecated, uses automatic switching instead
+        - **4** - Deprecated, uses automatic switching instead
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`target_power_from_grid`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charging mode. This can also influence the priority relative to a battery storage system.
+        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charge mode. This can also influence the priority relative to a battery storage system.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`guaranteed_power`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Minimum charging power used for Min + PV charging mode. This power is (partially) drawn from the grid when PV excess is insufficient.
+        Minimum charging power used for Min + PV charge mode. This power is (partially) drawn from the grid when PV excess is insufficient.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`cloud_filter_mode`<br/>int</th>
     <td>
-        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charging mode.
+        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charge mode.
         - **0** - No cloud filter.
         - **1** - Weak cloud filter.
         - **2** - Medium cloud filter.
@@ -3772,9 +3772,9 @@ mosquitto_pub -h $BROKER -t $PREFIX/power_manager/config_update -m '{
         
         
         - **0** - Automatic switching between three-phase and single-phase charging. Only possible if contactor_installed is true.
-        - **1** - Always single-phase
-        - **2** - Always three-phase
-        - **4** - Single-phase PV mode, three-phase fast mode
+        - **1** - Deprecated, uses automatic switching instead
+        - **2** - Deprecated, uses automatic switching instead
+        - **4** - Deprecated, uses automatic switching instead
         
         <strong>(Only Energy Manager)</strong> 
         
@@ -3785,21 +3785,21 @@ mosquitto_pub -h $BROKER -t $PREFIX/power_manager/config_update -m '{
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`target_power_from_grid`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charging mode. This can also influence the priority relative to a battery storage system.
+        Target grid power for excess control. Specifies the desired grid consumption (positive values) or grid feed-in (negative values) in PV charge mode. This can also influence the priority relative to a battery storage system.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`guaranteed_power`<br/>int (<abbr title="Watt">W</abbr>)</th>
     <td>
-        Minimum charging power used for Min + PV charging mode. This power is (partially) drawn from the grid when PV excess is insufficient.
+        Minimum charging power used for Min + PV charge mode. This power is (partially) drawn from the grid when PV excess is insufficient.
     </td>
 </tr>
 
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`cloud_filter_mode`<br/>int</th>
     <td>
-        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charging mode.
+        Cloud filter mode to avoid overreactions to short-term changes in cloud cover in PV charge mode.
         
         
         

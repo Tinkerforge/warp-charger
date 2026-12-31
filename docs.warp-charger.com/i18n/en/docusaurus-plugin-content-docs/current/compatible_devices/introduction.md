@@ -75,10 +75,8 @@ PV excess be determined.
 
 :::note
 
-For PV excess charging, an energy meter must be configured that contains at least the following value:
-***Active Power (Import minus Export); Σ L1, L2, L3 [W]***
-
-This value is used for control. Additional values can be configured but are not technically necessary.
+PV excess charging requires the **Active power (draw minus feed)** at the grid connection in watts. A positive value means power is drawn from the grid, a negative value means power is fed into the grid.
+WARP can read the total power directly or sum it up from the active powers of L1, L2 and L3.
 
 :::
 
@@ -98,13 +96,12 @@ phase currents be determined.
 
 :::note
 
-For dynamic load management, an energy meter must be configured that contains at least the following values:
- * ***Current (Import minus Export); L1 [A]*** or ***Current (Import plus Export); L1 [A]*** or ***Current (Import); L1 [A]***
- * ***Current (Import minus Export); L2 [A]*** or ***Current (Import plus Export); L2 [A]*** or ***Current (Import); L2 [A]***
- * ***Current (Import minus Export); L3 [A]*** or ***Current (Import plus Export); L3 [A]*** or ***Current (Import); L3 [A]***
+For each phase to be controlled (L1, L2 and L3 for a three-phase connection), WARP needs the **current with direction** in amperes. There are two options:
 
-These values are used for control. Additional values can be configured but are not technically necessary.
-Whether ***"Import"***, ***"Import minus Export"***, ***"Import plus Export"*** must be selected depends on the respective energy meter. This can be tested if in doubt.
+ * The meter directly provides "Current (draw minus feed)".
+ * The meter provides "Current (draw plus feed)" and additionally the directional power factor or the active power (draw minus feed) of the same phase. WARP uses this to determine the sign of the current.
+
+The total active power at the grid connection alone is not sufficient for dynamic load management.
 
 :::
 

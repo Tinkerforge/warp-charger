@@ -59,7 +59,7 @@ mosquitto_pub -t "warp/AbCd/evse/global_current_update" -m "{\"current\": 8000}"
 
 :::info
 
-For simplification, [`evse/global_current_update`](api_reference/evse.mdx#evse_global_current) is used here. The current set with this API is stored in the flash memory of the charge controller and should therefore **not be set frequently** to preserve the flash memory. Frequent changes to the charging current (e.g. for external control, PV excess charging, etc.) should instead be made via the API [`evse/external_current_update`](api_reference/evse.mdx#evse_external_current), which can be activated on the Charger -> Settings page with the "External control" option.
+For simplification, [`evse/global_current_update`](api_reference/evse.mdx#evse_global_current) is used here. The current set with this API is stored in the flash memory of the charge controller and should therefore **not be set frequently** to preserve the flash memory. Frequent changes to the charging current (e.g. for external control, PV excess charging, etc.) should instead be made via the API [`evse/external_current_update`](api_reference/evse.mdx#evse_external_current).
 
 :::
 
@@ -144,7 +144,7 @@ curl -X PUT -d "{\"current\":8000}" warp-AbCd/evse/global_current_update
 
 :::info
 
-For simplification, [`evse/global_current_update`](api_reference/evse.mdx#evse_global_current) is used here. The current set with this API is stored in the flash memory of the charge controller and should therefore **not be set frequently** to preserve the flash memory. Frequent changes to the charging current (e.g. for external control, PV excess charging, etc.) should instead be made via the API [`evse/external_current_update`](api_reference/evse.mdx#evse_external_current), which can be activated on the Charger -> Settings page with the "External control" option.
+For simplification, [`evse/global_current_update`](api_reference/evse.mdx#evse_global_current) is used here. The current set with this API is stored in the flash memory of the charge controller and should therefore **not be set frequently** to preserve the flash memory. Frequent changes to the charging current (e.g. for external control, PV excess charging, etc.) should instead be made via the API [`evse/external_current_update`](api_reference/evse.mdx#evse_external_current).
 
 :::
 

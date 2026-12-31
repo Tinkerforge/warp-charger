@@ -61,10 +61,10 @@ various reasons for it:
  * The vehicle requests IEC 61851-1 status "D - Charging with ventilation". This mode is not supported by the charger.
  * The vehicle transmits IEC 61851-1 status E or F. In both cases, this is an error that the vehicle has detected.
 
-### The charger is not reachable via LAN / WLAN, but the blue LED is lit
+### The charger is not reachable via LAN / WiFi, but the blue LED is lit
 
 In this case, check whether the charger has possibly gone into access point fallback.
-As in factory state, the charger then opens its own WLAN. If the
+As in factory state, the charger then opens its own WiFi. If the
 access data has not been changed, it corresponds to the factory settings and can be found on the
 sticker on the back of the manual.
 
@@ -109,7 +109,7 @@ If the web interface can no longer be reached, the following options exist:
 If a network connection can be established but the web interface itself no longer
 works, an attempt can be made to open the recovery page. If you are connected via the access
 point of the charger, you reach the recovery page at
-http://10.0.0.1/recovery. With an existing connection to a LAN or WLAN, you reach
+http://10.0.0.1/recovery. With an existing connection to a LAN or WiFi, you reach
 the page at http://[configured_hostname]/recovery, e.g.
 http://warp2-ABC/recovery. Using the recovery page, you can restart the charger,
 install firmware updates, reset the charger to factory state (Factory Reset),
@@ -141,7 +141,7 @@ required. To re-flash, proceed as follows:
  10. First, plug the white Bricklet plugs as well as the LAN cable back in.
  11. Then screw the Brick onto the corresponding spacers with the plastic screws.
  12. Now close the charger by first connecting the button in the cover as well as the grounding plug. Then put the cover on and tighten the four screws.
- 13. The charger can now be powered again. If the flash process was successful, the charger should now open the WLAN access point again and can be set up.
+ 13. The charger can now be powered again. If the flash process was successful, the charger should now open the WiFi access point again and can be set up.
 
 ## Solving Charging Problems
 
@@ -151,24 +151,24 @@ vehicle. The following points should be checked:
 
  * **Type 2 plug seating:** A Type 2 plug that is not fully inserted can cause a vehicle not to charge or only to charge in an emergency charging mode with minimal power. An indication of this can be that the vehicle does not correctly lock the Type 2 plug.
  * **Inspection of all components:** All components should be checked for damage and moisture.
- * **Charger web interface:** Only available for the Smart and Pro variants. The status page indicates the charging status, the allowed charging current and the reason for any limitations from the charger's perspective. More detailed information is provided on the Charging Status subpage. A charging log can also be generated here, which records all values of the charging process.
+ * **Charger web interface:** Only available for the Smart and Pro variants. The status page indicates the charge status, the allowed charging current and the reason for any limitations from the charger's perspective. More detailed information is provided on the Charge Status subpage. An EVSE protocol can also be generated here, which records all values of the charging process.
  * **Measurement by an electrician:** Electrical problems can be diagnosed by an electrician. They can check whether all conductors are correctly connected.
 
-## Load Management Errors
+## Charge Management Errors
 
-When using load management, two types of errors can occur:
+When using charge management, two types of errors can occur:
 charger errors that only affect a specific charger, and management errors, on
-whose occurrence charging is stopped at **all** controlled chargers.
+whose occurrence charging is stopped at **all** managed chargers.
 
 Charger errors must be resolved at the corresponding charger. The
 [Error Diagnosis](#error-diagnosis) helps here. The diagnosis of management errors is
 explained below:
 
- * **Communication error / Charger not reachable:** A charger cannot be reliably reached. There may be a connection problem. In this case, check the network connection or the network cable and the IP configuration of the charger.
- * **Firmware incompatible:** Load management requires compatible firmware on all participating chargers. The respective latest firmware versions should be compatible with each other, even when WARP Chargers of different generations are used in a load management network.
- * **Load management disabled:** Load management is disabled on one of the chargers to be controlled. This means no control by the load manager is possible. Load management can be enabled on the charge controller subpage.
- * **Charge controller not reachable:** The charge controller of a charger cannot be reached, but the charger itself can. In this case, the event log of the affected charger should be checked.
- * **Charge controller not responding:** The charge controller of a charger does not respond to current allocations. Load management may be disabled on it.
+ * **Communication error / Charger unreachable:** A charger cannot be reliably reached. There may be a connection problem. In this case, check the network connection or the network cable and the IP configuration of the charger.
+ * **Firmware incompatible:** Charge management requires compatible firmware on all participating chargers. The respective latest firmware versions should be compatible with each other, even when WARP Chargers of different generations are used in a charge management network.
+ * **Charge management disabled:** The charge management mode is set to "Disabled" on one of the chargers to be controlled. This means no control by the charge manager is possible. The charge management mode can be changed on the Chargers page.
+ * **Charge controller unreachable:** The charge controller of a charger cannot be reached, but the charger itself can. In this case, the event log of the affected charger should be checked.
+ * **Charge controller does not react:** The charge controller of a charger does not respond to current allocations. Charge management may be disabled on it.
 
 ## Spare Parts
 

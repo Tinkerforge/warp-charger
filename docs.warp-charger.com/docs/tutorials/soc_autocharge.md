@@ -77,8 +77,8 @@ diese direkt in das Feld *MAC-Adresse* übernommen.
 
 Trage anschließend die restlichen Angaben ein:
 
-* **Name:** Ein frei wählbarer Name zur Identifikation des Fahrzeugs.
-* **Wechselnde Adresse:** Aktiviere diese Option, falls das Fahrzeug einen Teil seiner
+* **Anzeigename:** Ein frei wählbarer Name zur Identifikation des Fahrzeugs.
+* **Wechselnde MAC-Adresse:** Aktiviere diese Option, falls das Fahrzeug einen Teil seiner
   MAC-Adresse zwischen Ladevorgängen ändert (z.B. bei VW ID-Modellen). Dann wird nur der
   feste vordere Teil der Adresse zur Identifikation verwendet.
 * **Batteriekapazität** und **Ladeeffizienz:** Diese Werte werden zur Schätzung des

@@ -107,7 +107,7 @@ applied as soon as the grid operator switches the input.
 Instead of routing a control line into the charger, there is also the
 option to connect one of the four inputs of the WARP Energy Manager to
 the ripple control receiver or control box. The WARP Energy Manager then
-controls the power of the charger(s) via the network (LAN/WLAN). A
+controls the power of the charger(s) via the network (LAN/WiFi). A
 separate control line to the charger is not required. For details on the
 connection, see [Assembly and Installation](@current-wem/assembly_and_installation#inputs).
 
@@ -115,7 +115,7 @@ In the §14a EnWG module of the Energy Manager, select **WARP Energy Manager
 input** as the signal source, configure the corresponding input (1-4) and
 enable **Managed chargers**. The WARP Energy Manager must be the charge
 manager of the chargers. With the WARP Energy Manager 2.0, a heat pump
-(SG-Ready) can additionally be included as **Heating**.
+(SG Ready) can additionally be included as **Heating**.
 
 ### EEBUS
 
@@ -142,5 +142,5 @@ EnWG module but control the charger directly.
 ## Further Information
 
 - [§14a EnWG module (configuration)](/webinterface/energy_management/p14a_enwg.md): Documentation of all settings
-- [Heating](/webinterface/energy_management/heater.md): SG-Ready control configuration
+- [Heating](/webinterface/energy_management/heater.md): SG Ready control configuration
 - [EEBUS interface](/docs/interfaces/eebus): Details on the EEBUS connection

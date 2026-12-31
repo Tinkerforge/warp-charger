@@ -24,7 +24,7 @@ Zunächst musst du eine SD-Karte mit dem Betriebssystem für den Raspberry Pi vo
 
 Nach dem Beschreiben der SD-Karte kannst du diese in den Raspberry Pi einstecken und ihn booten. Das Webinterface von EVCC unter https://evcc.local sollte nach ein bis zwei Minuten erreichbar sein.
 
-Nach Vergabe des Adminstrator-Passworts kannst du mit der Konfiguration beginnen. Klicke auf "Wallbox oder Heizung hinzufügen" -> "Ladepunkt hinzufügen" und vergib einen Namen, z.B. "WARP Charger". Danach kannst du deinen WARP Charger-Typ aus der Liste der unterstützten Wallboxen auswählen. Du musst dann die Adresse eingeben unter der EVCC den WARP Charger erreichen kann und, falls konfiguriert, Benutzername und Passwort des Webinterfaces eintragen. Wenn du einen WARP2 Charger mit vorgeschaltetem WARP Energy Manager zur Phasenumschaltung verwendest, kannst du dieses Setup auswählen und musst dann auch Adresse und möglicherweise Zugangsdaten des Energy Managers eintragen.
+Nach Vergabe des Administrator-Passworts kannst du mit der Konfiguration beginnen. Klicke auf "Wallbox oder Heizung hinzufügen" -> "Ladepunkt hinzufügen" und vergib einen Namen, z.B. "WARP Charger". Danach kannst du deinen WARP Charger-Typ aus der Liste der unterstützten Wallboxen auswählen. Du musst dann die Adresse eingeben unter der EVCC den WARP Charger erreichen kann und, falls konfiguriert, Benutzername und Passwort des Webinterfaces eintragen. Wenn du einen WARP2 Charger mit vorgeschaltetem WARP Energy Manager zur Phasenumschaltung verwendest, kannst du dieses Setup auswählen und musst dann auch Adresse und möglicherweise Zugangsdaten des Energy Managers eintragen.
 
 Nach einem Klick auf "prüfen" sollte der Status der Wallbox angezeigt werden und du kannst die Konfiguration speichern.
 

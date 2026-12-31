@@ -2,7 +2,7 @@ from api_doc_common import *
 
 energy_manager = Module("energy_manager", T({'de': "Energy-Manager-Konfiguration", 'en': "Energy Manager Configuration"}), "", T({'de': "Das `energy_manager`-Modul verwaltet Zustand und Konfiguration des WARP Energy Manager Bricklets.", 'en': "The `energy_manager` module manages the state and configuration of the WARP Energy Manager Bricklet."}), Version.WEMX, [
     Func("config", FuncType.CONFIGURATION, Elem.OBJECT(T({'de': "Konfiguration des Energy Managers", 'en': "Energy Manager configuration"}), members={
-            "contactor_installed": Elem.BOOL(T({'de': "Gibt an, ob ein Schütz angeschlossen ist, mit dem die gesteuerten Wallboxen zwischen dreiphasigem und einphasigem Betrieb umgeschaltet werden können. Eingang 4 wird dann automatisch zur Schützüberwachung verwendet.", 'en': "Indicates whether a contactor is connected that can switch the controlled chargers between three-phase and single-phase operation. Input 4 is then automatically used for contactor monitoring."}))
+            "contactor_installed": Elem.BOOL(T({'de': "Gibt an, ob ein Schütz angeschlossen ist, mit dem die gesteuerten Wallboxen zwischen dreiphasigem und einphasigem Betrieb umgeschaltet werden können. Eingang 4 wird dann automatisch zur Schützüberwachung verwendet.", 'en': "Indicates whether a contactor is connected that can switch the managed chargers between three-phase and single-phase operation. Input 4 is then automatically used for contactor monitoring."}))
         })
     ),
     Func("state", FuncType.STATE, Elem.OBJECT(T({'de': "Zustand des Energy Managers", 'en': "Energy Manager state"}), members={

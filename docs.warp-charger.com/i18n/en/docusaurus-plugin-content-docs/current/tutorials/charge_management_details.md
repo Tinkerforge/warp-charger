@@ -56,7 +56,7 @@ The current limits determined by the controller are:
 
 When PV excess charging or dynamic load management are active, the available current that may be distributed by charge management is calculated by two controllers that are part of the Power Manager module.
 
-The PV controller is a P-controller with adaptive step size that reacts strongly to large deviations, for example to respond quickly to large consumers or suddenly changing cloud cover, and on the other hand reacts weakly to small deviations to avoid strong oscillations when a connected vehicle can only adjust its charging power in large, discrete steps. The setpoint of the controller is usually zero watts at the mains connection, but the value can be adjusted if needed to preferentially avoid drawing power from or feeding power to the grid. Since the available amount of energy for PV excess charging constantly fluctuates in cloudy weather, the strength of the cloud filter can be used to adjust how quickly chargers should be switched on, off, or over due to changing cloud cover or solar radiation. A weak cloud filter leads to more frequent switching operations, which allows better utilization of the actual PV power, but also causes more wear on the charging electronics of the connected vehicles. A strong cloud filter is gentler on the charging electronics, but leads to more power draw from or feed to the grid when the vehicles cannot be adjusted to the current PV power. The cloud filter values are passed to charge management as `min` and `max_pv`. As long as the charging power is in the middle range of charger and vehicle, the cloud filter has no effect.
+The PV controller is a P-controller with adaptive step size that reacts strongly to large deviations, for example to respond quickly to large consumers or suddenly changing cloud cover, and on the other hand reacts weakly to small deviations to avoid strong oscillations when a connected vehicle can only adjust its charging power in large, discrete steps. The setpoint of the controller is usually zero watts at the grid connection, but the value can be adjusted if needed to preferentially avoid drawing power from or feeding power to the grid. Since the available amount of energy for PV excess charging constantly fluctuates in cloudy weather, the strength of the cloud filter can be used to adjust how quickly chargers should be switched on, off, or over due to changing cloud cover or solar radiation. A weak cloud filter leads to more frequent switching operations, which allows better utilization of the actual PV power, but also causes more wear on the charging electronics of the connected vehicles. A strong cloud filter is gentler on the charging electronics, but leads to more power draw from or feed to the grid when the vehicles cannot be adjusted to the current PV power. The cloud filter values are passed to charge management as `min` and `max_pv`. As long as the charging power is in the middle range of charger and vehicle, the cloud filter has no effect.
 
 The controller for dynamic load management is also a P-controller with adaptive step size that reacts strongly when the set phase limit is exceeded to avoid tripping the circuit breakers. Below the set phase limit, it slowly approaches the limit to allow more safety margin for consumers with pulsed power consumption, such as microwaves. Information about the grid connection to be monitored includes the rated value of the circuit breaker and the largest expected external consumer in the building. A typical value for grid connection protection is 63 A. A large external consumer could be a 27 kW instantaneous water heater, which must be expected to have a sudden power consumption of 39 A. In this case, dynamic load management may only load the grid connection with 49 A, since the water heater could be turned on at any time and the circuit breaker can only handle overload to a limited extent. For each phase, the minimum of the last four minutes is calculated individually and passed to charge management as `min` to estimate whether the grid connection capacity is sufficient to switch on additional chargers.
 
@@ -78,7 +78,7 @@ The distribution algorithm works in nine stages, which for clarity are not expla
 
 ### Control Window
 
-The distribution algorithm uses the current limits determined by the controller and the status reports of the controlled chargers to decide how many and which chargers may charge and how much current is allocated to them. For this purpose, the control window is determined, which indicates how much current can minimally and maximally be distributed by the currently active chargers.
+The distribution algorithm uses the current limits determined by the controller and the status reports of the managed chargers to decide how many and which chargers may charge and how much current is allocated to them. For this purpose, the control window is determined, which indicates how much current can minimally and maximally be distributed by the currently active chargers.
 
 As an example, consider two active chargers, one charging single-phase (with known phase rotation) that only loads L1, and one charging three-phase.
 
@@ -88,7 +88,7 @@ The window minimum is the sum of the minimum currents (typically 6 A) of the cha
 |-|-|-|-|
 |24 A|12 A|6 A|6 A|
 
-The underlying assumption here is that the three-phase minimum current equals the single-phase minimum current. This is the case when the `Standard` vehicle model is configured.
+The underlying assumption here is that the three-phase minimum current equals the single-phase minimum current. This is the case when the `Default` vehicle model is configured.
 
 The window maximum depends on the determined `raw` current limit: More current than is currently available may never be distributed. Additionally, three-phase charging chargers may only be allocated enough current that at least the minimum current remains for the single-phase chargers. With a `raw` current limit of
 
@@ -112,8 +112,8 @@ Chargers must be switched off when the control window minimum is greater than th
 
 #### Stage 4
 
-Chargers can be switched on when the control window maximum cannot completely use up the available current. To switch on a charger, the **switch-on current** is first determined. By default, the switch-on current is 1.5 times the minimum current (`enable_current_factor_pct`), i.e. (for the `Standard` vehicle model) 9 A on each phase on which the new charger will be active, and the sum of the phase switch-on currents as the PV switch-on current. Three conditions are then checked:
-1. Are the `min` current limits at least the switch-on current below the window minimum?
+Chargers can be switched on when the control window maximum cannot completely use up the available current. To switch on a charger, the **enable current** is first determined. By default, the enable current is 1.5 times the minimum current (`enable_current_factor_pct`), i.e. (for the `Default` vehicle model) 9 A on each phase on which the new charger will be active, and the sum of the phase enable currents as the PV enable current. Three conditions are then checked:
+1. Are the `min` current limits at least the enable current below the window minimum?
 2. Does the `spread` current limit indicate that the new charger and all already active chargers could have been active?
 3. Is the window maximum of at least one phase below the corresponding `min` current limit?
 4. Is the window maximum of the PV value below the `min` current limit?
@@ -178,7 +178,7 @@ If, as in the example above, the `raw` current limit after the distribution pass
 |-|-|-|-|
 |11 A|2 A|10 A|0 A|
 
-then the switch-on current (see above) can be allocated to a low-priority charger that can charge single-phase on L2. If there are more low-priority chargers than current available, the charger to which the switch-on current is allocated is rotated after a few minutes (the `wakeup_time`, default three minutes).
+then the enable current (see above) can be allocated to a low-priority charger that can charge single-phase on L2. If there are more low-priority chargers than current available, the charger to which the enable current is allocated is rotated after a few minutes (the `wakeup_time`, default three minutes).
 
 ### Rotation of Chargers (Stage 1)
 

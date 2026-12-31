@@ -31,7 +31,7 @@ No internet access or cloud service etc. is required and the
 data is not transmitted to third parties.
 
 
-## Configuration of Charge Authorization, Users, and NFC Tags
+## Configuration of Charge Release, Users, and NFC Tags
 
 :::info
 To use the same users/NFC tags on multiple chargers,
@@ -46,7 +46,7 @@ Charges are assigned to users and tracked in the charge manager's charge log.
 
 For charging processes to be assigned to a user,
 
-* at least one user must be created and charge authorization of the
+* at least one user must be created and the charge release of the
 user management must be enabled and
 * an NFC tag must be assigned to the user.
 
@@ -58,12 +58,12 @@ Further information is available in the web interface documentation: [User Manag
 
 <Screenshot id="users/overview" alt="User management" />
 
-In the screenshot, charge authorization was enabled. With charge authorization enabled,
-a charge must first be authorized via NFC before the charger
+In the screenshot, the charge release was enabled. With the charge release enabled,
+a charge must first be released via NFC before the charger
 starts charging.
 
 To add another user, simply click on the "+" at the bottom right and enter a
-username, a display name, and the maximum charging current for this user.
+username, a display name, and the maximum charge current for this user.
 In the example, the user "Clara" is added, who is limited to 16 A charging current.
 
 <Screenshot id="users/add" alt="Adding a user" />

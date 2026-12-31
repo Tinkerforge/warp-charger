@@ -26,7 +26,7 @@ ethernet = Module("ethernet", T({'de': "LAN-Verbindung", 'en': "LAN Connection"}
                 Const(True, T({'de': "Wenn eine LAN-Verbindung aufgebaut werden soll.", 'en': "If a LAN connection should be established."})),
                 Const(False, T({'de': "Wenn nicht.", 'en': "If not."}))
             ]),
-            "ip": Elem.STRING(T({'de': "IP-Adresse, die das Gerät verwenden soll. Dieser Eintrag und die folgenden sind optional und können auf \"0.0.0.0\" gesetzt werden, falls die Addresskonfiguration automatisch per DHCP bezogen werden soll.", 'en': "IP address the device should use. This entry and the following are optional and can be set to \"0.0.0.0\" if the address configuration should be obtained automatically via DHCP."})),
+            "ip": Elem.STRING(T({'de': "IP-Adresse, die das Gerät verwenden soll. Dieser Eintrag und die folgenden sind optional und können auf \"0.0.0.0\" gesetzt werden, falls die Adresskonfiguration automatisch per DHCP bezogen werden soll.", 'en': "IP address the device should use. This entry and the following are optional and can be set to \"0.0.0.0\" if the address configuration should be obtained automatically via DHCP."})),
             "gateway": Elem.STRING(T({'de': "Gateway-Adresse, die das Gerät verwenden soll.", 'en': "Gateway address the device should use."})),
             "subnet": Elem.STRING(T({'de': "Subnetzmaske, die das Gerät verwenden soll.", 'en': "Subnet mask the device should use."})),
             "dns": Elem.STRING(T({'de': "DNS-Server-Adresse, die das Gerät verwenden soll.", 'en': "DNS server address the device should use."})),

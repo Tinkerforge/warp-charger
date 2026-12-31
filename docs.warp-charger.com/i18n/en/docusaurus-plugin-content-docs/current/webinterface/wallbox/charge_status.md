@@ -30,7 +30,7 @@ limits.
 
 The following limits can be part of the calculation:
 
- * **Supply line**: Maximum current of the supply line to the WARP3 Charger. This is configured via the switches on the charge controller.
+ * **Supply cable**: Maximum current of the supply line to the WARP3 Charger. This is configured via the switches on the charge controller.
 
  * **Type 2 charging cable**: Maximum current of the Type 2 charging cable.
 
@@ -40,23 +40,23 @@ The following limits can be part of the calculation:
 
  * **Manual charge release**: Can block or release through autostart setting or pressing the button.
 
- * **Configuration**: Set through the input field on the status page. The *Release* button completely removes any entered charging current limit.
+ * **Configuration**: Set through the **Configured charging current** input field on the status page. Setting the maximum value completely removes the charging current limit.
 
- * **User/NFC**: Blocks until a user releases the charging process with an NFC tag, if user authorization is enabled. Afterwards, the charging current limit assigned to this user is entered.
+ * **User/NFC**: Blocks until a user releases the charging process with an NFC tag, if the charge release is enabled. Afterwards, the charging current limit assigned to this user is entered.
 
- * **Charge management**: Controlled by the charge manager or PV excess charging, if enabled.
+ * **Charge manager**: Controlled by the charge manager or PV excess charging, if enabled.
 
  * **External control**: Controlled by an external controller via the API, for example EVCC.
 
  * **Modbus TCP current**: Restriction of charging current when Modbus TCP interface is enabled.
 
- * **Modbus TCP release**: Release/blocking of charging process when Modbus TCP interface is enabled.
+ * **Modbus TCP clearance**: Release/blocking of charging process when Modbus TCP interface is enabled.
 
 <Screenshot id="wallbox/charge_status_limits" alt="Charging current limits and hardware configuration" />
 
  * **OCPP**: Release/blocking of charging process when OCPP interface is enabled.
 
- * **Energy/time limit***: Limitation by configured energy or time limits.
+ * **Energy/Time limit**: Limitation by configured energy or time limits.
 
  * **Meter monitoring**: Blocked when meter monitoring is enabled and no communication with the energy meter is possible.
 
@@ -82,13 +82,13 @@ The color marking next to a limit has the following meaning:
 
 Under the heading Hardware Configuration, information about the installed hardware is listed.
 
-## Charge Log
+## EVSE Protocol
 
-In case of charging aborts, a charge log can help determine the cause of an error. A
-charge log can be recorded as follows:
- 1. Start charge log in the browser (***Start***), keep browser window open.
+In case of charging aborts, an EVSE protocol can help determine the cause of an error. An
+EVSE protocol can be recorded as follows:
+ 1. Start the EVSE protocol in the browser (***Start***), keep browser window open.
  2. Connect vehicle to charger and start charging process.
- 3. After the error occurs, click ***Stop+Download***. A text file should be downloaded.
+ 3. After the error occurs, click ***Stop + Download***. A text file should be downloaded.
  4. Send the text file with a problem description to info@tinkerforge.com.
 
 

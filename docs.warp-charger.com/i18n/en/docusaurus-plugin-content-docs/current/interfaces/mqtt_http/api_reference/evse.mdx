@@ -1209,7 +1209,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/management_enabled_update -m 'true'
 ## `evse/user_current` {#evse_user_current_warp1}
 
 
-The charging current allowed by user authorization.
+The charging current allowed by the charge release.
 :::info[Example]
     <Tabs groupId="apiType" queryString className="hidden-tabs">
         <TabItem value="http" label="HTTP (curl)">
@@ -1253,7 +1253,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/evse/user_current
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`current`<br/>int (<abbr title="Milliampere">mA</abbr>)</th>
     <td>
-        The charging current allowed by user authorization. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked.
+        The charging current allowed by the charge release. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked.
     </td>
 </tr>
     </tbody>
@@ -2828,7 +2828,7 @@ curl http://$HOST/evse/indicator_led -d '{
 }'
 ```
 
-Zeigt 20 Sekunden lang das Blinkmuster 3xBlinken+längere Pause auf der LED im Fronttaster an. Die gewählte Farbe wird ignoriert, da diese Hardware nur eine blaue LED besitzt.
+Shows the blink pattern 3x blinking + longer pause on the front button LED for 20 seconds. The selected color is ignored because this hardware only has a blue LED.
 
         </TabItem>
         <TabItem value="mqtt" label="MQTT (mosquitto)">
@@ -2861,7 +2861,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/indicator_led_update -m '{
 }'
 ```
 
-Zeigt 20 Sekunden lang das Blinkmuster 3xBlinken+längere Pause auf der LED im Fronttaster an. Die gewählte Farbe wird ignoriert, da diese Hardware nur eine blaue LED besitzt.
+Shows the blink pattern 3x blinking + longer pause on the front button LED for 20 seconds. The selected color is ignored because this hardware only has a blue LED.
 
         </TabItem>
     </Tabs>
@@ -3651,7 +3651,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/management_enabled_update -m 'true'
 ## `evse/user_current` {#evse_user_current_warp2}
 
 
-The charging current allowed by user authorization.
+The charging current allowed by the charge release.
 :::info[Example]
     <Tabs groupId="apiType" queryString className="hidden-tabs">
         <TabItem value="http" label="HTTP (curl)">
@@ -3695,7 +3695,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/evse/user_current
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`current`<br/>int (<abbr title="Milliampere">mA</abbr>)</th>
     <td>
-        The charging current allowed by user authorization. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked.
+        The charging current allowed by the charge release. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked.
     </td>
 </tr>
     </tbody>
@@ -4660,7 +4660,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/ev_wakeup_update -m 'true'
 ## `evse/control_pilot_disconnect` {#evse_control_pilot_disconnect_warp2}
 
 
-Indicates whether unplugging and plugging in the charging cable is simulated. (Control Pilot disconnect/CP disconnect) <strong>Updates are ignored if load management is enabled.</strong> See [`evse/management_enabled`](/interfaces/mqtt_http/api_reference/evse.mdx#evse_management_enabled).  Requires the feature <a href="#features_cp_disconnect"><code>"cp_disconnect"</code></a>
+Indicates whether unplugging and plugging in the charging cable is simulated. (Control Pilot disconnect/CP disconnect) <strong>Updates are ignored if charge management is enabled.</strong> See [`evse/management_enabled`](/interfaces/mqtt_http/api_reference/evse.mdx#evse_management_enabled).  Requires the feature <a href="#features_cp_disconnect"><code>"cp_disconnect"</code></a>
 :::info[Example]
     <Tabs groupId="apiType" queryString className="hidden-tabs">
         <TabItem value="http" label="HTTP (curl)">
@@ -5810,7 +5810,7 @@ curl http://$HOST/evse/indicator_led -d '{
 }'
 ```
 
-Zeigt 20 Sekunden lang das Blinkmuster 3xBlinken+längere Pause in Grün auf der LED im Fronttaster an.
+Shows the blink pattern 3x blinking + longer pause in green on the front button LED for 20 seconds.
 
         </TabItem>
         <TabItem value="mqtt" label="MQTT (mosquitto)">
@@ -5843,7 +5843,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/indicator_led_update -m '{
 }'
 ```
 
-Zeigt 20 Sekunden lang das Blinkmuster 3xBlinken+längere Pause in Grün auf der LED im Fronttaster an.
+Shows the blink pattern 3x blinking + longer pause in green on the front button LED for 20 seconds.
 
         </TabItem>
     </Tabs>
@@ -6682,7 +6682,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/management_enabled_update -m 'true'
 ## `evse/user_current` {#evse_user_current_warp3}
 
 
-The charging current allowed by user authorization.
+The charging current allowed by the charge release.
 :::info[Example]
     <Tabs groupId="apiType" queryString className="hidden-tabs">
         <TabItem value="http" label="HTTP (curl)">
@@ -6726,7 +6726,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/evse/user_current
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`current`<br/>int (<abbr title="Milliampere">mA</abbr>)</th>
     <td>
-        The charging current allowed by user authorization. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked.
+        The charging current allowed by the charge release. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked.
     </td>
 </tr>
     </tbody>
@@ -7691,7 +7691,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/ev_wakeup_update -m 'true'
 ## `evse/control_pilot_disconnect` {#evse_control_pilot_disconnect_warp3}
 
 
-Indicates whether unplugging and plugging in the charging cable is simulated. (Control Pilot disconnect/CP disconnect) <strong>Updates are ignored if load management is enabled.</strong> See [`evse/management_enabled`](/interfaces/mqtt_http/api_reference/evse.mdx#evse_management_enabled).  Requires the feature <a href="#features_cp_disconnect"><code>"cp_disconnect"</code></a>
+Indicates whether unplugging and plugging in the charging cable is simulated. (Control Pilot disconnect/CP disconnect) <strong>Updates are ignored if charge management is enabled.</strong> See [`evse/management_enabled`](/interfaces/mqtt_http/api_reference/evse.mdx#evse_management_enabled).  Requires the feature <a href="#features_cp_disconnect"><code>"cp_disconnect"</code></a>
 :::info[Example]
     <Tabs groupId="apiType" queryString className="hidden-tabs">
         <TabItem value="http" label="HTTP (curl)">
@@ -9614,7 +9614,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/management_enabled_update -m 'true'
 ## `evse/user_current` {#evse_user_current_warp4}
 
 
-The charging current allowed by user authorization.
+The charging current allowed by the charge release.
 :::info[Example]
     <Tabs groupId="apiType" queryString className="hidden-tabs">
         <TabItem value="http" label="HTTP (curl)">
@@ -9658,7 +9658,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/evse/user_current
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`current`<br/>int (<abbr title="Milliampere">mA</abbr>)</th>
     <td>
-        The charging current allowed by user authorization. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked.
+        The charging current allowed by the charge release. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked.
     </td>
 </tr>
     </tbody>
@@ -10623,7 +10623,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/ev_wakeup_update -m 'true'
 ## `evse/control_pilot_disconnect` {#evse_control_pilot_disconnect_warp4}
 
 
-Indicates whether unplugging and plugging in the charging cable is simulated. (Control Pilot disconnect/CP disconnect) <strong>Updates are ignored if load management is enabled.</strong> See [`evse/management_enabled`](/interfaces/mqtt_http/api_reference/evse.mdx#evse_management_enabled).  Requires the feature <a href="#features_cp_disconnect"><code>"cp_disconnect"</code></a>
+Indicates whether unplugging and plugging in the charging cable is simulated. (Control Pilot disconnect/CP disconnect) <strong>Updates are ignored if charge management is enabled.</strong> See [`evse/management_enabled`](/interfaces/mqtt_http/api_reference/evse.mdx#evse_management_enabled).  Requires the feature <a href="#features_cp_disconnect"><code>"cp_disconnect"</code></a>
 :::info[Example]
     <Tabs groupId="apiType" queryString className="hidden-tabs">
         <TabItem value="http" label="HTTP (curl)">
@@ -12784,7 +12784,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/management_enabled_update -m 'true'
 ## `evse/user_current` {#evse_user_current_any}
 
 
-The charging current allowed by user authorization.
+The charging current allowed by the charge release.
 :::info[Example]
     <Tabs groupId="apiType" queryString className="hidden-tabs">
         <TabItem value="http" label="HTTP (curl)">
@@ -12828,7 +12828,7 @@ mosquitto_sub -v -C 1 -h $BROKER -t $PREFIX/evse/user_current
 <tr>
     <th scope="row" style={{whiteSpace: "nowrap"}}>`current`<br/>int (<abbr title="Milliampere">mA</abbr>)</th>
     <td>
-        The charging current allowed by user authorization. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked.
+        The charging current allowed by the charge release. 6000 (=6 amperes) to 32000 (=32 amperes) or 0 if the slot is blocked.
     </td>
 </tr>
     </tbody>
@@ -13973,7 +13973,7 @@ mosquitto_pub -h $BROKER -t $PREFIX/evse/ev_wakeup_update -m 'true'
 ## `evse/control_pilot_disconnect` {#evse_control_pilot_disconnect_any}
 
 <strong>(Only WARP 2 and WARP 3 and WARP 4)</strong> 
-Indicates whether unplugging and plugging in the charging cable is simulated. (Control Pilot disconnect/CP disconnect) <strong>Updates are ignored if load management is enabled.</strong> See [`evse/management_enabled`](/interfaces/mqtt_http/api_reference/evse.mdx#evse_management_enabled).  Requires the feature <a href="#features_cp_disconnect"><code>"cp_disconnect"</code></a>
+Indicates whether unplugging and plugging in the charging cable is simulated. (Control Pilot disconnect/CP disconnect) <strong>Updates are ignored if charge management is enabled.</strong> See [`evse/management_enabled`](/interfaces/mqtt_http/api_reference/evse.mdx#evse_management_enabled).  Requires the feature <a href="#features_cp_disconnect"><code>"cp_disconnect"</code></a>
 :::info[Example]
     <Tabs groupId="apiType" queryString className="hidden-tabs">
         <TabItem value="http" label="HTTP (curl)">

@@ -13,7 +13,7 @@ The following settings are available in the firmware of the WARP2 Charger:
  * [Status](/docs/webinterface/status)
  * Charger
    * [Settings](/docs/webinterface/wallbox/settings)
-   * [Charging Status](/docs/webinterface/wallbox/charge_status)
+   * [Charge Status](/docs/webinterface/wallbox/charge_status)
    * [Charge Tracker](/docs/webinterface/wallbox/charge_tracker)
    * [Automation](/docs/webinterface/wallbox/automation)
  * Energy Management
@@ -28,8 +28,8 @@ The following settings are available in the firmware of the WARP2 Charger:
    * [§14a EnWG](/docs/webinterface/energy_management/p14a_enwg)
  * Network
    * [Settings](/docs/webinterface/network/settings)
-   * [WLAN Connection](/docs/webinterface/network/wifi-connection)
-   * [WLAN Access Point](/docs/webinterface/network/wifi-accesspoint)
+   * [WiFi Connection](/docs/webinterface/network/wifi-connection)
+   * [WiFi Access Point](/docs/webinterface/network/wifi-accesspoint)
    * [LAN Connection](/docs/webinterface/network/lan-connection)
    * [WireGuard](/docs/webinterface/network/wireguard)
  * Interfaces

@@ -40,7 +40,7 @@ Wenn das PV-Überschussladen eingerichtet ist stehen vier **Lademodi** zur Verf�
 Wenn nicht genügend Überschuss zur Verfügung steht, wird der
 Ladevorgang gestoppt.
 
-**Min+PV:** Fahrzeuge werden aus dem PV-Überschuss geladen. Falls nicht genügend
+**Min + PV:** Fahrzeuge werden aus dem PV-Überschuss geladen. Falls nicht genügend
 Überschuss zur Verfügung steht, wird Strom aus dem Netz bezogen,
 damit Ladevorgänge nicht gestoppt werden. Der erlaubte Netzbezug
 kann konfiguriert werden.
@@ -56,35 +56,35 @@ werden der den PV-Überschuss messen kann.
 Der Stromzähler wird über die Seite `Energiemanagement` -> `Stromzähler` hinzugefügt.
 Dort kann unter "Einstellungen" über das "+" ein Zähler ausgewählt werden. Bei
 einem WARP Charger Pro ist hier bereits der Zähler in der Wallbox vorhanden und
-es muss ein weiterer hinzugefügt werden. Bei einer WARP Charter Smart reicht
+es muss ein weiterer hinzugefügt werden. Bei einem WARP Charger Smart reicht
 für das PV-Überschussladen der Zähler am Netzanschluss, der den PV-Überschuss messen
-kann. Dazu muss der Zähler den Wert "Wirkleistung (Bezug minus Einspeisung) Summe
-über L1, L2, L3" liefern.
+kann. Dazu muss der Zähler den Wert "Wirkleistung (Bezug minus Einspeisung);
+Σ L1, L2, L3 [W]" liefern.
 
 Weitere Informationen hierzu gibt es in der Webinterface-Dokumentation: [Stromzähler](/webinterface/energy_management/energy_meters.md)
 
 <Screenshot id="energy_management/meters_add" alt="Schaltfläche zum Hinzufügen eines Stromzählers" />
 
 Es können unterschiedliche Zählerarten hinzugefügt werden. Es werden
-Geräte (für gewöhnlich Wechselrichter) unterstützt die SunSpec
-unterstützen. Des weiteren gibt es unterstützung für merhere proprietäre
+Geräte (für gewöhnlich Wechselrichter) unterstützt, die SunSpec
+unterstützen. Des Weiteren gibt es Unterstützung für mehrere proprietäre
 Hersteller-Protokolle, unter anderem SMA und SunGrow. Eine andere Möglichkeit
 ist es den Zähler über eine Hausautomatisierung o.ä. virtuell über die API
 anzulegen.
 
-Siehe [Liste der unterstützen und von uns getesteten Geräte](/docs/compatible_devices/introduction.md).
+Siehe [Liste der unterstützten und von uns getesteten Geräte](/docs/compatible_devices/introduction.md).
 
-Im folgenden Beispiel für wir einen KOSTAL Smart Energy Meter als
+Im folgenden Beispiel haben wir einen KOSTAL Smart Energy Meter als
 Zähler hinzugefügt. Dafür muss nur einmal die IP-Adresse des Zählers
-eingetragen werden und auf "Suche Starten" geklickt werden.
+eingetragen werden und auf "Suche starten" geklickt werden.
 
 <Screenshot id="energy_management/meters_add_sun_spec" alt="Gerätesuche beim Hinzufügen eines SunSpec-Stromzählers" />
 
-Danach muss noch einmal auf übernehmen geklickt werden und dann auf
+Danach muss noch auf "Hinzufügen" geklickt werden und dann auf
 "Speichern" damit die neuen Einstellungen übernommen werden.
 
 Der Zähler taucht dann in der Liste der Zähler auf und wird auch im
-Ladeverlauf angezeigt.
+Verlaufsgraphen angezeigt.
 
 <Screenshot id="energy_management/meters_sun_spec" alt="Stromzähler-Seite mit hinzugefügtem SunSpec-Zähler" />
 
@@ -99,15 +99,12 @@ Folgende Einstellungen können vorgenommen werden:
 
 **Überschussladen aktiviert**: Schaltet den PV-Überschussregler ein oder aus.
 
-**Umschaltungsmodus**: Definiert das Verhalten der Phasenumschaltung.
-
-**Standardlademodus**: Der Lademodus, der bei einem Neustart des WARP Chargers verwendet
-wird.
+**Phasenumschaltung** (nur WARP Energy Manager 1.0): Definiert das Verhalten der Phasenumschaltung.
 
 **Stromzähler**: Der Stromzähler, mit dem der PV-Überschuss gemessen wird. Dieser
-Stromzähler muss vorher entsprechend Abschnitt angelegt werden.
+Stromzähler muss vorher entsprechend dem Abschnitt oben angelegt werden.
 
-**Min+PV: Mindestladeleistung**: Legt fest, welche Leistung im "Min+PV"-Lademodus aus dem Netz
+**Min + PV: Mindestladeleistung**: Legt fest, welche Leistung im "Min + PV"-Lademodus aus dem Netz
 bezogen werden darf.
 
 **Regelverhalten**: Legt fest, auf welchen Netzbezug geregelt werden soll, damit
@@ -129,4 +126,4 @@ Dazu müssen folgende Einstellungen vorgenommen werden:
 
 **Speicherpriorität**: Hier kann konfiguriert werden ob Wallboxen oder der Speicher höher priorisiert werden.
 
-**Bezugs- und Einspeisetoleranz**: Der Regelwert auf dem geregelt wird. 
+**Bezugs- und Einspeise-Toleranz**: Der Regelwert, auf den geregelt wird.

@@ -122,7 +122,7 @@ meters = Module("meters", T({'de': "Stromzähler", 'en': "Electricity Meters"}),
             "model_name": Elem.STRING(T({'de': "Name des Modells des SunSpec-Geräts.", 'en': "Name of the model of the SunSpec device."})),
             "serial_number": Elem.STRING(T({'de': "Seriennummer des SunSpec-Geräts.", 'en': "Serial number of the SunSpec device."})),
             "model_id": Elem.INT(T({'de': "SunSpec-Model-ID", 'en': "SunSpec model ID"})),
-            "model_instance": Elem.INT(T({'de': "Gibt an wie viele SunSpec-Modelle mit gleicher `model_id` übersprungen werden, bis das gewünsche Modell gleicher ID erreicht ist.", 'en': "Indicates how many SunSpec models with the same `model_id` should be skipped until the desired model with the same ID is reached."})),
+            "model_instance": Elem.INT(T({'de': "Gibt an wie viele SunSpec-Modelle mit gleicher `model_id` übersprungen werden, bis das gewünschte Modell gleicher ID erreicht ist.", 'en': "Indicates how many SunSpec models with the same `model_id` should be skipped until the desired model with the same ID is reached."})),
         }),
         6: Elem.OBJECT(T({'de': "Modbus-TCP-Stromzähler.", 'en': "Modbus TCP electricity meter."}), members={
             "display_name": Elem.STRING(T({'de': "Anzeigename des Stromzählers", 'en': "Display name of the electricity meter"})),

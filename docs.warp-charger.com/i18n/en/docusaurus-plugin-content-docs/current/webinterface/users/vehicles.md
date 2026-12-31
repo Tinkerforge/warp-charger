@@ -15,7 +15,7 @@ ISO 15118 (SLAC).
 
 Vehicle profiles are used for two functions:
 
-* **Autocharge:** Automatic charge authorization via vehicle identification. If the
+* **Autocharge:** Automatic charge release via vehicle identification. If the
   profile is assigned to a user, charging sessions can be attributed to that user in the
   charge log and the user's individual charging current limit can be applied.
 * **State-of-charge estimation:** Based on the configured battery capacity and charging
@@ -61,7 +61,7 @@ the vehicle continuously reports its state of charge instead.
 
 ## Vehicle profiles
 
-The *Vehicle profiles* table lists all created vehicles with name, MAC address, capacity,
+The *Vehicle profiles* table lists all created vehicles with display name, MAC address, capacity,
 and efficiency. Up to 16 vehicle profiles can be created.
 
 An existing profile can be edited via the pencil icon or deleted via the trash can icon.
@@ -82,10 +82,10 @@ When adding or editing a profile, a modal window with the following input fields
   enabled (see the [Chargers](/webinterface/energy_management/wallboxes.md) section), MAC
   addresses seen by one of the managed chargers are listed here as well. In that case, the
   charger at which the vehicle was seen is also shown.
-* **Name:** A freely selectable name to identify the vehicle (maximum 16 characters).
+* **Display name:** A freely selectable name to identify the vehicle (maximum 16 characters).
 * **MAC address:** The vehicle's MAC address in the format `AA:BB:CC:DD:EE:FF`. Usually it
   is taken from the *Recently seen MACs* list, but it can also be entered manually.
-* **Changing address:** Some vehicles change part of their MAC address between charging
+* **Changing MAC address:** Some vehicles change part of their MAC address between charging
   sessions (e.g. VW ID models). If this switch is enabled, only the fixed front part of
   the address (the first three blocks, the manufacturer part) is used for identification;
   the rear blocks are shown as `XX:XX:XX` and ignored.
@@ -98,10 +98,10 @@ When adding or editing a profile, a modal window with the following input fields
 
 ## Interaction with Autocharge
 
-For a matching vehicle profile to actually result in automatic charge authorization, the
+For a matching vehicle profile to actually result in an automatic charge release, the
 *Autocharge* function must be enabled in the ISO 15118 settings. When Autocharge is
 active, the charger reads the vehicle's MAC address when a vehicle connects and uses it as
-an identification source for charge authorization, analogous to an NFC tag.
+an identification source for the charge release, analogous to an NFC tag.
 
 If the matching profile is assigned to a user, the charging session is attributed to that
 user.

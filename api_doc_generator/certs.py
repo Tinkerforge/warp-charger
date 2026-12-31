@@ -24,6 +24,6 @@ certs = Module("certs", T({'de': "TLS-Zertifikatsverwaltung", 'en': "TLS Certifi
     }), command_is_action=True),
 
     Func("remove", FuncType.COMMAND, Elem.OBJECT(T({'de': "Löscht ein vorhandenes TLS-Zertifikat.", 'en': "Deletes an existing TLS certificate."}), members={
-        "id": Elem.INT(T({'de': "ID des Zertifikats, dass gelöscht werden soll.", 'en': "ID of the certificate to be deleted."}))
+        "id": Elem.INT(T({'de': "ID des Zertifikats, das gelöscht werden soll.", 'en': "ID of the certificate to be deleted."}))
     }), command_is_action=True),
 ])

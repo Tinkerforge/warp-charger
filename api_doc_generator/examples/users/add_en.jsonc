@@ -1,1 +1,12 @@
-add_de.jsonc
+{
+    "id": 5,
+    "roles": 65535,
+    "current": 32000,
+    "display_name": "New user",
+    "username": "testuser",
+    "digest_hash": "926011006c2686471698e86690b7e500"
+  }
+/*§§§
+`id` must match the `next_user_id` from {{{ref:users/config}}} for the user to be created.
+`digest_hash = MD5("testuser:esp32-lib:testpass")`
+*/

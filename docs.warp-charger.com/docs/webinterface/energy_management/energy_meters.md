@@ -16,8 +16,8 @@ Im Graph wird die gemessene Leistung aller konfigurierten Stromzähler angezeigt
 die letzten 48h oder als Live-Ansicht. Die Ansicht jedes Zählers kann aufgeklappt werden, um weitere Statistiken
 und Messwerte anzuzeigen. Dazu muss auf den jeweiligen blauen Pfeil geklickt werden.
 
-Es können insgesamt fünf Stromzähler konfiguriert werden. Dazu zählen Stromzähler, Wechselrichter oder Batterien, die mittels SunSpec-, Modbus/TCP-oder SMA Speedwire-Schnittstelle ausgelesen werden können.
-An dem WARP Energy Manager können mittels RS485 kompatible Stromzähler angeschlossen und ausgelesen werden. Zusätzlich können virtuelle Stromzähler anegelt werden, die über 
+Es können insgesamt fünf Stromzähler konfiguriert werden. Dazu zählen Stromzähler, Wechselrichter oder Batterien, die mittels SunSpec-, Modbus/TCP- oder SMA Speedwire-Schnittstelle ausgelesen werden können.
+An dem WARP Energy Manager können mittels RS485 kompatible Stromzähler angeschlossen und ausgelesen werden. Zusätzlich können virtuelle Stromzähler angelegt werden, die über 
 die [API](/docs/interfaces/mqtt_http/introduction) befüllt werden können.
 
 Die Liste der kompatiblen Geräte wird laufend erweitert. Sie ist unter [kompatible Geräte](/docs/compatible_devices/introduction) zu finden.
@@ -27,5 +27,5 @@ Die Liste der kompatiblen Geräte wird laufend erweitert. Sie ist unter [kompati
 Für das [Photovoltaik-Überschussladen](/docs/tutorials/pv_excess_charging) ist es notwendig, einen Stromzähler
 anzulegen, der den Leistungs-Überschuss (typischerweise am Hausanschluss) misst. Soll ein [Dynamisches Lastmanagement](/docs/tutorials/chargemanagement) realisiert werden ist ebenfalls ein Stromzähler am Netzanschluss notwendig. Dieser muss zusätzlich zu der Gesamtleistung die Phasenströme messen können.
 
-SunSpec-(mittels Modbus TCP)-Geräte können nach Angabe des Hosts automatisch erkannt werden. Abhängig von den Fähigkeiten des SunSpec-Geräts werden verschiedene Messwerte abgerufen. Es können auch Modbus-TCP-Geräte ausgelesen werden, die SunSpec nicht unterstutzen. Wir bieten vordefinierte
-Registertabellen fur bestimmte Geräte. Von uns nicht unterstützte Modbus-TCP-Geräte können über eine benutzerdefinierte Registertabelle ausgelesen werden.
+SunSpec-(mittels Modbus TCP)-Geräte können nach Angabe des Hosts automatisch erkannt werden. Abhängig von den Fähigkeiten des SunSpec-Geräts werden verschiedene Messwerte abgerufen. Es können auch Modbus-TCP-Geräte ausgelesen werden, die SunSpec nicht unterstützen. Wir bieten vordefinierte
+Registertabellen für bestimmte Geräte. Von uns nicht unterstützte Modbus-TCP-Geräte können über eine benutzerdefinierte Registertabelle ausgelesen werden.

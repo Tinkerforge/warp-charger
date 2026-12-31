@@ -40,7 +40,7 @@ be integrated into other systems using open interfaces:
 #### No Cloud Required
 
 We try to implement as many functions as possible locally on the device.
-For example, the charging log is stored locally on the chargers. If
+For example, the charge log is stored locally on the chargers. If
 a billing PDF should be generated from it, this is done on the
 charger and in your browser without a cloud.
 
@@ -72,7 +72,7 @@ can perform [PV excess charging](/tutorials/pv_excess_charging.md) directly and 
 This means that instead of feeding excess energy from the PV system
 into the power grid, it is charged into the electric vehicle.
 To do this, the charger only needs to be electrically connected and brought
-into the network via LAN or WLAN. Additionally, an
+into the network via LAN or WiFi. Additionally, an
 energy meter must be available at the house connection, which can be
 read by the charger. PV excess charging is then performed using the power measurement values from this
 energy meter. An overview of
@@ -83,7 +83,7 @@ can be found in the article
 #### Operating Heating with Photovoltaic Excess
 
 Similar to PV excess charging, a WARP Energy Manager
-can be used to set a [heat pump with SG-Ready interface](/webinterface/energy_management/heater.md) to extended
+can be used to set a [heat pump with SG Ready interface](/webinterface/energy_management/heater.md) to extended
 operation mode. This way, the PV excess can also be used for heating.
 
 ### Dynamic Tariffs
@@ -107,7 +107,7 @@ charging currents of the connected chargers may need to be limited.
 WARP3 Charger Smart and WARP3 Charger Pro have integrated
 [charge management](/tutorials/chargemanagement.md).
 The chargers only need to be within a
-network (LAN, WLAN). A separate energy meter is not necessary for
+network (LAN, WiFi). A separate energy meter is not necessary for
 *static* charge management.
 
 #### Insufficiently Dimensioned Grid Connection - Dynamic Load Management

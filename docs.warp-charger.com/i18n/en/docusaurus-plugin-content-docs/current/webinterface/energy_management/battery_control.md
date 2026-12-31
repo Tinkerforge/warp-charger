@@ -43,7 +43,7 @@ described under [Creating a Battery Storage Entry](/compatible_devices/batteries
 
 ## Settings
 
-### Schedule for Dynamic Tariff
+### Dynamic Tariff Schedule
 
 If a [dynamic tariff](/webinterface/energy_management/dynamic_tariffs.md) is configured, the "cheap hours" and "expensive hours" can be configured here. This is possible in 15-minute steps (=0.25h).
 These properties can then be used in the rules to, for example, control charging from the grid or block discharging. A graph then shows the hours for the current electricity price curve.
@@ -56,8 +56,8 @@ Up to 32 charge and discharge rules can be created. The structure is identical f
 <Screenshot id="energy_management/battery_control_discharge_rule" alt="Discharging rule of the battery control" />
 
 
-For each rule, a **description** (free text) can be created, as well as conditions that refer to the parameters **time**, the battery's **state of charge (SoC)**, the current (dynamic) **electricity price**, the **solar forecast**,
-conditions for the above-defined **electricity price plan**, or whether **fast charging** is active at a charger. Comparisons can be defined for the parameters, so that, for example, an electricity price **less than** 12 cents as a
+For each rule, a **description** (free text) can be created, as well as conditions that refer to the parameters **time**, the battery's **state of charge (SoC)**, the current (dynamic) **energy price**, the **PV forecast**,
+conditions for the above-defined **tariff schedule**, or whether an **Eco/Fast charge** is active at a charger. Comparisons can be defined for the parameters, so that, for example, an energy price **smaller than** 12 cents as a
 condition or a state of charge **greater than** 50% can be defined. Not all parameters need to be used as conditions for the rule. Parameters can be ignored.
 
 If **ALL** conditions of a rule are met (**AND**), the rule is active and the defined **action** is performed:
@@ -86,19 +86,19 @@ The configuration of rules is always customer and application-specific. Below we
 ### Charge from Grid at Cheap Electricity Prices
 
 When using dynamic tariffs, it can make sense to charge the storage at cheap times to avoid grid consumption during expensive electricity price periods. To use this function,
-the **schedule for dynamic tariff** must first be configured. As an example, the number of hours needed to fully charge the storage can be selected as **cheap hours**.
+the **dynamic tariff schedule** must first be configured. As an example, the number of hours needed to fully charge the storage can be selected as **cheap hours**.
 For **expensive hours**, the number of hours that the storage normally lasts to cover the entire demand can be selected.
 
-The following conditions could be defined as charge rules for the **force charging** action:
+The following conditions could be defined as charge rules for the **Force charge** action:
 
 <table>
-<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of Charge</b></td><td><b>Electricity Price</b></td><td><b>PV Yield</b></td><td><b>Price Plan</b></td><td><b>Fast Charging</b></td></tr>
+<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of charge</b></td><td><b>Energy price</b></td><td><b>PV-forecast</b></td><td><b>Tariff schedule</b></td><td><b>Eco/Fast charge</b></td></tr>
 <tr><td>1.</td><td>-</td><td>&lt; 100%</td><td>&lt; 5.0ct</td><td>&lt; 20kWh</td><td>Cheap</td><td>-</td></tr>
 <tr><td>2.</td><td>-</td><td>&lt; 60%</td><td>&lt; 8.0ct</td><td>&lt; 10kWh</td><td>Cheap</td><td>-</td></tr>
 <tr><td>3.</td><td>-</td><td>&lt; 30%</td><td>-</td><td>-</td><td>Cheap</td><td>-</td></tr>
 </table>
 
-The first rule is designed to fully charge the storage with "cheap" electricity when the expected PV yield for the current day is insufficient. For this, the "cheap" hours defined in the electricity price plan are used. But only if their cost is below 5 cents.
+The first rule is designed to fully charge the storage with "cheap" electricity when the expected PV yield for the current day is insufficient. For this, the "cheap" hours defined in the tariff schedule are used. But only if their cost is below 5 cents.
 The second rule is intended so that if the first rule doesn't apply, at a state of charge below 60%, charging up to 60% still occurs during the cheap hours, but only if the electricity price is still below 8 cents. The third rule is intended
 so that if the first two rules don't apply, at a state of charge below 30%, charging up to 30% still occurs during the cheap hours. In this case, the actual electricity price and the expected PV yield are ignored. The rule is only active when we are in the cheap hours.
 
@@ -108,10 +108,10 @@ This function sounds counterintuitive at first. We want to prohibit the storage 
 but feed the excess into the grid. However, it can make sense not to use the excess for charging the storage. Specifically, when a high PV excess is expected.
 
 Entirely in the spirit of the HTW Berlin campaign: [Your Battery Storage Can Do More](https://solar.htw-berlin.de/dein-stromspeicher-kann-mehr/), this rule is intended to prevent
-the storage from being charged first in the morning on sunny days only to be full by noon and feed into the grid. The rule with the **block charging** action could look like this:
+the storage from being charged first in the morning on sunny days only to be full by noon and feed into the grid. The rule with the **Block charge** action could look like this:
 
 <table>
-<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of Charge</b></td><td><b>Electricity Price</b></td><td><b>PV Yield</b></td><td><b>Price Plan</b></td><td><b>Fast Charging</b></td></tr>
+<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of charge</b></td><td><b>Energy price</b></td><td><b>PV-forecast</b></td><td><b>Tariff schedule</b></td><td><b>Eco/Fast charge</b></td></tr>
 <tr><td>1.</td><td>00:00-12:00</td><td>&gt; 70%</td><td>&gt; 0ct</td><td>&gt; 32kWh</td><td>-</td><td>-</td></tr>
 </table>
 
@@ -123,29 +123,29 @@ and we also don't receive feed-in compensation.
 ### Block Discharging at Non-Expensive Electricity Prices
 
 There are good reasons to prohibit a storage from discharging. For example, it makes no sense to charge the storage from the grid at cheap electricity prices and then immediately discharge it at "non-expensive" electricity prices (conversion losses, etc.).
-Additionally, you may not want the storage to discharge when a vehicle is being charged. An example rule with the **block discharging** action could look like this:
+Additionally, you may not want the storage to discharge when a vehicle is being charged. An example rule with the **Block discharge** action could look like this:
 
 <table>
-<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of Charge</b></td><td><b>Electricity Price</b></td><td><b>PV Yield</b></td><td><b>Price Plan</b></td><td><b>Fast Charging</b></td></tr>
+<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of charge</b></td><td><b>Energy price</b></td><td><b>PV-forecast</b></td><td><b>Tariff schedule</b></td><td><b>Eco/Fast charge</b></td></tr>
 <tr><td>1.</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Not expensive</td><td>-</td></tr>
 </table>
 
-The rule is designed to only discharge the storage when the electricity price is expensive (implemented as a discharge prohibition when **not expensive**). This would use the storage to prevent grid consumption during the expensive hours according to the defined price plan.
+The rule is designed to only discharge the storage when the electricity price is expensive (implemented as a discharge prohibition when **not expensive**). This would use the storage to prevent grid consumption during the expensive hours according to the defined tariff schedule.
 
 The rule can be further optimized with additional parameters:
 
 <table>
-<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of Charge</b></td><td><b>Electricity Price</b></td><td><b>PV Yield</b></td><td><b>Price Plan</b></td><td><b>Fast Charging</b></td></tr>
+<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of charge</b></td><td><b>Energy price</b></td><td><b>PV-forecast</b></td><td><b>Tariff schedule</b></td><td><b>Eco/Fast charge</b></td></tr>
 <tr><td>1b.</td><td>-</td><td>&lt; 80%</td><td>-</td><td>-</td><td>Not expensive</td><td>-</td></tr>
 </table>
 
 In this case (**1b**), the storage would always discharge down to 80% state of charge, but below that only during the expensive hours. Further optimizations would be possible, for example, by also using the solar forecast as a parameter.
 
 
-If the battery storage capacity should not be used to charge a vehicle, the following rule with the **block discharging** action can be used to prevent this:
+If the battery storage capacity should not be used to charge a vehicle, the following rule with the **Block discharge** action can be used to prevent this:
 
 <table>
-<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of Charge</b></td><td><b>Electricity Price</b></td><td><b>PV Yield</b></td><td><b>Price Plan</b></td><td><b>Fast Charging</b></td></tr>
+<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of charge</b></td><td><b>Energy price</b></td><td><b>PV-forecast</b></td><td><b>Tariff schedule</b></td><td><b>Eco/Fast charge</b></td></tr>
 <tr><td>2.</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>Active</td></tr>
 </table>
 
@@ -157,14 +157,14 @@ This rule can also be extended, for example, with a condition on the state of ch
 
 ### Force Discharge at High Feed-In Tariffs
 
-If you want to actively discharge the storage to, for example, feed into the power grid during times of high compensation, this is possible with a rule and the **force discharging** action as follows:
+If you want to actively discharge the storage to, for example, feed into the power grid during times of high compensation, this is possible with a rule and the **Force discharge** action as follows:
 
 <table>
-<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of Charge</b></td><td><b>Electricity Price</b></td><td><b>PV Yield</b></td><td><b>Price Plan</b></td><td><b>Fast Charging</b></td></tr>
+<tr><td><b>Description</b></td><td><b>Time</b></td><td><b>State of charge</b></td><td><b>Energy price</b></td><td><b>PV-forecast</b></td><td><b>Tariff schedule</b></td><td><b>Eco/Fast charge</b></td></tr>
 <tr><td>1.</td><td>-</td><td>-</td><td>&gt; 15ct</td><td>-</td><td>Expensive</td><td>-</td></tr>
 </table>
 
-The storage would discharge during the "expensive hours" (schedule for dynamic tariff) as soon as the electricity price exceeds 15 cents.
+The storage would discharge during the "expensive hours" (dynamic tariff schedule) as soon as the electricity price exceeds 15 cents.
 
 ## Example Configuration
 
@@ -172,17 +172,17 @@ Below is a complex example of what a rule configuration can look like.
 
 <Screenshot id="energy_management/battery_control_example" alt="Example with several charging and discharging rules" />
 
-The charge rule **Super cheap at night** with the **force charging** action becomes active when little sun is expected (less than 16kWh), for example in winter. If the electricity price at night (00:00 - 06:00) is less than 2 cents and we are in the cheap hours,
+The charge rule **Very cheap at night** with the **Force charge** action becomes active when little sun is expected (less than 16kWh), for example in winter. If the electricity price at night (00:00 - 06:00) is less than 2 cents and we are in the cheap hours,
 the storage is charged to 100% (no state of charge restriction). With this rule, the storage is fully charged at night in winter at very cheap electricity prices.
 
-The charge rules **No sun + cheap** and **No sun + cheap 2** with the **force charging** action are designed to charge the storage from the grid at cheap electricity prices up to a certain state of charge. Depending on the electricity price, the storage is charged
-either to 80% or to 60%. However, this only happens when a moderate PV yield is expected. Similarly, two discharge rules with the **block discharging** action were also created. These are set up identically, but the state of charge was increased by 1%.
+The charge rules **No sun + cheap** and **No sun + cheap 2** with the **Force charge** action are designed to charge the storage from the grid at cheap electricity prices up to a certain state of charge. Depending on the electricity price, the storage is charged
+either to 80% or to 60%. However, this only happens when a moderate PV yield is expected. Similarly, two discharge rules with the **Block discharge** action were also created. These are set up identically, but the state of charge was increased by 1%.
 The reason for the discharge rules is that at a state of charge less than 100%, the storage is charged as an example to 80% state of charge. Then the conditions of the rule with less than 80% state of charge are no longer met. The storage returns to "normal mode" and discharges.
 At 79% state of charge, the charge rule is activated again and charges the storage back to 80% state of charge. The system thus oscillates (charging/discharging). To prevent this oscillation, a discharge rule with 1% higher state of charge was created for each charge rule.
 Thus, discharging is always prohibited simultaneously with charging in that state, and the state of charge remains unchanged.
 
 The rule **Keep reserve** is structured similarly (charge and discharge rule) and is designed to maintain a state of charge of 30% as a reserve, which is used for the expensive hours to avoid having to draw electricity during those times. The rules ensure that charging
-up to 30% state of charge occurs during the non-expensive hours and this state of charge is also maintained (1% higher block-discharging rule). If we are in a period that is **expensive** according to the electricity price plan, the rules don't apply and the storage falls back
+up to 30% state of charge occurs during the non-expensive hours and this state of charge is also maintained (1% higher block-discharging rule). If we are in a period that is **expensive** according to the tariff schedule, the rules don't apply and the storage falls back
 to normal operation. It then discharges and no electricity is drawn from the grid.
 
 The charge rule **HTW Berlin** is intended to support the [Your Battery Storage Can Do More](https://solar.htw-berlin.de/dein-stromspeicher-kann-mehr/) campaign. The rule ensures that on mornings with very high expected PV generation, the storage is only charged

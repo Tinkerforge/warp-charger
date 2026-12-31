@@ -60,10 +60,10 @@ from 6 A to 16 A (three-phase 11 kW) or from 6 A to 32 A (three-phase 22 kW).
 After plugging the Type 2 charging connector into the vehicle, the RGB LED on the front panel of the charger indicates the charging state of the vehicle. A button is located inside the
 LED ring. At the position where the Pro variant has the energy meter installed, the Smart has the DC fault current protection module.
 
-The WARP4 Charger Smart is equipped with a Wi-Fi- and LAN-capable
-controller. This can open its own Wi-Fi network as an access point or be integrated into an existing network.
+The WARP4 Charger Smart is equipped with a WiFi- and LAN-capable
+controller. This can open its own WiFi network as an access point or be integrated into an existing network.
 Alternatively, a connection via LAN is possible. For this, a LAN cable can be routed into the charger.
-The web interface of the WARP4 Charger Smart can be accessed via Wi-Fi or LAN. On it you can
+The web interface of the WARP4 Charger Smart can be accessed via WiFi or LAN. On it you can
 view the current charging state and make settings on the charger. For example, the charging behavior and the maximum charging power can be configured via
 the web interface.
 
@@ -76,7 +76,7 @@ Multiple WARP4 Chargers can share a single power connection. The built-in charge
 The integrated energy management enables the charger to be connected directly to photovoltaic inverters or energy meters and allows photovoltaic-guided
 excess charging. To do this, the charger can switch between single-phase and three-phase charging (phase switching). This means an electric vehicle can already be charged with an excess
 of 1.4 kW (single-phase charging at 6 A charging current). Custom ideas can be implemented using automation rules. The rules are based on a condition
-and an action linked to it. For example, you can define charging times or switch between different charging modes depending on the detected NFC card or a received MQTT message.
+and an action linked to it. For example, you can define charging times or switch between different charge modes depending on the detected NFC card or a received MQTT message.
 
 In addition to pure PV excess charging, the charger can also use a dynamic tariff. To do this, the charger can retrieve the current electricity generation costs from the electricity exchange.
 You can configure further cost components specifically for your electricity provider. With a solar forecast, the charger can determine the expected PV yields. Up to six

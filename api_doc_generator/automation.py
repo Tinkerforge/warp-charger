@@ -138,7 +138,7 @@ automation = Module("automation", T({'de': "Automatisierung", 'en': "Automation"
                                 Const(3, T({'de': "Reagiere auf POST und PUT", 'en': "React to POST and PUT"})),
                                 Const(4, T({'de': "Reagiere auf GET, POST und PUT", 'en': "React to GET, POST and PUT"})),
                             ]),
-                            "url_suffix": Elem.STRING(T({'de': "URL-Suffix auf dem auf HTTP-Requests gewartet wird. Wird an http://[hostname]/automation_trigger/ angehangen.", 'en': "URL suffix on which HTTP requests are waited for. Is appended to http://[hostname]/automation_trigger/."})),
+                            "url_suffix": Elem.STRING(T({'de': "URL-Suffix auf dem auf HTTP-Requests gewartet wird. Wird an http://[hostname]/automation_trigger/ angehängt.", 'en': "URL suffix on which HTTP requests are waited for. Is appended to http://[hostname]/automation_trigger/."})),
                             "payload": Elem.STRING(T({'de': "Payload, der im HTTP-Request enthalten sein muss, damit die Regel auslöst. Darf (insbesondere bei HTTP GET) leer sein.", 'en': "Payload that must be contained in the HTTP request for the rule to trigger. May be empty (especially for HTTP GET)."}))
                         }),
                     }),
@@ -224,13 +224,13 @@ automation = Module("automation", T({'de': "Automatisierung", 'en': "Automation"
                         }),
                         #10: Elem.OBJECT("Lösche die aufgezeichneten Ladevorgänge", version=Version.WARPX, members={}),
                         11: Elem.OBJECT(T({'de': "Starte eine Phasenumschaltung", 'en': "Start a phase switching"}), version=Version.WARP3 | Version.WARP4 | Version.WEM, members={
-                            "phases_wanted": Elem.INT(T({'de': "Gibt an, auf ein- oder dreiphasig umgeschalted werden soll", 'en': "Indicates whether to switch to single-phase or three-phase"}), constants=[
+                            "phases_wanted": Elem.INT(T({'de': "Gibt an, auf ein- oder dreiphasig umgeschaltet werden soll", 'en': "Indicates whether to switch to single-phase or three-phase"}), constants=[
                                 Const(1, T({'de': "Wechsele auf einphasig", 'en': "Switch to single-phase"})),
                                 Const(3, T({'de': "Wechsele auf dreiphasig", 'en': "Switch to three-phase"})),
                             ])
                         }),
-                        12: Elem.OBJECT(T({'de': "Wechsle den Lademodus", 'en': "Change the charging mode"}), version=Version.WARP3 | Version.WARP4 | Version.WEM, members={
-                            "mode": Elem.INT(T({'de': "Gewünschter Lademodus. Siehe {{{ref:power_manager/charge_mode}}}", 'en': "Desired charging mode. See {{{ref:power_manager/charge_mode}}}"}), constants=[
+                        12: Elem.OBJECT(T({'de': "Wechsle den Lademodus", 'en': "Change the charge mode"}), version=Version.WARP3 | Version.WARP4 | Version.WEM, members={
+                            "mode": Elem.INT(T({'de': "Gewünschter Lademodus. Siehe {{{ref:power_manager/charge_mode}}}", 'en': "Desired charge mode. See {{{ref:power_manager/charge_mode}}}"}), constants=[
                                 Const(0, T({'de': "Schnell", 'en': "Fast"})),
                                 Const(1, T({'de': "Aus", 'en': "Off"})),
                                 Const(2, U("PV")),

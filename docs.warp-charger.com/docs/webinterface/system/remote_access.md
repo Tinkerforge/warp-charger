@@ -18,7 +18,7 @@ Kurz und knapp zusammengefasst wird bei jeder Verbindung über den Fernzugriff e
 
 Alle Daten, bis auf deine E-Mail-Adresse und dein (frei wählbarer) Nutzername werden verschlüsselt auf unserem Server gespeichert. So, dass auch wir diese Daten nicht entschlüsseln können.
 
-Eine detailiertere Beschreibung, die auch technisch mehr in die Tiefe geht findest du in unserem [Forum](https://www.tinkerunity.org/topic/12365-fernzugriff-alpha).
+Eine detailliertere Beschreibung, die auch technisch mehr in die Tiefe geht findest du in unserem [Forum](https://www.tinkerunity.org/topic/12365-fernzugriff-alpha).
 
 ## Einrichtung
 Zuerst wird ein Account unter [my.warp-charger.com](https://my.warp-charger.com) benötigt. Dieser muss angelegt und bestätigt werden.
@@ -31,20 +31,20 @@ Das Gerät muss nach dem Hinzufügen des ersten Nutzers neugestartet werden. Nac
 Über den "+" Button das Menü zum Hinzufügen eines Fernzugriff-Nutzers öffnen, die Zugangsdaten zum Account eintragen (die Daten werden nicht gespeichert)
 und auf "Hinzufügen" klicken.
 
-### Mit Authorisierungstoken
-Das Hinzufügen eines Accounts mit einem Authorisierungstoken geht schneller, da das Authorisierungstoken bereits alle benötigten Informationen enthält.
+### Mit Autorisierungstoken
+Das Hinzufügen eines Accounts mit einem Autorisierungstoken geht schneller, da das Autorisierungstoken bereits alle benötigten Informationen enthält.
 
-Authorisierungstoken können auf der entsprechenden [Unterseite](https://my.warp-charger.com/tokens) erstellt werden.
+Autorisierungstoken können auf der entsprechenden [Unterseite](https://my.warp-charger.com/tokens) erstellt werden.
 
-Um des Gerätes mittels Authorisierungstoken zu registrieren muss im Menü zum Hinzufügen die Option "Authorisierungstoken" ausgewählt werden.
-Im Anschluss das Authorisierungstoken in das entsprechende Feld kopieren und auf "Hinzufügen klicken".
+Um das Gerät mittels Autorisierungstoken zu registrieren muss im Menü zum Hinzufügen die Option "Autorisierungstoken" ausgewählt werden.
+Im Anschluss das Autorisierungstoken in das entsprechende Feld kopieren und auf "Hinzufügen" klicken.
 
 ## Entfernen aus dem Fernzugriff
 Um ein Gerät temporär aus dem Fernzugriff zu entfernen reicht es, wenn der Fernzugriff unter `System -> Fernzugriff` deaktiviert wird.
 
-Wenn ein Nutzer dauerhaft vom Gerät entfernt werden soll kann diesüber den "Löschen"-Knopf neben der E-Mail-Adresse getan werden.
+Wenn ein Nutzer dauerhaft vom Gerät entfernt werden soll kann dies über den "Löschen"-Knopf neben der E-Mail-Adresse getan werden.
 Der Zugriff des Nutzers ist damit bereits entfernt. Um dies mit dem Server zu synchronisieren muss das Gerät neu gestartet werden.
-Beim entfernen des letzten Nutzers wird das Gerät automatisch beim Server deregistriert.
+Beim Entfernen des letzten Nutzers wird das Gerät automatisch beim Server deregistriert.
 
 Alternativ gibt es einen Knopf zum Entfernen auf der Übersichtsseite des Fernzugriffs.
 Dabei ist zu beachten, dass das Gerät dabei zwar aus dem Account entfernt und jeglicher Zugang über den Fernzugriff blockiert wird, der Fernzugriff auf der Wallbox selber allerdings aktiviert bleibt.
@@ -56,7 +56,7 @@ Unsere iOS App ist im Apple App Store verfügbar: [WARP Charger iOS App](https:/
 Unsere Android App ist im Android Playstore verfügbar: [WARP Charger Android App](https://play.google.com/store/apps/details?id=com.tinkerforge.warp)
 
 ## Recovery Seite
-Die Recovery Seite der Wallbox/des Energy Managers kann auch über den Fernzugriff aufgerufen werden. Dazu muss erst eine Verbindung zum betroffenen Gerät hergestellt werden und anschließend "/recovery" an die URL angehangen werden.
+Die Recovery Seite der Wallbox/des Energy Managers kann auch über den Fernzugriff aufgerufen werden. Dazu muss erst eine Verbindung zum betroffenen Gerät hergestellt werden und anschließend "/recovery" an die URL angehängt werden.
 
 ## Technische Details
 
@@ -66,5 +66,5 @@ Der Fernzugriff nutzt eine HTTPS Verbindung (Port 443/TCP) und eine UDP Verbindu
 ## Bekannte Fehler und mögliche Lösungen
 | Fehler | Mögliche Lösung |
 | :---: | :---: |
-| Die Verbindung wird Aufgebaut, aber die Seite bleibt weiß | Die MTU in den Experten-Einstellungen reduzieren |
+| Die Verbindung wird aufgebaut, aber die Seite bleibt weiß | Die MTU in den Experteneinstellungen reduzieren |
 

@@ -11,7 +11,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 <Screenshot id="system/event_log" alt="Event log" />
 
-The event log records relevant information from system startup, as well as Wi-Fi and MQTT connection failures and control information.
+The event log records relevant information from system startup, as well as WiFi and MQTT connection failures and control information.
 If problems occur with a [WARP Charger](@current-charger/introduction) or [WARP Energy Manager](@current-wem/introduction), they can be diagnosed using the log. If you want to report a problem with the WARP Energy Manager to us,
 you can retrieve and send us a debug report. This can help us understand and resolve the problem.
 The debug report includes the event log and the complete device configuration, with the exception of passwords and similar sensitive data. 

@@ -18,7 +18,7 @@ Automation rules exist for both WARP Chargers and the WARP Energy Manager. The c
 On this page, rules can be defined that should be
 executed automatically. Each rule consists of a condition
 (e.g.: *Input 1 closed*) and an action
-(e.g.: *Set SG-Ready output 1 to closed*).
+(e.g.: *Switch SG Ready output 1 to closed*).
 Up to 14 rules can be created.
 
 ## Example Automations WARP Energy Manager
@@ -27,11 +27,11 @@ Up to 14 rules can be created.
 
 In this example, three independent rules were defined:
 
-* Daily at 06:43, switch charging mode to PV.
+* Daily at 06:43, switch charge mode to PV.
 * When MQTT message "Current" is received at topic "/Control/Test", limit the maximum total current to 16A
 * When energy is fed into the grid, switch relay 1.
 
-The first two rules set charge management configurations of the chargers controlled by the Energy Manager in their action, and the third rule switches one of the relays installed in the WARP Energy Manager as an action.
+The first two rules set charge management configurations of the chargers managed by the Energy Manager in their action, and the third rule switches one of the relays installed in the WARP Energy Manager as an action.
 
 Example screenshot of the modal window for editing the first rule:
 <Screenshot id="energy_manager/automation_rule" alt="Editing an automation rule" />

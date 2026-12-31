@@ -24,12 +24,12 @@ Für jede Fläche müssen folgende Daten für eine erfolgreiche PV-Ertragsprogno
 * Längengrad,
 * Neigung,
 * Azimut und
-* Peak-Leistung der PV-Fläche in kWp.
+* Peak-Nennleistung der PV-Fläche in kWp.
 
 Zusätzlich kann der Fläche ein Anzeigename gegeben werden.
 
 ## Status
 
-Nachdem die PV-Ertragsprognose konfiguert und aktiviert ist, gibt es weiter unten auf der Seite eine Übersicht der Prognose. Die Prognose wird ca. alle 2 Stunden aktualisiert und sollte sich dadurch kontinuierlich verbessern.
+Nachdem die PV-Ertragsprognose konfiguriert und aktiviert ist, gibt es weiter unten auf der Seite eine Übersicht der Prognose. Die Prognose wird ca. alle 2 Stunden aktualisiert und sollte sich dadurch kontinuierlich verbessern.
 
 <Screenshot id="energy_management/solar_forecast_status" alt="PV-Ertragsprognose für heute und morgen" />

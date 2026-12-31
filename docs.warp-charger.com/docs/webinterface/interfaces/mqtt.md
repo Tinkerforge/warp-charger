@@ -11,4 +11,4 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 <Screenshot id="interfaces/mqtt" alt="MQTT-Einstellungen" />
 
-Eine detailierte Beschreibung zur API und Konfiguration der MQTT Schnittstelle steht unter [Schnittstellen -> MQTT/HTTP API](/docs/interfaces/mqtt_http/introduction) zur Verfügung.
+Eine detaillierte Beschreibung zur API und Konfiguration der MQTT Schnittstelle steht unter [Schnittstellen -> MQTT/HTTP API](/docs/interfaces/mqtt_http/introduction) zur Verfügung.

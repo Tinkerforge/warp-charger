@@ -23,14 +23,14 @@ Einbindung ins Heimnetz und Firmware-Aktualisierung.
 
 :::note
 
-Die Erstinbetriebnahme für WARP Charger und WARP Energy Manager ist im wesentlichen
+Die Erstinbetriebnahme für WARP Charger und WARP Energy Manager ist im Wesentlichen
 identisch. Beide Geräte können per WLAN oder LAN in ein Netzwerk eingebunden werden.
 
 :::
 
 
 Damit das Gerät (WARP Charger oder WARP Energy Manager) konfiguriert werden kann,
-muss zuerst eine Verbindung zum Gerät hergestellt werden, damit diese über das
+muss zuerst eine Verbindung zum Gerät hergestellt werden, damit dieses über das
 Webinterface mittels Webbrowser oder WARP App konfiguriert werden kann.
 
 ## Schritt 1: Verbindung zum WARP Charger / WARP Energy Manager herstellen
@@ -103,14 +103,14 @@ der Platine. Um diesen zu sehen muss der Gehäuseboden entfernt werden.
 ### Option 2: LAN
 
 Wenn ein LAN-Kabel eingesteckt wird verbindet sich der WARP Charger / WARP Energy Manager
-automatisch mit einem kabelgebundenen Netzwerk, (IP-Address-Bezug per
-DHCP). Das Gerät kann dann entweder über die zugewiesene IP Adresse
+automatisch mit einem kabelgebundenen Netzwerk (IP-Adress-Bezug per
+DHCP). Das Gerät kann dann entweder über die zugewiesene IP-Adresse
 http://[IP-des-Geräts], z.B.
 http://192.168.0.42 oder den Hostnamen des Geräts
 http://[hostname], z.B. http://warp3-ABC oder http://wem2-ABC erreicht werden.
 
 Der Hostname des Geräts ist identisch zur SSID des WLAN-Access-Points.
-Der Hostnamen findet sich auf dem WLAN-Zugangsdaten-Aufkleber auf der
+Der Hostname findet sich auf dem WLAN-Zugangsdaten-Aufkleber auf der
 Rückseite dieser Anleitung.
 
 Kann die per DHCP an der Wallbox/Energiemanager vergebene IP nicht ermittelt werden, so
@@ -147,7 +147,7 @@ Menü, in dem das gewünschte WLAN ausgewählt werden kann.
 Es werden dann
 automatisch Netzwerkname (SSID) und BSSID eingetragen, sowie die
 Verbindung beim Neustart aktiviert. Gegebenenfalls muss jetzt noch die
-Passphrase des gewählten Netzes eintragen werden.
+Passphrase des gewählten Netzes eingetragen werden.
 
 <Screenshot id="network/wifi" alt="Einstellungen der WLAN-Verbindung" />
 
@@ -227,5 +227,5 @@ wurde und über die neuste Firmware verfügt kann mit der Konfiguration begonnen
 
 Die Konfiguration richtet sich nach den individuellen Gegebenheiten.
 Ein WARP Charger ist von Werk aus so konfiguriert, dass Ladevorgänge direkt
-nach dem Anschließen eines Fahrzeugs beginnen. NFC Nutzerfreigaben, Lastmanagement,
-das Einrichten anderer Geräte (Stromzähler) oder ein PV-Überschussladen kann nun konfiguriert werden.
+nach dem Anschließen eines Fahrzeugs beginnen. Die Ladefreigabe per NFC-Tag, Lastmanagement,
+das Einrichten anderer Geräte (Stromzähler) oder ein PV-Überschussladen können nun konfiguriert werden.

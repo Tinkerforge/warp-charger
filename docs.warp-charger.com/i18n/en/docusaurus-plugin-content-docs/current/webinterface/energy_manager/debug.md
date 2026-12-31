@@ -11,10 +11,10 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 <Screenshot id="energy_manager/debug" alt="Debug page of the Energy Manager" />
 
-An Energy Manager log can be created on the debug page. This is helpful for diagnosing any problems
-with energy distribution. To create a log, simply click **Start**.
-The Energy Manager then begins to record all states at high frequency. With **Stop+Download**,
-the recording can be stopped and the created log downloaded.
+An Energy Manager protocol can be created on the debug page. This is helpful for diagnosing any problems
+with energy distribution. To create a protocol, simply click **Start**.
+The Energy Manager then begins to record all states at high frequency. With **Stop + Download**,
+the recording can be stopped and the created protocol downloaded.
 
-Under **Internal State** and **Low-Level State**,
+Under **Internal state** and **Hardware state**,
 internal states of the Energy Manager are displayed, which can be helpful for troubleshooting.

@@ -125,11 +125,11 @@ Check that all connectors are firmly seated.
 
 ## Step 8: Apply the WARP4 sticker
 
-The new charging electronics provide their own WLAN access point with new
-credentials. The WARP4 sticker with the new WLAN credentials included in the
+The new charging electronics provide their own WiFi access point with new
+credentials. The WARP4 sticker with the new WiFi credentials included in the
 upgrade kit is applied over the existing WARP3 sticker.
 
-The upgrade kit contains a second sticker with the WLAN credentials. It can be
+The upgrade kit contains a second sticker with the WiFi credentials. It can be
 applied over the sticker in the original manual, kept in another easily
 retrievable place outside of the charger, or for example applied to the
 circuit breaker in the distribution board (as done in this tutorial, see

@@ -86,7 +86,7 @@ The relay cannot switch mains voltage (230 V). Up to 30 V/1 A can be switched.
 
 :::
 
-With a future firmware update, for example, SG-Ready control inputs of heat
+With a future firmware update, for example, SG Ready control inputs of heat
 pumps can be controlled with this relay output.
 
 ### Status LED
@@ -140,7 +140,7 @@ applications.
 The WARP Energy Manager can handle static load management for the chargers. No
 energy meter is necessary here; only the maximum current of the supply line
 needs to be defined. This current must be available at all times. The energy
-manager distributes the current among the controlled chargers according to
+manager distributes the current among the managed chargers according to
 demand.
 
 ### Dynamic Load Management

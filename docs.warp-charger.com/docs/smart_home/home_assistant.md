@@ -61,7 +61,7 @@ Die Autodiscovery fügt verschiedene Sensoren und Steuerelemente automatisch hin
 
 Die Autodiscovery entfernt automatisch hinzugefügte Entitäten, wenn die zugehörige Funktion deaktiviert oder der Messwert nicht mehr vom konfigurierten Zähler unterstützt wird. Beim Deaktivieren der Discovery oder Ändern des Discovery-Topic-Präfixes werden die bisherigen Discovery-Nachrichten gelöscht.
 
-Bei aktiviertem MQTT-Lesezugriff ohne Schreibzugriff (`read_only`) sind die Steuerelemente nicht verfügbar. Zum Steuern des Ladestromlimits muss außerdem die **Externe Steuerung** unter **Wallbox → Einstellungen** aktiviert sein.
+Bei aktiviertem MQTT-Lesezugriff ohne Schreibzugriff (`read_only`) sind die Steuerelemente nicht verfügbar.
 
 #### Automatisch hinzugefügte Entities
 Die folgenden Entities werden via Autodiscovery bereitgestellt:

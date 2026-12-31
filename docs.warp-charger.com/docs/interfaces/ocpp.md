@@ -16,25 +16,25 @@ und Smart Charging Profile.
 
 Um OCPP zu nutzen, muss die Wallbox zunächst in der verwendeten Cloud
 hinzugefügt werden. Wir nutzen in diesem Beispiel https://ladefoxx.one.
-Die notwendingen Einstellungen sind allerdings auf jeder Cloud bzw
+Die notwendigen Einstellungen sind allerdings auf jeder Cloud bzw
 jeden OCPP-Server vorzunehmen.
 
 ![image](/img/interfaces/ocpp/ocpp_configuration_ladefoxx.png)
 
 Auf ladefoxx.one wird insbesondere die Ladepunkt-Identität eingetragen
-(im Screenshot "Controller ID" genannent). Diese gibt der WARP Charger vor.
+(im Screenshot "Controller ID" genannt). Diese gibt der WARP Charger vor.
 
 Nach dem Speichern wird dann von der Cloud ein Passwort oder Hex-Key
-bereitgestellt. Dieses muss zusammen mit mit der passenden Endpoint-URL
-beim WARP Charger unter `Schnittstellen` -> `OCPP` eingetragen werden
+bereitgestellt. Dieses muss zusammen mit der passenden Endpoint-URL
+beim WARP Charger unter `Schnittstellen` -> `OCPP` eingetragen werden.
 
 <Screenshot id="interfaces/ocpp" alt="OCPP-Einstellungen" />
 
 Wenn das eingegebene Passwort exakt 40 Zeichen lang ist und nur aus
 Hexadezimal-Zeichen (0-9, A-F, a-f) besteht, wird es als Hex-Key
-interpretiert, der ein 20 Byte langen Schlüssel kodiert.
+interpretiert, der einen 20 Byte langen Schlüssel kodiert.
 
-Es ist auch möglich das keine Autorisierung erforderlich ist, in diesem
+Es ist auch möglich, dass keine Autorisierung erforderlich ist, in diesem
 Fall kann die Autorisierung im WARP Charger deaktiviert werden.
 
 Unter den Punkten Debug und Konfigurationen finden sich weiterführende

@@ -17,10 +17,10 @@ Es gibt ein Tutorial, welches auch das Einbinden von einem [WARP Charger](@curre
 
 <Screenshot id="network/wifi" alt="Einstellungen der WLAN-Verbindung" />
 
-Durch Drücken des *Netzwerksuche*-Buttons öffnet sich ein Menu, in dem das gewünschte WLAN ausgewählt werden kann.
+Durch Drücken des *Netzwerksuche*-Buttons öffnet sich ein Menü, in dem das gewünschte WLAN ausgewählt werden kann.
 Es werden dann automatisch Netzwerkname (SSID) und BSSID eingetragen, sowie die Verbindung beim Neustart aktiviert. Gegebenenfalls muss jetzt noch die Passphrase des
-gewählten Netzes eintragen werden. Zusätzlich kann die IP-Konfiguration (DHCP, statisch) gesetzt werden und eine Empfangsoptimierung aktiviert werden. Die Empfangsoptimierung
-verwendet dann den alten 082.11b Modus.
+gewählten Netzes eingetragen werden. Zusätzlich kann die IP-Konfiguration (DHCP, statisch) gesetzt werden und eine Empfangsoptimierung aktiviert werden. Die Empfangsoptimierung
+verwendet dann den alten 802.11b-Modus.
 
 :::note
 

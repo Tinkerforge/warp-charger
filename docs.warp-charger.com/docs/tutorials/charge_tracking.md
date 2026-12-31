@@ -24,12 +24,12 @@ Aus diesen Informationen und dem konfigurierten Strompreis werden die
 Kosten der Ladevorgänge berechnet. Die Kosten werden nicht pro
 Ladevorgang aufgezeichnet, sondern anhand des konfigurierten
 Strompreises berechnet. Das heißt insbesondere, dass, wenn der
-Strompreis geändert wird, auch die angezeiten Kosten älterer
+Strompreis geändert wird, auch die angezeigten Kosten älterer
 Ladevorgänge geändert werden.
 
 Diese Informationen werden lokal auf dem WARP Charger gespeichert.
 Es wird kein Internetzugang oder eine Cloud o.ä. benötigt und die
-Daten werden nicht an dritte übertragen.
+Daten werden nicht an Dritte übertragen.
 
 
 ## Konfiguration Ladefreigabe, Nutzer und NFC-Tags
@@ -52,7 +52,7 @@ Benutzerverwaltung aktiviert sein und
 * dem Benutzer ein NFC-Tag zugeordnet sein.
 
 Im Werkszustand sind drei Benutzer mit je einem NFC-Tag eingerichtet. Die
-NFC-Tags sind Teil des Lieferumfangs der Wallbox
+NFC-Tags sind Teil des Lieferumfangs der Wallbox.
 Die Benutzer können unter `Benutzer` -> `Benutzerverwaltung` bearbeitet werden.
 
 Weitere Informationen hierzu gibt es in der Webinterface-Dokumentation: [Benutzerverwaltung](/webinterface/users/user_management.md)
@@ -60,7 +60,7 @@ Weitere Informationen hierzu gibt es in der Webinterface-Dokumentation: [Benutze
 <Screenshot id="users/overview" alt="Benutzerverwaltung" />
 
 Im Screenshot haben wir die Ladefreigabe aktiviert. Mit aktivierter Ladefreigabe
-muss eine Ladung ist erst per NFC freigegeben werden bevor die Wallbox
+muss eine Ladung erst per NFC freigegeben werden, bevor die Wallbox
 die Ladung startet.
 
 Um einen weiteren Benutzer hinzuzufügen, einfach auf das "+" unten rechts klicken und einen
@@ -70,7 +70,7 @@ eintragen. Im Beispiel wird die Benutzerin "Clara" angelegt, deren Ladestrom auf
 <Screenshot id="users/add" alt="Hinzufügen eines Benutzers" />
 
 Hier können dem Benutzer außerdem NFC-Tags zugeordnet werden.
-Die WARP Charger unterstützen dabei die NFC Kartentypen
+Die WARP Charger unterstützen dabei die NFC-Kartentypen
 Mifare Classic und NFC-Forum-Typ-1 bis -5.
 
 Es können beliebige NFC-Tags von den unterstützten Typen angelernt werden
@@ -89,7 +89,7 @@ Im Beispiel ist der Benutzerin "Anna" ein NFC-Forum-Typ-2-Tag zugeordnet.
 <Screenshot id="users/edit" alt="Bearbeiten eines Benutzers mit NFC-Tag und Fahrzeug" />
 
 Nach dem Hinzufügen muss noch gespeichert werden und danach kennt die
-Wallbox einen neuen Benutzer der auch vom Ladelogbuch genutzt wird.
+Wallbox einen neuen Benutzer, der auch vom Ladelogbuch genutzt wird.
 
 ## Ladelog-Export als PDF oder CSV
 

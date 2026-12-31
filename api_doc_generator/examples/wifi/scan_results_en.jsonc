@@ -1,1 +1,27 @@
-scan_results_de.jsonc
+[
+  {
+    "ssid": "My WiFi",
+    "bssid": "0C:22:38:4E:5A:0C",
+    "rssi": -43,
+    "channel": 9,
+    "encryption": 3
+  },
+  {
+    "ssid": "My WiFi",
+    "bssid": "0C:22:38:4E:5A:0D",
+    "rssi": -43,
+    "channel": 13,
+    "encryption": 3
+  },
+  {
+    "ssid": "Other WiFi",
+    "bssid": "C0:FF:EE:4E:5A:0C",
+    "rssi": -75,
+    "channel": 1,
+    "encryption": 3
+  }
+]
+/*§§§
+Two repeaters of the same WiFi have the same SSID but different BSSIDs.
+The bssid_lock in {{{ref:wifi/sta_config}}} can be used to force a connection to a specific repeater.
+*/

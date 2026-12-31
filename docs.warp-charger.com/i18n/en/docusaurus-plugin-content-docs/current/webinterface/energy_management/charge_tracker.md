@@ -13,7 +13,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 The WARP Charger records all charging processes performed.
 
-A WARP charger or WARP energy manager, that is the charge manager of multiple chargers with central management enabled, will track all charges of controlled chargers.
+A WARP charger or WARP energy manager, that is the charge manager of multiple chargers with central management enabled, will track all charges of managed chargers.
 
 The following information is stored per charging process:
  * Start date and time of the charging process, if date and time are known.
@@ -36,10 +36,10 @@ Additionally, the total energy charged into the vehicle is always recorded, rega
 ## Assignment to users
 
 For charging processes to be assigned to a user:
- * at least one user must be created and either the charge authorization in user management or the central management in charge manager must be enabled.
+ * at least one user must be created and either the charge release in user management or the central management in charge manager must be enabled.
  * an [NFC tag](/webinterface/users/user_management.md#nfc-release) or, on the WARP4 Charger, a [vehicle](/webinterface/users/vehicles.md#assignment-to-users) must be assigned to the user. Charging processes authorized via Autocharge are assigned to the user of the detected vehicle.
 
-In the factory state, three users with one NFC tag each are configured. Then only charge authorization under [User Management](/webinterface/users/user_management.md) needs to be enabled.
+In the factory state, three users with one NFC tag each are configured. Then only the charge release under [User Management](/webinterface/users/user_management.md) needs to be enabled.
 
 ## Email delivery
 
@@ -61,7 +61,7 @@ For technical reasons, the charge logs sent by email are not end-to-end encrypte
 Recorded charging processes can be downloaded either as a ***PDF*** or as a ***CSV*** document compatible with common spreadsheet programs.
 The generated document can be pre-filtered:
  * **User filter**: Only charging processes of a specific user, of all configured users or of deleted users.
- * **Charger filter**: Only charging processes of a specific charger, of all controlled chargers or of deleted chargers. Relevant with central management by a charge manager.
+ * **Charger filter**: Only charging processes of a specific charger, of all managed chargers or of deleted chargers. Relevant with central management by a charge manager.
  * **Time filter**: Only charging processes in a specific time period.
  * **Hide empty charges**: Charging processes with at most 1 Wh charged are not included.
 

@@ -69,7 +69,7 @@ die Unterlegscheiben müssen nun wieder losgeschraubt werden, damit die
 Gewinde offen liegen. Anschließend kann die Stele mittig über den
 Kabeln, die aus dem Fundament ragen, positioniert werden. Die
 einbetonierte Montagehilfe sorgt für die korrekte Position der
-Befestigungsschrauben. Nach dem Auftstellen der Stele auf die Schrauben
+Befestigungsschrauben. Nach dem Aufstellen der Stele auf die Schrauben
 kann diese mittels der zuvor entfernten Unterlegscheiben und Muttern auf
 das Fundament geschraubt werden.
 

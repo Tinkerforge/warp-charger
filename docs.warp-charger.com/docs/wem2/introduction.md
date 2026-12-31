@@ -30,7 +30,7 @@ Der WARP Energy Manager verfügt über folgende Features:
 
  * Integriertes lokales Energiemonitoring (Datenspeicherung auf dem Gerät)
  * Steuerung von Wärmepumpen mittels SG-Ready-Schnittstelle
- * Vier Eingänge für potentialfreie Kontake, z.B.: §14a EnwG - Steuerbare Verbrauchseinrichtung
+ * Vier Eingänge für potentialfreie Kontakte, z.B.: §14a EnWG - Steuerbare Verbrauchseinrichtung
  * Zwei Relaisausgänge zur Ansteuerung weiterer Verbraucher
  * Steuerung von bis zu 64 WARP Charger Wallboxen
  * Steuerung von Batteriespeichern (zukünftig)
@@ -50,31 +50,31 @@ dargestellt.
 
 Alle fünf Minuten werden die Messwerte lokal auf der microSD-Karte des Energiemanagers gespeichert. Damit
 ist der WARP Energy Manager unabhängig von Datenaufzeichnungen auf Cloud-Servern. Diese Daten kannst du
-dir fur jeden Tag grafisch anzeigen lassen. Damit kannst du deinen Energieverbrauch auf Tages-, Monats- und Jahresbasis analysieren.
+dir für jeden Tag grafisch anzeigen lassen. Damit kannst du deinen Energieverbrauch auf Tages-, Monats- und Jahresbasis analysieren.
 
 ### Steuerung von Wallboxen
 Der WARP Energy Manager kann bis zu 64 Wallboxen vom Typ WARP Charger Smart oder WARP Charger Pro
 verbrauchsabhängig steuern. Die Steuerung erfolgt über eine gemeinsames Netzwerk (LAN, WLAN) zwischen den Wallboxen und dem WARP Energy Manager.
-Es kann ein statisches Lastmanagement durchgefuhrt werden, bei dem ein fest eingestellter Strom je nach Anforderung unter den Wallboxen aufgeteilt wird.
+Es kann ein statisches Lastmanagement durchgeführt werden, bei dem ein fest eingestellter Strom je nach Anforderung unter den Wallboxen aufgeteilt wird.
 Alternativ ist auch der Aufbau eines dynamischen Lastmanagements möglich. Dabei wird der Strom am Netzanschluss von einem Stromzähler gemessen. Der WARP
 Energy Manager regelt dann die Wallboxen so, dass der eingestellte Maximalstrom am Netzanschluss nicht überschritten wird.
 Mit verschiedenen Einstellungen kannst du definieren, unter welchen Bedingungen und mit wie viel Leistung Fahrzeuge geladen werden.
 
 
 ### SG-Ready-Schnittstelle zur Ansteuerung von Wärmepumpen
-Der WARP Energy Manager besitzt eine [SG-Ready Schnittstelle](/webinterface/energy_management/heater.md) mit der Wärmepumpen gesteuert werden können. Diese besteht laut Standard aus zwei Relais-Ausgängen. Mit einem Ausgang kann die Wärmepumpe
-vollständig blockiert werden, zum Beispiel wenn der Strompreis einen Schwellwert ubersteigt. Die Wärmepumpe kann mit dem zweiten Ausgang in einen erweiterten Betrieb
+Der WARP Energy Manager besitzt eine [SG-Ready-Schnittstelle](/webinterface/energy_management/heater.md) mit der Wärmepumpen gesteuert werden können. Diese besteht laut Standard aus zwei Relais-Ausgängen. Mit einem Ausgang kann die Wärmepumpe
+vollständig blockiert werden, zum Beispiel wenn der Strompreis einen Schwellwert übersteigt. Die Wärmepumpe kann mit dem zweiten Ausgang in einen erweiterten Betrieb
 versetzt werden, bei dem die Heizkreis- und Warmwassertemperaturen etwas erhöht werden. Damit lassen sich zum
 Beispiel ein Photovoltaik-Überschuss oder günstige Strompreise effizient nutzen. Ist keiner der Ausgänge geschaltet
 verrichtet die Wärmepumpe ganz normal ihren Dienst.
 
-### Zwei Relaisausgäge zur Ansteuerung weiterer Verbraucher
+### Zwei Relaisausgänge zur Ansteuerung weiterer Verbraucher
 Der WARP Energy Manager verfügt über zwei Relais-Ausgänge. Mit diesen Ausgängen können zum Beispiel
 230V Verbraucher direkt oder mittels zwischengeschaltetem Schütz auch größere Lasten geschaltet werden. Als Beispiel können so Heizstäbe gesteuert werden.
 
 ### Vier Eingänge, z.B. für §14a EnWG - Steuerbare Verbrauchseinrichtung
 An die vier Eingänge des WARP Energy Managers kann jeweils ein potentialfreier Kontakt (Schließer/Öffner) angeschlossen werden.
-Diese Eingänge können fur vom Anwender konfigurierbare Regeln genutzt werden. Eine Anwendung ist die Nutzung eines Eingangs um nach §14a
+Diese Eingänge können für vom Anwender konfigurierbare Regeln genutzt werden. Eine Anwendung ist die Nutzung eines Eingangs um nach §14a
 EnWG vom Energy Manager gesteuerte Wallboxen und die Wärmepumpe in der Leistung zu reduzieren.
 
 ### Fronttaster mit Display

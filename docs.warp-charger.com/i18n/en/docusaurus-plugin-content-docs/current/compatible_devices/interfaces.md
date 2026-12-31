@@ -6,7 +6,7 @@ sidebar_position: 2
 
 With the exception of energy meters compatible with the [WARP Energy Manager](@current-wem/introduction),
 which can be [directly connected](/compatible_devices/interfaces.md#energy-meters-connected-to-warp-energy-manager) to it,
-all other interfaces are accessed via the network (LAN, WLAN).
+all other interfaces are accessed via the network (LAN, WiFi).
 
 The following is a list of compatible interfaces:
 
@@ -15,7 +15,7 @@ The following is a list of compatible interfaces:
 [SunSpec](https://sunspec.org/sunspec-modbus-specifications/) is a
 communication standard for PV inverters.
 WARP Charger and WARP Energy Manager can directly read SunSpec devices via
-LAN or WLAN.
+LAN or WiFi.
 
 If an inverter or energy manager is present that has
 **access to an energy meter at the grid connection**, it can
@@ -36,7 +36,7 @@ automatically also implement control of the storage via SunSpec. For devices not
 Not all devices support SunSpec. We are working to support
 the most important devices that cannot be used via SunSpec.
 Access via Modbus/TCP over LAN or
-WLAN is another widely used option and is supported by many
+WiFi is another widely used option and is supported by many
 devices.
 
 Four different models for virtual energy meters are available:
@@ -69,36 +69,18 @@ it can also be defined manually. In the
 custom settings, only the address mode needs to be specified
 and then the desired registers can be created. The
 register type, an offset (shift), a scaling factor (float),
-and the assignment to a meter value (e.g., Active Power L1) can be defined.
+and the assignment to a meter value (e.g., Active power L1) can be defined.
 In principle, any Modbus/TCP-capable device should be supported this way.
 
-:::note
-
-For PV excess charging, an energy meter must be configured that contains at least the following value:
-***"Active Power (Import minus Export); Σ L1, L2, L3 [W]***
-
-This value is used for control. Additional values can be configured but are not technically necessary.
-
-:::
-:::note
-
-For dynamic load management, an energy meter must be configured that contains at least the following values:
- * ***"Current (Import minus Export); L1 [A]*** or ***"Current (Import plus Export); L1 [A]*** or ***"Current (Import); L1 [A]***
- * ***"Current (Import minus Export); L2 [A]*** or ***"Current (Import plus Export); L2 [A]*** or ***"Current (Import); L2 [A]***
- * ***"Current (Import minus Export); L3 [A]*** or ***"Current (Import plus Export); L3 [A]*** or ***"Current (Import); L3 [A]***
-
-These values are used for control. Additional values can be configured but are not technically necessary.
-Whether ***"Import"***, ***"Import minus Export"***, ***"Import plus Export"*** must be selected depends on the respective energy meter. This can be tested if in doubt.
-
-:::
+For [PV excess charging](/compatible_devices/introduction.md#pv-excess-charging-pve), the register table must provide the active power at the grid connection, for [dynamic load management](/compatible_devices/introduction.md#dynamic-load-management-dlm) the phase currents with direction. The linked sections also describe from which measured values WARP can calculate these values.
 
 ## Modbus/RTU (Converter)
 
 Not all devices support Modbus/TCP. Especially older devices communicate via
 Modbus/RTU, a two-wire RS485 bus. Thus, these devices
 cannot simply be read over the network. However, there are converters that can convert an RS485 bus to
-LAN or WLAN. If such a converter is placed between the Modbus/RTU (RS485) connection of the device and the
-network (LAN, WLAN), the device can be read via Modbus/TCP.
+LAN or WiFi. If such a converter is placed between the Modbus/RTU (RS485) connection of the device and the
+network (LAN, WiFi), the device can be read via Modbus/TCP.
 
 ### Known Converters
 
@@ -153,7 +135,7 @@ The following setup steps are necessary:
 
 ![image](/img/compatible_devices/waveshare-rsto-400.jpg)
 
-This converter has both WLAN and Ethernet and converts between Modbus/TCP and Modbus/RTU. It can be screwed anywhere using two brackets, but can also be mounted on a DIN rail using the included DIN rail holder.
+This converter has both WiFi and Ethernet and converts between Modbus/TCP and Modbus/RTU. It can be screwed anywhere using two brackets, but can also be mounted on a DIN rail using the included DIN rail holder.
 There is a PoE-capable version. Apparently, the converter is delivered with a static IP setting. The IP is 192.168.1.200. The password for the web interface is admin.
 The [Waveshare Wiki](https://www.waveshare.com/wiki/RS485_TO_ETH_(B)) provides more information. Additional settings can be made via the VirCom tool from Waveshare.
 This tool also allows determining the converter's IP address.
@@ -241,25 +223,7 @@ WARP Energy Manager from external sources. See [API Reference - Meters](/interfa
 When creating an API energy meter, predefined API energy meters (templates) can be selected, which create the required measurement values.
 See [Web Interface - Energy Meters](/webinterface/energy_management/energy_meters.md).
 
-:::note
-
-For PV excess charging, an energy meter must be configured that contains at least the following value:
-***"Active Power (Import minus Export); Σ L1, L2, L3 [W]***
-
-This value is used for control. Additional values can be configured but are not technically necessary.
-
-:::
-:::note
-
-For dynamic load management, an energy meter must be configured that contains at least the following values:
- * ***Current (Import minus Export); L1 [A]*** or ***Current (Import plus Export); L1 [A]*** or ***Current (Import); L1 [A]***
- * ***Current (Import minus Export); L2 [A]*** or ***Current (Import plus Export); L2 [A]*** or ***Current (Import); L2 [A]***
- * ***Current (Import minus Export); L3 [A]*** or ***Current (Import plus Export); L3 [A]*** or ***Current (Import); L3 [A]***
-
-These values are used for control. Additional values can be configured but are not technically necessary.
-Whether ***"Import"***, ***"Import minus Export"***, ***"Import plus Export"*** must be selected depends on the respective energy meter. This can be tested if in doubt.
-
-:::
+For [PV excess charging](/compatible_devices/introduction.md#pv-excess-charging-pve), the active power at the grid connection must be transmitted, for [dynamic load management](/compatible_devices/introduction.md#dynamic-load-management-dlm) the phase currents with direction. The templates can be extended with further measured values.
 
 ### 2. Send Data to API Energy Meter
 
@@ -271,7 +235,7 @@ Instead of **X**, the respective number of the created energy meter must be spec
 
  :::note
 
-If, for example, an API energy meter was only created with the value: ***Active Power (Import minus Export); Σ L1, L2, L3 [W]*** with meter number ***1***, the value ***234 Watts*** can be sent to it as follows:
+If, for example, an API energy meter was only created with the value: ***Active power (draw minus feed); Σ L1, L2, L3 [W]*** with meter number ***1***, the value ***234 Watts*** can be sent to it as follows:
 
  * HTTP: *curl http://$HOST/meters/1/update -d 234*
  * MQTT: *mosquitto_pub -h $BROKER -t $PREFIX/meters/1/update -m 234*
@@ -296,7 +260,7 @@ The system requires regular updates of the measurement values.
 Meter values should be updated every 1-2 seconds to give the system the opportunity
 to react to changes quickly enough.
 
-If no new measurement values are received, **[Dynamic Load Management (DLM)](/compatible_devices/introduction.md#dynamic-load-management-dlm) goes into an error state after 60 seconds**,
-for **[PV Excess Charging](/tutorials/pv_excess_charging.md) this is the case after 120 seconds**.
+If no new measurement values are received, the measured values are considered outdated after **65 seconds** for [dynamic load management (DLM)](/compatible_devices/introduction.md#dynamic-load-management-dlm)
+and after **125 seconds** for [PV excess charging](/tutorials/pv_excess_charging.md). These limits apply regardless of the interface.
 
 This applies regardless of the interface via which the measurement values are provided.

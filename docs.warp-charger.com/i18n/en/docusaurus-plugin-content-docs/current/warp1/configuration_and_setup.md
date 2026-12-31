@@ -13,7 +13,7 @@ The following settings are available in the firmware of the WARP1 Charger:
  * [Status](/docs/webinterface/status)
  * Charger
    * [Settings](/docs/webinterface/wallbox/settings)
-   * [Charging Status](/docs/webinterface/wallbox/charge_status)
+   * [Charge Status](/docs/webinterface/wallbox/charge_status)
    * [Charge Tracker](/docs/webinterface/wallbox/charge_tracker)
    * [Automation](/docs/webinterface/wallbox/automation)
  * Energy Management

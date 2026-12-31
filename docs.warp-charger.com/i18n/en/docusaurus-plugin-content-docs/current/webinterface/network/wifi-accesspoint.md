@@ -15,7 +15,7 @@ There is a tutorial that also covers integrating a [WARP Charger](@current-charg
 
 :::
 
-<Screenshot id="network/wifi_access_point" alt="Wi-Fi access point settings" />
+<Screenshot id="network/wifi_access_point" alt="WiFi access point settings" />
 
 
 The access point can be operated in one of two modes: Either it can always be active or only

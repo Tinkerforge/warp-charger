@@ -30,7 +30,7 @@ for HTTP login (see following section).
 
 ## NFC release
 
-NFC tags may be assiged when creating or editing a user.
+NFC tags may be assigned when creating or editing a user.
 NFC tags that were detected recently by the charger are listed here.
 If this WARP charger or WARP energy manager is the charge manager for multiple chargers
 and the central management is enabled (see [Chargers](/webinterface/energy_management/wallboxes.md)),
@@ -46,7 +46,7 @@ Any NFC tag of type 1 through 5 as well as Mifare Classic tags can be assigned. 
 If multiple users are to be created, we recommend creating them directly one after another. Afterwards, the
 changes must be saved and the charger restarted for the changes to take effect.
 
-If only charge authorization via NFC/user authorization is desired, user authorization must be enabled.
+To only allow charging processes for authorized users, the charge release must then be enabled.
 
 :::info
 If multiple chargers shall use the same users/NFC tags,

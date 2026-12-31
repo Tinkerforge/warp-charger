@@ -4,7 +4,7 @@ sidebar_position: 5
 
 # Troubleshooting
 
-Error states are indicated by the charger through the LED in the front button in red. For the WARP3 Charger Smart and WARP3 Charger Pro variants, the web interface or the [Charging Status page](/webinterface/wallbox/charge_status.md) provides more information.
+Error states are indicated by the charger through the LED in the front button in red. For the WARP3 Charger Smart and WARP3 Charger Pro variants, the web interface or the [Charge Status page](/webinterface/wallbox/charge_status.md) provides more information.
 
 ## Error Diagnosis
 
@@ -96,22 +96,22 @@ If charging interruptions occur, this can have various causes. Possible causes c
 
  * **Type 2 plug seating:** A Type 2 plug that is not fully inserted can cause a vehicle not to charge or only to charge in an emergency charging mode with minimal power. An indication of this can be that the vehicle does not correctly lock the Type 2 plug.
  * **Inspection of all components:** All components should be checked for damage and moisture.
- * **Charger web interface:** Only available for Smart and Pro variants. The status page indicates the charging status, the allowed charging current and the reason for any limitations from the charger's perspective. More detailed information is provided on the Charging Status page. A charging log can also be generated here,
+ * **Charger web interface:** Only available for Smart and Pro variants. The status page indicates the charge status, the allowed charging current and the reason for any limitations from the charger's perspective. More detailed information is provided on the Charge Status page. An EVSE protocol can also be generated here,
 which records all values of the charging process.
  * **Measurement by a qualified electrician:** Electrical problems can be diagnosed by a qualified electrician. They can check whether all conductors are correctly connected.
 
 ## Charge Management Errors
 
-When using charge management, two types of errors can occur: charger errors that only affect a specific charger, and management errors where charging is stopped at all controlled chargers.
-Charger errors must be resolved at the corresponding charger. The [Charging Status](/webinterface/wallbox/charge_status.md) of the respective charger provides help here.
+When using charge management, two types of errors can occur: charger errors that only affect a specific charger, and management errors where charging is stopped at all managed chargers.
+Charger errors must be resolved at the corresponding charger. The [Charge Status](/webinterface/wallbox/charge_status.md) of the respective charger provides help here.
 
 The following explains the diagnosis of management errors:
 
- * **Communication error / Charger not reachable**: A charger cannot be reliably reached. There may be a connection problem. In this case, check the network connection or network cable and the IP configuration of the charger.
+ * **Communication error / Charger unreachable**: A charger cannot be reliably reached. There may be a connection problem. In this case, check the network connection or network cable and the IP configuration of the charger.
  * **Firmware incompatible:** Charge management requires compatible firmware on all participating chargers. The current firmware versions should be compatible with each other, even when WARP Chargers of different generations are used in a charge management network.
- * **External control disabled:** External control is disabled on one of the chargers to be controlled. This means no control by the charge manager is possible. External control can be enabled on the Chargers page.
- * **Charge controller not reachable:** The charge controller of a charger cannot be reached, but the charger itself can. In this case, the event log of the affected charger should be checked.
- * **Charge controller not responding:** The charge controller of a charger does not respond to current allocations. In this case, the event log of the affected charger should be checked.
+ * **Charge management disabled:** The charge management mode is set to "Disabled" on one of the chargers to be controlled. This means no control by the charge manager is possible. The charge management mode can be changed on the Chargers page.
+ * **Charge controller unreachable:** The charge controller of a charger cannot be reached, but the charger itself can. In this case, the event log of the affected charger should be checked.
+ * **Charge controller does not react:** The charge controller of a charger does not respond to current allocations. In this case, the event log of the affected charger should be checked.
 
 ## Spare Parts
 

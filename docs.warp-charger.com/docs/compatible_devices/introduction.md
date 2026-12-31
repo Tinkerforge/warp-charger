@@ -108,7 +108,7 @@ Die Gesamtwirkleistung am Netzanschluss allein reicht für dLM nicht aus.
 
 ### Batteriesteuerung (BS)
 
-Gewisse Batteriespeicher können von der Batteriesteuerung gesteuert werden. Abhängig vom aktuellen State-of-Charge (SoC), dem aktuellen dynamischen Strompreis, der PV-Prognose und weiteren Bedingungen
+Gewisse Batteriespeicher können von der Batteriesteuerung gesteuert werden. Abhängig vom aktuellen Ladestand (SoC), dem aktuellen dynamischen Strompreis, der PV-Prognose und weiteren Bedingungen
 kann der Speicher seinen Normalbetrieb verlassen (Überschuss lädt Speicher, Speicher gleicht Lasten aus) aus dem Netz laden, das Entladen blockieren oder in das Netz einspeisen.
 
 WARP unterstützt die Steuerung über herstellerspezifische Modbus/TCP-Register oder über das SunSpec-Modell 124. Der Wechselrichter muss die entsprechenden Schreibzugriffe erlauben.
