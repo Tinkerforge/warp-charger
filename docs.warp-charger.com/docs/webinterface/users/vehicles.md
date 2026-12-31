@@ -30,7 +30,7 @@ mit dem Fahrzeug kommunizieren kann und die Option *Autocharge* in den
 
 :::
 
-![image](/img/webinterface/users/warp-users-vehicles1.png)
+<Screenshot id="users/vehicles" alt="Fahrzeuge" />
 
 ## Aktuell verbundenes Fahrzeug
 
@@ -73,7 +73,7 @@ gelöscht werden. Ein neues Profil wird über den +-Button hinzugefügt.
 Beim Hinzufügen oder Bearbeiten eines Profils öffnet sich ein Modalfenster mit den
 folgenden Eingabefeldern.
 
-![image](/img/webinterface/users/warp-users-vehicles2.png)
+<Screenshot id="users/vehicles_add" alt="Hinzufügen eines Fahrzeug-Profils" />
 
 * **Zuletzt gesehene MACs:** Hier werden MAC-Adressen von Fahrzeugen aufgelistet, die
   kürzlich mit der Wallbox verbunden waren, inklusive Angabe, wann sie zuletzt gesehen

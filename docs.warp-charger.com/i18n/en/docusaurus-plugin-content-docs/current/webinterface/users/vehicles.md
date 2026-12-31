@@ -29,7 +29,7 @@ vehicle via ISO 15118 and that the *Autocharge* option is enabled in the
 
 :::
 
-![image](/img/webinterface/users/warp-users-vehicles1.png)
+<Screenshot id="users/vehicles" alt="Vehicles" />
 
 ## Currently connected vehicle
 
@@ -71,7 +71,7 @@ A new profile is added via the + button.
 
 When adding or editing a profile, a modal window with the following input fields opens.
 
-![image](/img/webinterface/users/warp-users-vehicles2.png)
+<Screenshot id="users/vehicles_add" alt="Adding a vehicle profile" />
 
 * **Recently seen MACs:** Here, MAC addresses of vehicles that were recently connected to
   the charger are listed, including when they were last seen. Clicking the + button next

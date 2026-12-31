@@ -25,7 +25,7 @@ Zuerst wird ein Account unter [my.warp-charger.com](https://my.warp-charger.com)
 
 Das Gerät muss nach dem Hinzufügen des ersten Nutzers neugestartet werden. Nach dem Hinzufügen weiterer Nutzer ist kein Neustart mehr notwendig.
 
-![image](/img/webinterface/system/warp-system_remote_access.jpeg)
+<Screenshot id="system/remote_access" alt="Einstellungen des Fernzugriffs" />
 
 ### Mit Zugangsdaten
 Über den "+" Button das Menü zum Hinzufügen eines Fernzugriff-Nutzers öffnen, die Zugangsdaten zum Account eintragen (die Daten werden nicht gespeichert)

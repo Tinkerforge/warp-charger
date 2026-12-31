@@ -30,7 +30,7 @@ Die §14a-EnWG-Steuerung ist auf dem WARP Charger und dem WARP Energy Manager ve
 
 :::
 
-![image](/img/webinterface/energy_management/p14a_enwg.png)
+<Screenshot id="energy_management/p14a_enwg" alt="Einstellungen für §14a EnWG" />
 
 ## Konfiguration
 

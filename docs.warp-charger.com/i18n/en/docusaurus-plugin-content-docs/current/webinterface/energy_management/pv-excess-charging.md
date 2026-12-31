@@ -17,7 +17,7 @@ The configuration of PV excess charging is also described in the tutorial [Photo
 
 The goal of photovoltaic excess charging is to charge an electric vehicle with the unused power from a photovoltaic system, rather than feeding it into the grid. The focus here is on maximizing self-consumption of solar power. This function can be performed by a [WARP Charger](@current-charger/introduction) or [WARP Energy Manager](@current-wem/introduction).
 
-![image](/img/webinterface/energy_management/warp-pv_excess_charging.jpeg)
+<Screenshot id="energy_management/pv_excess_charging" alt="Settings of the PV excess charging" />
 
 The following settings can be configured on this page:
  * **Excess charging enabled**: Enables or disables the PV excess controller.

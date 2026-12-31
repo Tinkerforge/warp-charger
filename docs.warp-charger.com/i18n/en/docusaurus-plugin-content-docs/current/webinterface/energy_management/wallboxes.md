@@ -20,7 +20,7 @@ The WARP Energy Manager can also be configured as a charge manager for up to 64 
 
 :::
 
-![image](/img/webinterface/energy_management/chargers.png)
+<Screenshot id="energy_management/chargers" alt="Settings of the managed chargers" />
 
 On this page, the controlled chargers are configured. The settings made here
 affect the [charge management](/tutorials/chargemanagement.md) between the chargers.

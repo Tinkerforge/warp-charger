@@ -45,7 +45,7 @@ how much power is drawn from the grid or fed in (if a photovoltaic system is pre
 from PV inverters and battery storage, or the dynamic tariff. Power and other measured values are displayed
 live on the web interface.
 
-![image](/img/webinterface/status/wem2-status.jpeg)
+<Screenshot id="status/energy_manager" alt="Status page of a WARP Energy Manager" />
 
 Every five minutes, the measured values are saved locally on the energy manager's microSD card. This makes
 the WARP Energy Manager independent of data recording on cloud servers. You can

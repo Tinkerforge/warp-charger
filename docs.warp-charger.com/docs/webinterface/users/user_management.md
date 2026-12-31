@@ -14,7 +14,7 @@ Es gibt ein Tutorial, welches auch das Nutzermanagement inkl. NFC und Ladelogbuc
 
 :::
 
-![image](/img/webinterface/users/warp-users-user_management1.png)
+<Screenshot id="users/overview" alt="Benutzerverwaltung" />
 
 Es können bis zu 32 Benutzer angelegt werden. Einem angelegten Benutzer, dem mindestens ein
 NFC-Tag zugeordnet wurde, können vom Ladetracker Ladevorgänge
@@ -26,7 +26,7 @@ ein Modalfenster, in dem der eigentliche Benutzername, der Anzeigename (für die
 der dem Nutzer erlaube maximale Ladestrom eingestellt werden können. Zusätzlich kann dem Nutzer ein Passwort
 fur die HTTP-Anmeldung (siehe folgenden Abschnitt) gegeben werden.
 
-![image](/img/webinterface/users/warp-users-user_management2.png)
+<Screenshot id="users/edit" alt="Bearbeiten eines Benutzers mit NFC-Tag und Fahrzeug" />
 
 ## NFC-Freigabe
 
@@ -39,7 +39,7 @@ werden NFC-Tags aufgelistet, die von einer der kontrollierten Wallboxen detektie
 Alternativ können Tag-ID und -Typ manuell eingegeben werden. Dies ist zum Beispiel sinnvoll, wenn Tag-ID und
 -Typ mittels externer Geräte (z.B. Smartphone mit passender App) ermittelt und eingetragen werden sollen.
 
-![image](/img/webinterface/users/warp-users-user_management3.png)
+<Screenshot id="users/add_tag" alt="Hinzufügen eines NFC-Tags" />
 
 Es können beliebige NFC-Tags der Typen 1 bis 5 sowie Mifare Classic angelernt werden. Der WARP3 Charger unterstützt bis zu 32 angelernte Tags.
 
@@ -69,7 +69,7 @@ Ladelogbuch zugeschrieben und dessen individuelle Ladestromgrenze wird angewende
 Über den +-Button im Abschnitt *Fahrzeuge* werden alle angelegten Fahrzeug-Profile
 zur Auswahl angeboten. Pro Fahrzeug-Profil ist eine Benutzerzuordnung möglich.
 
-![image](/img/webinterface/users/warp-users-user_management4.png)
+<Screenshot id="users/add_vehicle" alt="Hinzufügen eines Fahrzeugs zu einem Benutzer" />
 
 Die eigentlichen Fahrzeug-Profile (Name, MAC-Adresse, Batteriekapazität, Ladeeffizienz)
 werden nicht hier, sondern auf der Seite [Fahrzeuge](/docs/webinterface/users/vehicles)

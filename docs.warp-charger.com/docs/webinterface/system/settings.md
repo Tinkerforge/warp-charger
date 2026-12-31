@@ -9,7 +9,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wc1', 'wc2', 'wc3', 'wc4', 'wem1', 'wem2']} />
 
 
-![image](/img/webinterface/system/settings.png)
+<Screenshot id="system/settings" alt="Systemeinstellungen" />
 
 Auf dieser Seite kann die Systemsprache konfiguriert werden. Alternativ ist es möglich, dass der [WARP Charger](@current-charger/introduction) oder [WARP Energy Manager](@current-wem/introduction) die
 Systemsprache mittels der Browsersprache festlegt.

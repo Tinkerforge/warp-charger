@@ -21,7 +21,7 @@ konfiguriert werden.
 
 :::
 
-![image](/img/webinterface/energy_management/chargers.png)
+<Screenshot id="energy_management/chargers" alt="Einstellungen der kontrollierten Wallboxen" />
 
 Auf dieser Seite werden die kontrollierten Wallboxen konfiguriert. Die hier vorgenommenen Einstellungen
 beeinflussen das [Lastmanagement](/docs/tutorials/chargemanagement) zwischen den Wallboxen.

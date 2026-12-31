@@ -107,6 +107,9 @@ const config: Config = {
   ],
 
   themeConfig: {
+    colorMode: {
+      respectPrefersColorScheme: true,
+    },
     algolia: {
       // The application ID provided by Algolia
       appId: 'WDTZV3KHAX',

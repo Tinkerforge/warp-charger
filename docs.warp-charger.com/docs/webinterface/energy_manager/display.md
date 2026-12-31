@@ -8,7 +8,7 @@ sidebar_position: 1
 import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 <DeviceCompatibility supported={['wem2']} />
-![image](/img/webinterface/energy_manager/wem2-display.jpeg)
+<Screenshot id="energy_manager/display" alt="Einstellungen des Displays" />
 
 Auf dem Display des WARP Energy Manager 2.0 kann der Inhalt von sechs Kacheln
 konfiguriert werden.

@@ -122,7 +122,7 @@ LAN interface.
 The WARP Charger / WARP Energy Manager can be integrated into a network via WiFi or LAN.
 All configuration options can be found in the Network menu:
 
-![image](/img/tutorials/first_steps/network_config_with_menu.png)
+<Screenshot id="network/settings" alt="Network settings" />
 
 
 Under [Settings](/webinterface/network/settings.md), the hostname of the WARP Charger /
@@ -141,13 +141,13 @@ One option for integrating the WARP Charger / WARP Energy Manager into a network
 via WiFi. By pressing the "Network Search" button, a menu opens
 where the desired WiFi network can be selected.
 
-![image](/img/tutorials/first_steps/network_wifi_search.png)
+<Screenshot id="network/wifi_search" alt="Network search with the WiFi networks found" />
 
 The network name (SSID) and BSSID are then automatically entered, and the
 connection is activated on restart. If necessary, the
 passphrase for the selected network must now be entered.
 
-![image](/img/tutorials/first_steps/network_wifi.png)
+<Screenshot id="network/wifi" alt="Wi-Fi connection settings" />
 
 The configuration can now be saved with the Save button.
 The WARP Charger / WARP Energy Manager will then connect to the
@@ -170,7 +170,7 @@ it can always be active or only when the connection to another
 WiFi or LAN is not configured or has failed.
 Additionally, the access point can be completely disabled.
 
-![image](/img/tutorials/first_steps/network_wifi_ap.png)
+<Screenshot id="network/wifi_access_point" alt="Wi-Fi access point settings" />
 
 We recommend never completely disabling the access point, as otherwise
 if the connection to another network fails, the
@@ -192,7 +192,7 @@ a LAN connection is established automatically if a cable is plugged in
 enter a static IP configuration, or, if desired, to
 completely disable the LAN connection.
 
-![image](/img/tutorials/first_steps/network_lan.png)
+<Screenshot id="network/lan" alt="LAN connection settings" />
 
 With a successful connection, the device should now be reachable on the LAN at
 http://[configured_hostname], e.g. http://warp3-ABC or http://wem2-ABC.

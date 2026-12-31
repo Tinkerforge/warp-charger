@@ -19,4 +19,4 @@ from the WARP Charger or WARP Energy Manager.
 
 If no internet connection is available, a firmware file can also be manually uploaded and installed.
 
-![image](/img/webinterface/system/firmware_update.png)
+<Screenshot id="system/firmware_update" alt="Firmware update" />

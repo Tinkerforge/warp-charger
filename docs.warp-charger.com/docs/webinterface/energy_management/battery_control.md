@@ -28,7 +28,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 :::
 
 
-![image](/img/webinterface/energy_management/batterycontrol.jpeg)
+<Screenshot id="energy_management/battery_control" alt="Batteriesteuerung" />
 
 
 ## Anlegen eines Batteriespeichers
@@ -52,8 +52,8 @@ Diese Eigenschaften können dann in den Regeln verwendet werden um damit zum Bei
 
 Es können jeweils bis zu 32 Lade- und Entladeregeln angelegt werden. Der Aufbau ist für alle identisch:
 
-![image](/img/webinterface/energy_management/batterycontrol-rule-charge.jpeg)
-![image](/img/webinterface/energy_management/batterycontrol-rule-discharge.jpeg)
+<Screenshot id="energy_management/battery_control_charge_rule" alt="Laderegel der Batteriesteuerung" />
+<Screenshot id="energy_management/battery_control_discharge_rule" alt="Entladeregel der Batteriesteuerung" />
 
 
 Für jede Regel kann eine **Beschreibung** (Freitext) angelegt werden, sowie Bedingungen, die auf die Parameter **Zeit**, dem **Ladestand (SoC)** der Batterie, der aktuelle (dynamische) **Strompreis**, die **PV-Ertragsprognose**,
@@ -170,7 +170,7 @@ Der Speicher würde zu den "teuren Stunden" (Zeitplan für dy­na­mi­schen Str
 
 Nachfolgend ein komplexes Beispiel wie eine Regelkonfiguration aussehen kann.
 
-![image](/img/webinterface/energy_management/batterycontrol-rules-example.jpeg)
+<Screenshot id="energy_management/battery_control_example" alt="Beispiel mit mehreren Lade- und Entladeregeln" />
 
 Die Laderegel **Supergünstig Nachts** mit der Aktion **Ladung erzwingen** wird aktiv wenn wenig Sonne erwartet wird (kleiner als 16kWh), so zum Beispiel im Winter. Ist der Strompreis Nachts (00:00 - 06:00 Uhr) kleiner als 2 Cent und befinden wir uns in den günstigen Stunden,
 dann wird der Speicher bis auf 100\% geladen (keine Beschränkung des Ladestands). Mit dieser Regel wird der Speicher im Winter bei sehr günstigen Strompreisen nachts vollgeladen.

@@ -40,7 +40,7 @@ In the web interface, the ISO 15118 functions are enabled under `Charger` -> `IS
 * Enable **Read state of charge** to display the vehicle's state of charge. This function requires the
   built-in energy meter of the WARP4 Charger Pro.
 
-![image](/img/tutorials/soc_autocharge/iso15118_settings.png)
+<Screenshot id="wallbox/iso15118_settings" alt="ISO 15118 settings" />
 
 Further information on this can be found in the web interface documentation:
 [ISO 15118](/webinterface/wallbox/iso15118.md).
@@ -70,7 +70,7 @@ In the window that opens, the vehicle MAC addresses recently detected by the cha
 listed under **Recently seen MACs**. The vehicle connected in step 2 should appear here.
 Clicking the + button next to the address copies it directly into the *MAC address* field.
 
-![image](/img/tutorials/soc_autocharge/add_vehicle.png)
+<Screenshot id="users/vehicles_add" alt="Adding a vehicle profile" />
 
 Then enter the remaining details:
 
@@ -104,7 +104,7 @@ To do so, switch to `Users` -> `User Management` and create a new user or edit a
 one. In the **Vehicles** section, the previously created vehicle profile can be selected
 via the + button and assigned to the user.
 
-![image](/img/tutorials/soc_autocharge/assign_user.png)
+<Screenshot id="users/add_vehicle" alt="Adding a vehicle to a user" />
 
 So that charging sessions are actually only authorized for permitted vehicles, the **charge
 authorization** must additionally be enabled in the user management, analogous to

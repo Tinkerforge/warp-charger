@@ -12,7 +12,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 The WARP Energy Manager receives this limit and passes it to the inverter via its relays. Many inverters have an input for ripple control receivers (often called DRM or RSE) that limits the feed-in to 0 %, 30 %, 60 % or 100 % of the rated power. Each relay of the Energy Manager is connected to the contact of one level. The Energy Manager converts the limit of the grid operator into one of these levels and closes the matching relay. No automation rules are required.
 
-![image](/img/webinterface/energy_management/p9_eeg.png)
+<Screenshot id="energy_management/p9_eeg" alt="Settings for §9 EEG" />
 
 ## Connecting the inverter
 

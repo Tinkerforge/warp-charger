@@ -14,7 +14,7 @@ There is a tutorial that also covers user management including NFC and charge lo
 
 :::
 
-![image](/img/webinterface/users/warp-users-user_management1.png)
+<Screenshot id="users/overview" alt="User management" />
 
 Up to 32 users can be created. A created user to whom at least one
 NFC tag has been assigned can have charging processes
@@ -26,7 +26,7 @@ a modal window in which the actual username, the display name (for display in th
 the maximum charging current allowed for the user can be set. Additionally, the user can be given a password
 for HTTP login (see following section).
 
-![image](/img/webinterface/users/warp-users-user_management2.png)
+<Screenshot id="users/edit" alt="Editing a user with NFC tag and vehicle" />
 
 ## NFC release
 
@@ -39,7 +39,7 @@ NFC tags that were recently detected by one of the managed chargers are shown he
 Alternatively, tag ID and type can be entered manually. This is useful, for example, when tag ID and
 type are determined and entered using external devices (e.g. smartphone with appropriate app).
 
-![image](/img/webinterface/users/warp-users-user_management3.png)
+<Screenshot id="users/add_tag" alt="Adding an NFC tag" />
 
 Any NFC tag of type 1 through 5 as well as Mifare Classic tags can be assigned. The WARP3 charger supports up to 32 tags.
 
@@ -69,7 +69,7 @@ user's individual charging current limit is applied.
 The + button in the *Vehicles* section offers all configured vehicle profiles for
 selection. Each vehicle profile can be assigned to one user.
 
-![image](/img/webinterface/users/warp-users-user_management4.png)
+<Screenshot id="users/add_vehicle" alt="Adding a vehicle to a user" />
 
 The actual vehicle profiles (name, MAC address, battery capacity, charging efficiency)
 are not created here, but on the [Vehicles](/webinterface/users/vehicles.md) page.

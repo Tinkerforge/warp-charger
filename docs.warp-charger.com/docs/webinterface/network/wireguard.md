@@ -19,7 +19,7 @@ Die notwendigen Parameter sind WireGuard-spezifisch und werden an dieser
 Stelle nicht gesondert erläutert. Weitere Informationen finden sich auf
 https://www.wireguard.com.
 
-![image](/img/webinterface/network/warp-wireguard.png)
+<Screenshot id="network/wireguard" alt="WireGuard-Einstellungen" />
 
 Ist der [WARP Charger](@current-charger/introduction) oder [WARP Energy Manager](@current-wem/introduction) per WLAN (Accesspoint) oder LAN mittels Browser
 erreichbar, kann die weitere Konfiguration durchgeführt werden. 

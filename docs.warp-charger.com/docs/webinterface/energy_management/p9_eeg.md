@@ -12,7 +12,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 Der WARP Energy Manager empfängt dieses Limit und gibt es über seine Relais an den Wechselrichter weiter. Viele Wechselrichter besitzen dafür einen Eingang für Rundsteuerempfänger (oft DRM oder RSE genannt), über den die Einspeisung in den Stufen 0 %, 30 %, 60 % und 100 % der Nennleistung begrenzt werden kann. Jedes Relais des Energy Managers wird mit dem Kontakt einer Stufe verbunden. Der Energy Manager rechnet das Limit des Netzbetreibers in eine dieser Stufen um und schließt das passende Relais. Automatisierungsregeln sind dafür nicht notwendig.
 
-![image](/img/webinterface/energy_management/p9_eeg.png)
+<Screenshot id="energy_management/p9_eeg" alt="Einstellungen für §9 EEG" />
 
 ## Anschluss des Wechselrichters
 

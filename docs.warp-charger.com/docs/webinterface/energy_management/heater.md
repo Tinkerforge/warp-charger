@@ -18,7 +18,7 @@ erhöht sie die Zieltemperaturen für Warmwasser und Heizungsvorlauf.
 Nachfolgend werden die Einstellungen kurz zusammengefasst. Weitere Informationen und Konfigurationsbeispiele
 gibt es in den Hilfetexten im Webinterface.
 
-![image](/img/webinterface/energy_management/wem2-heating1.jpg)
+<Screenshot id="energy_management/heating" alt="Einstellungen der Heizung" />
 
 - **Stromzähler**: Hier muss ein zuvor konfigurierter Stromzähler am Netzanschluss ausgewählt werden, damit der PV-Überschuss gemessen werden kann.
 - **Mindesthaltezeit**: Mindestzeit für die der Zustand der SG-Ready Ausgänge beibehalten wird.
@@ -35,7 +35,7 @@ Der erweiterte Betrieb wird geschaltet,
  - **für die günstigsten X Stunden** innerhalb der **Regelzeit**
  - aber nur wenn die **PV-Ertragsprognose** für den betrachteten Zeitraum unter dem eingestellten Schwellwert liegt.
 
-![image](/img/webinterface/energy_management/wem2-heating2.jpg)
+<Screenshot id="energy_management/heating_extended" alt="Einstellungen für den erweiterten Betrieb" />
 
 ## Blockierender Betrieb
 
@@ -45,14 +45,14 @@ Der blockierende Betrieb wird geschaltet,
 Wird der Schwellwert des zuvor konfigurierten PV-Überschuss am Netzanschluss überschritten,
 so wird der blockierende Betrieb aufgehoben und die Wärmepumpe in den erweiterten Betrieb versetzt.
 
-![image](/img/webinterface/energy_management/wem2-heating3.jpg)
+<Screenshot id="energy_management/heating_blocking" alt="Einstellungen für den blockierenden Betrieb" />
 
 Maximal kann die Summe der konfigurierten Stunden für den erweiterten und dem blockierenden
 Betrieb der eingestellten Regelzeit entsprechen. In diesem Fall befindet sich die Wärmepumpe nie im Normalbetrieb.
 
 ## Temperatur-Heizkurve
 
-![image](/img/webinterface/energy_management/wem2-heating-curve.png)
+<Screenshot id="energy_management/heating_curve" alt="Einstellungen der Temperatur-Heizkurve" />
 
 Die Temperatur-Heizkurve ermöglicht es, die Anzahl der Stunden für den erweiterten und blockierenden Betrieb automatisch anhand der Tagesmitteltemperatur anzupassen. Dazu werden zwei Temperaturpunkte verwendet: 20 °C (warm) und -10 °C (kalt). Die Stundenanzahl wird zwischen diesen beiden Endpunkten basierend auf der aktuellen Tagesmitteltemperatur linear interpoliert.
 
@@ -72,7 +72,7 @@ Es werden also keine einzelnen verstreuten Zeitfenster gewählt, sondern zusamme
 Im Graph wird nicht das Einschalten des erweiterten Betriebs für den Fall eines
 PV-Überschuss berücksichtigt, sondern nur die zeitbasierte Steuerung.
 
-![image](/img/webinterface/energy_management/wem2-heating4.jpg)
+<Screenshot id="energy_management/heating_status" alt="Preisbasierter Heizplan und Status der Heizung" />
 
 ## §14a EnWG
 

@@ -24,7 +24,7 @@ After the configuration is set and the "MQTT enabled" switch is set, the configu
 
 Changes only to the discovery mode or discovery topic prefix take effect without a restart. Discovery messages are sent when discovery starts and then every 15 minutes. The associated states are republished afterwards. Disabling discovery or changing its prefix deletes the previous discovery messages.
 
-![MQTT settings page](/img/mqtt/mqtt_ui.png)
+<Screenshot id="interfaces/mqtt" alt="MQTT settings" />
 
 In the following, the [`mosquitto_pub`](https://mosquitto.org/man/mosquitto_pub-1.html) and [`mosquitto_sub`](https://mosquitto.org/man/mosquitto_sub-1.html) commands of the [Mosquitto MQTT broker](https://mosquitto.org/) are used to communicate with the broker.
 

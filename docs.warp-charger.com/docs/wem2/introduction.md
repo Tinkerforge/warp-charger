@@ -46,7 +46,7 @@ wie groß die Leistung ist, die aus dem Stromnetz bezogen bzw., (falls eine Phot
 von PV-Wechselrichtern und Batteriespeichern, oder der dynamische Strompreis angezeigt werden. Leistungs- und weitere Messwerte werden dir live auf dem Webinterface
 dargestellt.
 
-![image](/img/webinterface/status/wem2-status.jpeg)
+<Screenshot id="status/energy_manager" alt="Statusseite eines WARP Energy Managers" />
 
 Alle fünf Minuten werden die Messwerte lokal auf der microSD-Karte des Energiemanagers gespeichert. Damit
 ist der WARP Energy Manager unabhängig von Datenaufzeichnungen auf Cloud-Servern. Diese Daten kannst du

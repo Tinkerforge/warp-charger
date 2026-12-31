@@ -19,4 +19,4 @@ des WARP Chargers oder des WARP Energy Managers notwendig.
 
 Ist keine Internetverbindung vorhanden kann auch eine Firmwaredatei manuell hochgeladen und installiert werden.
 
-![image](/img/webinterface/system/firmware_update.png)
+<Screenshot id="system/firmware_update" alt="Firmware-Aktualisierung" />

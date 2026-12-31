@@ -12,17 +12,22 @@ and acts as a Modbus server. Modbus is disabled by default.
 Under the menu item `Interfaces` -> `Modbus/TCP`, Modbus can be activated and
 configured.
 
-![image](/img/modbus/modbus_configuration.png)
+<Screenshot id="interfaces/modbus_tcp" alt="Modbus/TCP settings" />
 
-It is possible to choose between `Disabled`, `Read Only`, and `Read/Write`
-access:
+The following access modes are available:
 
-![image](/img/modbus/modbus_access.png)
+ * `Disabled`
+ * `Read access only (error on writes)`
+ * `Read access only (ignore writes)`
+ * `Read/write access`
 
 Additionally, the Modbus/TCP port can be set and a register table
 can be selected:
 
-![image](/img/modbus/modbus_table.png)
+ * `WARP Charger`
+ * `Open Modbus Charge Control Interface (OMCCI); Bender CC613 compatible`
+ * `Keba P30 C-series compatible`
+ * `SunSpec (charger's energy meter as model 213)`
 
 Currently, the [WARP Charger register table](/interfaces/modbus/registertable.mdx) as well as
 the register tables of `Bender CC613` and the `Keba C-Series` are supported.

@@ -28,7 +28,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 :::
 
 
-![image](/img/webinterface/energy_management/batterycontrol.jpeg)
+<Screenshot id="energy_management/battery_control" alt="Battery control" />
 
 
 ## Creating a Battery Storage Entry
@@ -52,8 +52,8 @@ These properties can then be used in the rules to, for example, control charging
 
 Up to 32 charge and discharge rules can be created. The structure is identical for all:
 
-![image](/img/webinterface/energy_management/batterycontrol-rule-charge.jpeg)
-![image](/img/webinterface/energy_management/batterycontrol-rule-discharge.jpeg)
+<Screenshot id="energy_management/battery_control_charge_rule" alt="Charging rule of the battery control" />
+<Screenshot id="energy_management/battery_control_discharge_rule" alt="Discharging rule of the battery control" />
 
 
 For each rule, a **description** (free text) can be created, as well as conditions that refer to the parameters **time**, the battery's **state of charge (SoC)**, the current (dynamic) **electricity price**, the **solar forecast**,
@@ -170,7 +170,7 @@ The storage would discharge during the "expensive hours" (schedule for dynamic t
 
 Below is a complex example of what a rule configuration can look like.
 
-![image](/img/webinterface/energy_management/batterycontrol-rules-example.jpeg)
+<Screenshot id="energy_management/battery_control_example" alt="Example with several charging and discharging rules" />
 
 The charge rule **Super cheap at night** with the **force charging** action becomes active when little sun is expected (less than 16kWh), for example in winter. If the electricity price at night (00:00 - 06:00) is less than 2 cents and we are in the cheap hours,
 the storage is charged to 100% (no state of charge restriction). With this rule, the storage is fully charged at night in winter at very cheap electricity prices.

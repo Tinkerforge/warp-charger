@@ -11,7 +11,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 Various settings of the charge controller can be modified on this page:
 
-![image](/img/webinterface/wallbox/warp-settings.jpeg)
+<Screenshot id="wallbox/settings" alt="Charger settings" />
 
 ## Manual Charge Release
 

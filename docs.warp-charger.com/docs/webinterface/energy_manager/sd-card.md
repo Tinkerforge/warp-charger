@@ -9,7 +9,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wem1', 'wem2']} />
 
 
-![image](/img/webinterface/energy_manager/wem2-sdcard.jpeg)
+<Screenshot id="energy_manager/sd_card" alt="Informationen über die SD-Karte" />
 
 Die Daten des WARP Energy Managers werden intern auf einer microSD-Karte aufgezeichnet.
 Auf dieser Seite werden Informationen über die eingelegte Karte ausgegeben.

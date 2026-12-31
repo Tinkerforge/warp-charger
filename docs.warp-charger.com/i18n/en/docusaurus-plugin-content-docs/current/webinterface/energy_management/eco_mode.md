@@ -20,7 +20,7 @@ managed chargers.
 
 ## Configuration
 
-![image](/img/webinterface/energy_management/warp-eco_mode1.png)
+<Screenshot id="energy_management/eco_mode" alt="Eco mode settings" />
 
 When charge scheduling is enabled, the configurable charging schedule is displayed on the status page.
 The following can be configured:
@@ -44,7 +44,7 @@ To use charge scheduling, [Dynamic Tariff](/webinterface/energy_management/dynam
 
 When Eco Mode is enabled and an Eco charging mode is selected on the status page, a configurable charging schedule appears:
 
-![image](/img/webinterface/energy_management/warp-eco_mode2.png)
+<Screenshot id="status/charge_plan" alt="Eco charge plan on the status page" />
 
 In the charging schedule, the departure can be configured to
 
@@ -56,7 +56,7 @@ and a departure time as well as charging duration can be specified.
 
 When Eco Mode is enabled on a charge manager, the charging schedule is automatically applied to all managed WARP Chargers. The individual charging schedules are also displayed on the status page:
 
-![image](/img/webinterface/energy_management/warp-eco_mode3.png)
+<Screenshot id="status/managed_chargers" alt="Charge plans of the managed chargers on the status page" />
 
 ## Example Configurations
 

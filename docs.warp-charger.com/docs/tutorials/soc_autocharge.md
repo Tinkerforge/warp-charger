@@ -42,7 +42,7 @@ Im Webinterface unter `Wallbox` -> `ISO 15118` werden die ISO-15118-Funktionen a
 * **Ladestand auslesen** aktivieren, um den Ladestand des Fahrzeugs anzuzeigen. Diese Funktion
   benötigt den eingebauten Stromzähler des WARP4 Charger Pro.
 
-![image](/img/tutorials/soc_autocharge/iso15118_settings.png)
+<Screenshot id="wallbox/iso15118_settings" alt="Einstellungen von ISO 15118" />
 
 Weitere Informationen hierzu gibt es in der Webinterface-Dokumentation:
 [ISO 15118](/docs/webinterface/wallbox/iso15118).
@@ -73,7 +73,7 @@ Wallbox erkannten Fahrzeug-MAC-Adressen aufgelistet. Das in Schritt 2 angeschlos
 Fahrzeug sollte hier erscheinen. Durch Klicken auf den +-Button neben der Adresse wird
 diese direkt in das Feld *MAC-Adresse* übernommen.
 
-![image](/img/tutorials/soc_autocharge/add_vehicle.png)
+<Screenshot id="users/vehicles_add" alt="Hinzufügen eines Fahrzeug-Profils" />
 
 Trage anschließend die restlichen Angaben ein:
 
@@ -107,7 +107,7 @@ Wechsle dazu zu `Benutzer` -> `Benutzerverwaltung` und lege einen neuen Benutzer
 bearbeite einen bestehenden. Im Abschnitt **Fahrzeuge** kann über den +-Button das zuvor
 angelegte Fahrzeug-Profil ausgewählt und dem Benutzer zugeordnet werden.
 
-![image](/img/tutorials/soc_autocharge/assign_user.png)
+<Screenshot id="users/add_vehicle" alt="Hinzufügen eines Fahrzeugs zu einem Benutzer" />
 
 Damit Ladevorgänge tatsächlich nur für berechtigte Fahrzeuge freigegeben werden, muss
 zusätzlich die **Ladefreigabe** in der Benutzerverwaltung aktiviert werden, analog zur

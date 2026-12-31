@@ -15,7 +15,7 @@ Es gibt ein Tutorial, welches auch das Einbinden von einem [WARP Charger](@curre
 
 :::
 
-![image](/img/webinterface/network/wem2-network_wifi_ap.jpeg)
+<Screenshot id="network/wifi_access_point" alt="Einstellungen des WLAN-Access-Points" />
 
 
 Der Access-Point kann in einem von zwei Modi betrieben werden: Entweder kann er immer aktiv sein oder nur

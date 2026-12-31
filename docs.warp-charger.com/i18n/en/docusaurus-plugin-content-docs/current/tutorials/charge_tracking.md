@@ -56,18 +56,17 @@ Users can be edited under `Users` -> `User Management`.
 
 Further information is available in the web interface documentation: [User Management](/webinterface/users/user_management.md)
 
-![image](/img/tutorials/charge_tracking/user_configuration.png)
+<Screenshot id="users/overview" alt="User management" />
 
 In the screenshot, charge authorization was enabled. With charge authorization enabled,
 a charge must first be authorized via NFC before the charger
 starts charging.
 
-Furthermore, in addition to the default users, we have added a "Doku-Nutzer"
-who is limited to 16A charging current.
-To do this, simply click on the "+" at the bottom right and enter a
+To add another user, simply click on the "+" at the bottom right and enter a
 username, a display name, and the maximum charging current for this user.
+In the example, the user "Clara" is added, who is limited to 16 A charging current.
 
-![image](/img/tutorials/charge_tracking/user_configuration_2.png)
+<Screenshot id="users/add" alt="Adding a user" />
 
 Here, NFC tags can be assigned to the user.
 The WARP Charger supports the NFC card types
@@ -78,15 +77,15 @@ Any NFC tags of the supported types can be learned
 
 To add an NFC tag, click on the "+" at the bottom right again.
 
-![image](/img/tutorials/charge_tracking/nfc_configuration.png)
+<Screenshot id="users/add_tag" alt="Adding an NFC tag" />
 
 In the add-tag window, the most recently detected NFC tags are displayed.
 This means you can simply hold the tag in front of the charger once before configuration
 to then select it here.
 
-In the example, we assign an NFC-Forum-Type2 tag to the "Doku-Nutzer".
+In the example, an NFC-Forum-Type-2 tag is assigned to the user "Anna".
 
-![image](/img/tutorials/charge_tracking/nfc_configuration_done.png)
+<Screenshot id="users/edit" alt="Editing a user with NFC tag and vehicle" />
 
 After adding, you must save, and then the
 charger knows a new user who is also used by the charge log.
@@ -99,7 +98,7 @@ compatible with common spreadsheet programs. Additionally, the generated documen
 to get only charging processes of a specific user in a
 specified time period.
 
-![image](/img/tutorials/charge_tracking/charge_tracker_export.png)
+<Screenshot id="wallbox/charge_tracker_download" alt="Downloading the charge log as PDF with letterhead" />
 
 If the charging processes are downloaded as PDF, a
 letterhead can additionally be specified. This can contain a maximum of 6 lines of 50
@@ -131,6 +130,6 @@ field separator is a comma, the file is UTF-8 encoded.
 Further down on the `Charge Tracker` page, the last 30
 charging processes can also be viewed directly.
 
-![image](/img/tutorials/charge_tracking/charge_tracker_records.png)
+<Screenshot id="wallbox/charge_tracker_records" alt="Tracked charges" />
 
 Further information is available in the web interface documentation: [Charge Tracker](/webinterface/wallbox/charge_tracker.md)

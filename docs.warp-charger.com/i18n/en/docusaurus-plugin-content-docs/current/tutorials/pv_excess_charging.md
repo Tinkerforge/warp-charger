@@ -62,7 +62,7 @@ across L1, L2, L3".
 
 Further information is available in the web interface documentation: [Energy Meters](/webinterface/energy_management/energy_meters.md)
 
-![image](/img/tutorials/pv_excess_charging/pv_add_meter.png)
+<Screenshot id="energy_management/meters_add" alt="Button to add an energy meter" />
 
 Different meter types can be added. Devices (usually inverters) that support
 SunSpec are supported. Furthermore, there is support for several proprietary
@@ -75,7 +75,7 @@ In the following example, we add a KOSTAL Smart Energy Meter as a
 meter. For this, only the IP address of the meter needs to be
 entered and "Start Search" clicked.
 
-![image](/img/tutorials/pv_excess_charging/pv_add_meter_sunspec.png)
+<Screenshot id="energy_management/meters_add_sun_spec" alt="Device search when adding a SunSpec meter" />
 
 Then you must click on apply once more and then on
 "Save" so that the new settings are applied.
@@ -83,14 +83,14 @@ Then you must click on apply once more and then on
 The meter then appears in the list of meters and is also displayed in the
 charging history.
 
-![image](/img/tutorials/pv_excess_charging/pv_add_meter_sunspec_kostal.png)
+<Screenshot id="energy_management/meters_sun_spec" alt="Energy meters page with the added SunSpec meter" />
 
 ## Step 2: Excess Charging Configuration
 
 After the meter has been added, PV excess charging can be configured under
 `Energy Management` -> `PV Excess Charging`.
 
-![image](/img/tutorials/pv_excess_charging/pv_configuration.jpeg)
+<Screenshot id="energy_management/pv_excess_charging" alt="Settings of the PV excess charging" />
 
 The following settings can be made:
 

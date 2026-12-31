@@ -18,7 +18,7 @@ Der jeweilige dynamische Strompreis (von Tibber, Awattar o.ä.) setzt sich aus d
 Konfiguriert man diese dem jeweiligen Anbieter entsprechend, so wird der dynamische Strompreis des Anbieters berechnet.
 :::
 
-![image](/img/webinterface/energy_management/wem2-dynamic_tarrif1.png)
+<Screenshot id="energy_management/day_ahead_prices" alt="Einstellungen des dynamischen Strompreises" />
 
 Als Quelle kann zwischen **Automatisch über Strombörse** und **Push über API** gewählt werden. Bei der automatischen Variante werden die Day-Ahead-Preise von [ENTSO-E](https://www.entsoe.eu/about/) bezogen. Beim Push-Modus werden die Preisdaten über den API-Endpunkt [day_ahead_prices/prices_update](/docs/interfaces/mqtt_http/api_reference/day_ahead_prices) bereitgestellt.
 
@@ -73,6 +73,6 @@ Um dies abzubilden, werden die Netzentgeltdifferenzen im Kalender eingetragen. W
 
 Nachdem die dynamischen Strompreise konfiguriert und aktiviert sind, gibt es weiter unten auf der Seite eine Übersicht der Strompreise.
 
-![image](/img/webinterface/energy_management/wem2-dynamic_tarrif2.png)
+<Screenshot id="energy_management/day_ahead_prices_chart" alt="Verlauf des dynamischen Strompreises" />
 
 Im Preisdiagramm wird der Strompreisverlauf für heute und morgen angezeigt. Wenn sowohl der Börsenstrompreis als auch der Preiskalender aktiviert sind, werden die beiden Anteile (Börsenstrompreis und Kalenderpreis) im Diagramm separat und gestapelt dargestellt.

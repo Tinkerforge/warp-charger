@@ -23,7 +23,7 @@ Up to 14 rules can be created.
 
 ## Example Automations WARP Energy Manager
 
-![image](/img/webinterface/energy_manager/wem2-automation.jpeg)
+<Screenshot id="energy_manager/automation" alt="Automation with three rules" />
 
 In this example, three independent rules were defined:
 
@@ -34,12 +34,12 @@ In this example, three independent rules were defined:
 The first two rules set charge management configurations of the chargers controlled by the Energy Manager in their action, and the third rule switches one of the relays installed in the WARP Energy Manager as an action.
 
 Example screenshot of the modal window for editing the first rule:
-![image](/img/webinterface/energy_manager/wem2-automation2.jpeg)
+<Screenshot id="energy_manager/automation_rule" alt="Editing an automation rule" />
 
 
 ## Example Automations WARP Charger
 
-![image](/img/webinterface/wallbox/warp-automation.png)
+<Screenshot id="wallbox/automation" alt="Automation with three rules" />
 
 In this example, three rules were defined:
 
@@ -50,4 +50,4 @@ In this example, three rules were defined:
 With this list of rules, charging is not allowed on weekdays between 07:00-16:00 (rules 1 and 2), but it is possible to enable charging during this period anyway by pressing the front button (rule 3).
 
 Example screenshot of the modal window for editing the third rule:
-![image](/img/webinterface/wallbox/warp-automation-rule.png)
+<Screenshot id="wallbox/automation_rule" alt="Editing an automation rule" />

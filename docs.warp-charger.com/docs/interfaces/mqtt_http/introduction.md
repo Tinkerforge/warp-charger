@@ -24,7 +24,7 @@ Nachdem die Konfiguration gesetzt und der "MQTT aktiviert"-Schalter gesetzt ist,
 
 Änderungen ausschließlich am Discovery-Modus oder Discovery-Topic-Präfix werden ohne Neustart übernommen. Discovery-Nachrichten werden beim Start der Discovery und danach alle 15 Minuten gesendet. Anschließend werden die zugehörigen Zustände erneut veröffentlicht. Beim Deaktivieren der Discovery oder Ändern ihres Präfixes werden die bisherigen Discovery-Nachrichten gelöscht.
 
-![MQTT-Einstellungsseite](/img/mqtt/mqtt_ui.png)
+<Screenshot id="interfaces/mqtt" alt="MQTT-Einstellungen" />
 
 Im Folgenden werden die [`mosquitto_pub`](https://mosquitto.org/man/mosquitto_pub-1.html) und [`mosquitto_sub`](https://mosquitto.org/man/mosquitto_sub-1.html)-Befehle des [Mosquitto-MQTT-Brokers](https://mosquitto.org/) verwendet, um mit dem Broker zu kommunizieren.
 

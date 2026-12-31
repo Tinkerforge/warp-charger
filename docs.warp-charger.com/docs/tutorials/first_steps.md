@@ -123,7 +123,7 @@ LAN-Schnittstelle zu ermitteln.
 Der WARP Charger / WARP Energy Manager kann per WLAN oder LAN in ein Netzwerk eingebunden werden.
 Im Menüpunkt Netzwerk finden sich alle Einstellungsmöglichkeiten:
 
-![image](/img/tutorials/first_steps/network_config_with_menu.png)
+<Screenshot id="network/settings" alt="Netzwerkeinstellungen" />
 
 
 Unter [Einstellungen](/webinterface/network/settings.md) kann der Hostname des WARP Chargers /
@@ -142,14 +142,14 @@ Eine Möglichkeit, um den WARP Charger / WARP Energy Manager in ein Netzwerk zu 
 mittels WLAN. Durch Drücken des "Netzwerksuche"-Buttons öffnet sich ein
 Menü, in dem das gewünschte WLAN ausgewählt werden kann.
 
-![image](/img/tutorials/first_steps/network_wifi_search.png)
+<Screenshot id="network/wifi_search" alt="Netzwerksuche mit den gefundenen WLANs" />
 
 Es werden dann
 automatisch Netzwerkname (SSID) und BSSID eingetragen, sowie die
 Verbindung beim Neustart aktiviert. Gegebenenfalls muss jetzt noch die
 Passphrase des gewählten Netzes eintragen werden.
 
-![image](/img/tutorials/first_steps/network_wifi.png)
+<Screenshot id="network/wifi" alt="Einstellungen der WLAN-Verbindung" />
 
 Die Konfiguration kann jetzt mit dem Speichern-Button abgespeichert
 werden. Der WARP Charger / WARP Energy Manager verbindet sich dann ohne Neustart mit dem
@@ -173,7 +173,7 @@ kann er immer aktiv sein oder nur dann, wenn die Verbindung zu einem
 anderen WLAN bzw. zu einem LAN nicht konfiguriert oder fehlgeschlagen
 ist. Außerdem kann der Access-Point komplett deaktiviert werden.
 
-![image](/img/tutorials/first_steps/network_wifi_ap.png)
+<Screenshot id="network/wifi_access_point" alt="Einstellungen des WLAN-Access-Points" />
 
 Wir empfehlen, den Access-Point nie komplett zu deaktivieren, da sonst
 bei einer fehlgeschlagenen Verbindung zu einem anderen Netzwerk das
@@ -195,7 +195,7 @@ ist (IP-Adresse wird per DHCP bezogen). Es ist aber auch möglich, eine
 statische IP-Konfiguration einzutragen, oder, falls gewünscht, die
 LAN-Verbindung komplett zu deaktivieren.
 
-![image](/img/tutorials/first_steps/network_lan.png)
+<Screenshot id="network/lan" alt="Einstellungen der LAN-Verbindung" />
 
 Bei einer erfolgreichen Verbindung sollte das Gerät jetzt im LAN unter
 http://[konfigurierter_hostname], z.B. http://warp3-ABC oder http://wem2-ABC erreichbar sein.

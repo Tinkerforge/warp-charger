@@ -15,7 +15,7 @@ Es gibt ein Tutorial, welches auch das Einbinden von einem [WARP Charger](@curre
 
 :::
 
-![image](/img/webinterface/network/warp-network_wifi.jpeg)
+<Screenshot id="network/wifi" alt="Einstellungen der WLAN-Verbindung" />
 
 Durch Drücken des *Netzwerksuche*-Buttons öffnet sich ein Menu, in dem das gewünschte WLAN ausgewählt werden kann.
 Es werden dann automatisch Netzwerkname (SSID) und BSSID eingetragen, sowie die Verbindung beim Neustart aktiviert. Gegebenenfalls muss jetzt noch die Passphrase des

@@ -9,7 +9,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wc1', 'wc2', 'wc3', 'wc4']} />
 
 
-![image](/img/webinterface/wallbox/warp-charge_status.jpeg)
+<Screenshot id="wallbox/charge_status" alt="Charge status" />
 
 The charge status subpage provides information about the state of the
 charge controller (EVSE) and its hardware configuration.
@@ -46,13 +46,13 @@ The following limits can be part of the calculation:
 
  * **Charge management**: Controlled by the charge manager or PV excess charging, if enabled.
 
-![image](/img/webinterface/wallbox/warp-charge_status2.jpeg)
-
  * **External control**: Controlled by an external controller via the API, for example EVCC.
 
  * **Modbus TCP current**: Restriction of charging current when Modbus TCP interface is enabled.
 
  * **Modbus TCP release**: Release/blocking of charging process when Modbus TCP interface is enabled.
+
+<Screenshot id="wallbox/charge_status_limits" alt="Charging current limits and hardware configuration" />
 
  * **OCPP**: Release/blocking of charging process when OCPP interface is enabled.
 

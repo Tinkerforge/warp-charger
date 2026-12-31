@@ -12,7 +12,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 Auf dieser Seite können verschiedene Einstellungen
 des Ladecontrollers verändert werden:
 
-![image](/img/webinterface/wallbox/warp-settings.jpeg)
+<Screenshot id="wallbox/settings" alt="Einstellungen der Wallbox" />
 
 ## Manuelle Ladefreigabe
 

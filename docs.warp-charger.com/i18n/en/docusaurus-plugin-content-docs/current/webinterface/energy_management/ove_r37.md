@@ -12,7 +12,7 @@ The Austrian OVE directive R 37 specifies requirements for charging stations for
 
 The page appears under `Energy Management` if **Austria** is selected as country under [System -> Settings](/webinterface/system/settings.md). If OVE R 37 is enabled, the page stays visible even if the country is changed later.
 
-![image](/img/webinterface/energy_management/ove_r37.png)
+<Screenshot id="energy_management/ove_r37" alt="Settings for the OVE guideline R 37" />
 
 :::note
 

@@ -37,7 +37,7 @@ EEBUS defines various use cases for different applications.
 
 The EEBUS interface is configured on the **EEBUS** page in the web interface.
 
-![image](/img/interfaces/eebus/eebus.png)
+<Screenshot id="interfaces/eebus" alt="EEBUS settings" />
 
 ### SKI (Subject Key Identifier)
 
@@ -55,7 +55,7 @@ The expandable **Details** section displays the current values of active use cas
 
 EEBUS devices must mutually trust each other before they can communicate. Connections from unknown devices are rejected.
 
-![image](/img/interfaces/eebus/eebus_add.png)
+<Screenshot id="interfaces/eebus_add" alt="Adding an EEBUS device" />
 
 If a device is not automatically detected, it is possible to set the SKI and address/port/wss path manually. A device that was added is trusted by default.
 

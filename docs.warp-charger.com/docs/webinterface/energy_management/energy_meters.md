@@ -7,7 +7,7 @@ sidebar_position: 1
 import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 <DeviceCompatibility supported={['wc1', 'wc2', 'wc3', 'wc4', 'wem1', 'wem2']} />
-![image](/img/webinterface/energy_management/wem2-energy_meters.jpeg)
+<Screenshot id="energy_management/meters" alt="Stromzähler-Seite mit drei Zählern" />
 
 Auf dieser Seite kann die Kommunikation mit Stromzählern konfiguriert werden. Da der WARP Charger Pro über einen eingebauten Stromzähler verfügt, ist
 dieser bei allen WARP Chargern Pro vorkonfiguriert. Beim WARP Charger Smart kann dieser Zähler entfernt werden.

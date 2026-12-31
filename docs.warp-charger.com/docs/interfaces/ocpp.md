@@ -28,7 +28,7 @@ Nach dem Speichern wird dann von der Cloud ein Passwort oder Hex-Key
 bereitgestellt. Dieses muss zusammen mit mit der passenden Endpoint-URL
 beim WARP Charger unter `Schnittstellen` -> `OCPP` eingetragen werden
 
-![image](/img/interfaces/ocpp/ocpp_configuration_warp.png)
+<Screenshot id="interfaces/ocpp" alt="OCPP-Einstellungen" />
 
 Wenn das eingegebene Passwort exakt 40 Zeichen lang ist und nur aus
 Hexadezimal-Zeichen (0-9, A-F, a-f) besteht, wird es als Hex-Key

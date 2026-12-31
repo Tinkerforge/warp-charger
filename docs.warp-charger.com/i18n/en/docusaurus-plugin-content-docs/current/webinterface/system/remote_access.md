@@ -25,7 +25,7 @@ First, an account at [my.warp-charger.com](https://my.warp-charger.com) is requi
 
 The device must be restarted after adding the first user. After adding additional users, no restart is necessary.
 
-![image](/img/webinterface/system/warp-system_remote_access.jpeg)
+<Screenshot id="system/remote_access" alt="Remote access settings" />
 
 ### With Credentials
 Open the menu for adding a remote access user via the "+" button, enter the account credentials (the data is not saved)

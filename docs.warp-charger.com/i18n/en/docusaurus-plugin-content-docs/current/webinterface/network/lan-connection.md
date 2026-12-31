@@ -15,7 +15,7 @@ There is a tutorial that also covers integrating a [WARP Charger](@current-charg
 
 :::
 
-![image](/img/webinterface/network/wem2-network_lan.jpeg)
+<Screenshot id="network/lan_static" alt="LAN connection with static IP configuration" />
 
 In most cases, a LAN connection is automatically
 established if a cable is plugged in (IP address is

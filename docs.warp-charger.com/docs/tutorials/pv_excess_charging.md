@@ -63,7 +63,7 @@ kann. Dazu muss der Zähler den Wert "Wirkleistung (Bezug minus Einspeisung) Sum
 
 Weitere Informationen hierzu gibt es in der Webinterface-Dokumentation: [Stromzähler](/webinterface/energy_management/energy_meters.md)
 
-![image](/img/tutorials/pv_excess_charging/pv_add_meter.png)
+<Screenshot id="energy_management/meters_add" alt="Schaltfläche zum Hinzufügen eines Stromzählers" />
 
 Es können unterschiedliche Zählerarten hinzugefügt werden. Es werden
 Geräte (für gewöhnlich Wechselrichter) unterstützt die SunSpec
@@ -78,7 +78,7 @@ Im folgenden Beispiel für wir einen KOSTAL Smart Energy Meter als
 Zähler hinzugefügt. Dafür muss nur einmal die IP-Adresse des Zählers
 eingetragen werden und auf "Suche Starten" geklickt werden.
 
-![image](/img/tutorials/pv_excess_charging/pv_add_meter_sunspec.png)
+<Screenshot id="energy_management/meters_add_sun_spec" alt="Gerätesuche beim Hinzufügen eines SunSpec-Stromzählers" />
 
 Danach muss noch einmal auf übernehmen geklickt werden und dann auf
 "Speichern" damit die neuen Einstellungen übernommen werden.
@@ -86,14 +86,14 @@ Danach muss noch einmal auf übernehmen geklickt werden und dann auf
 Der Zähler taucht dann in der Liste der Zähler auf und wird auch im
 Ladeverlauf angezeigt.
 
-![image](/img/tutorials/pv_excess_charging/pv_add_meter_sunspec_kostal.png)
+<Screenshot id="energy_management/meters_sun_spec" alt="Stromzähler-Seite mit hinzugefügtem SunSpec-Zähler" />
 
 ## Schritt 2: Konfiguration Überschussladen
 
 Nachdem der Zähler hinzugefügt wurde kann das PV-Überschussladen unter
 `Energiemanagement` -> `PV-Überschussladen` konfiguriert werden.
 
-![image](/img/tutorials/pv_excess_charging/pv_configuration.jpeg)
+<Screenshot id="energy_management/pv_excess_charging" alt="Einstellungen des PV-Überschussladens" />
 
 Folgende Einstellungen können vorgenommen werden:
 

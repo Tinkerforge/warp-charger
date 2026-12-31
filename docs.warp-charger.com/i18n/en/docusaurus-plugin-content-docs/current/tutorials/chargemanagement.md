@@ -47,7 +47,7 @@ on all chargers that should be controlled under
 In this mode, a charger only charges when
 the charging process is authorized by the charge manager.
 
-![image](/img/tutorials/chargemanagement/load_management_external_control.jpg)
+<Screenshot id="energy_management/chargers_external_control" alt="Externally controlled charger" />
 
 Nothing more needs to be configured for the externally controlled chargers.
 
@@ -77,13 +77,13 @@ if known. The charge manager can make better decisions
 when the phase rotation of (some of) the controlled chargers is known.
 [See here for details](#phase_rotation)
 
-![image](/img/tutorials/chargemanagement/load_management_add_wallbox.png)
+<Screenshot id="energy_management/chargers_add" alt="Adding a charger with the list of found chargers" />
 
 After assigning the chargers, the "Maximum Total Current" must be configured.
 This is typically the load capacity of the common
 supply line to the chargers.
 
-![image](/img/tutorials/chargemanagement/load_management_wallbox_added.png)
+<Screenshot id="energy_management/chargers" alt="Settings of the managed chargers" />
 
 :::info
 Here the central management can be activated:
@@ -105,7 +105,7 @@ how to add a meter.
 After a meter has been added, dynamic load management can be activated and configured
 on the `Energy Management` -> `Charge Management` page.
 
-![image](/img/tutorials/chargemanagement/load_management_dynamic.png)
+<Screenshot id="energy_management/load_management_dynamic" alt="Settings of the dynamic load management" />
 
 First, the just configured energy meter must be selected.
 
@@ -133,7 +133,7 @@ the following settings can be helpful. These are *not* needed for simple
 charge distribution, e.g. 16 A across two chargers.
 The options can be found under "Expert Settings".
 
-![image](/img/tutorials/chargemanagement/load_management_expert.png)
+<Screenshot id="energy_management/load_management_expert" alt="Expert settings of the load management" />
 
 ### Current Distribution Protocol Enabled
 

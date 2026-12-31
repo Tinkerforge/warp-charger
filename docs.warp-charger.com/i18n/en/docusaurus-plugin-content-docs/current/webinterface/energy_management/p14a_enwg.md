@@ -37,7 +37,7 @@ The §14a EnWG control is available on the WARP Charger and the WARP Energy Mana
 
 :::
 
-![image](/img/webinterface/energy_management/p14a_enwg.png)
+<Screenshot id="energy_management/p14a_enwg" alt="Settings for §14a EnWG" />
 
 ## Configuration
 

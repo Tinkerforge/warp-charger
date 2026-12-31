@@ -12,7 +12,7 @@ Die OVE-Richtlinie R 37 legt in Österreich Anforderungen an Ladeeinrichtungen f
 
 Die Seite erscheint unter `Energiemanagement`, wenn unter [System -> Einstellungen](/docs/webinterface/system/settings.md) als Land **Österreich** ausgewählt ist. Ist OVE R 37 aktiviert, bleibt die Seite auch nach einem Wechsel des Landes sichtbar.
 
-![image](/img/webinterface/energy_management/ove_r37.png)
+<Screenshot id="energy_management/ove_r37" alt="Einstellungen für die OVE-Richtlinie R 37" />
 
 :::note
 

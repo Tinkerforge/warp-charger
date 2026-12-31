@@ -9,7 +9,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wem1', 'wem2']} />
 
 
-![image](/img/webinterface/energy_manager/wem2-debug.jpeg)
+<Screenshot id="energy_manager/debug" alt="Debug page of the Energy Manager" />
 
 An Energy Manager log can be created on the debug page. This is helpful for diagnosing any problems
 with energy distribution. To create a log, simply click **Start**.

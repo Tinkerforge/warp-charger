@@ -12,17 +12,22 @@ und agieren dabei als Modbus-Server. Im Auslieferungszustand ist Modbus deaktivi
 Unter dem Menüpunkt `Schnittstellen` -> `Modbus/TCP` kann Modbus aktiviert und
 konfiguriert werden.
 
-![image](/img/modbus/modbus_configuration.png)
+<Screenshot id="interfaces/modbus_tcp" alt="Modbus/TCP-Einstellungen" />
 
-Es ist möglich zwischen `Deaktiviert`, `Nur Lesezugriff` und `Lese-/Schreibzugriff`
-zu wählen:
+Folgende Zugriffsarten stehen zur Auswahl:
 
-![image](/img/modbus/modbus_access.png)
+ * `Deaktiviert`
+ * `Nur Lesezugriff (Fehler bei Schreibzugriff)`
+ * `Nur Lesezugriff (Schreibzugriffe ignorieren)`
+ * `Lese-/Schreibzugriff`
 
 Zusätzlich kann der Modbus/TCP-Port eingestellt werden und eine Registertablle
 ausgewählt werden:
 
-![image](/img/modbus/modbus_table.png)
+ * `WARP Charger`
+ * `Open Modbus Charge Control Interface (OMCCI); Kompatibel zu Bender CC613`
+ * `Kompatibel zu Keba P30 C-Series`
+ * `SunSpec (Stromzähler der Wallbox als Modell 213)`
 
 Aktuell wird die [WARP Charger Registertablle](/interfaces/modbus/registertable.mdx) sowie
 die Registertabellen von `Bender CC613` und der `Keba C-Series` unterstützt.

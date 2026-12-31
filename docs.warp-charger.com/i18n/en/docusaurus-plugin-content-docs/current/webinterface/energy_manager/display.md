@@ -8,7 +8,7 @@ sidebar_position: 1
 import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 <DeviceCompatibility supported={['wem2']} />
-![image](/img/webinterface/energy_manager/wem2-display.jpeg)
+<Screenshot id="energy_manager/display" alt="Display settings" />
 
 The content of six tiles can be configured on the display
 of the WARP Energy Manager 2.0.

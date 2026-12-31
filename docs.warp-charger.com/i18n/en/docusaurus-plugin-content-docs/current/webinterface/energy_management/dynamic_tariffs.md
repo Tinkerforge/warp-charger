@@ -18,7 +18,7 @@ The respective dynamic tariff (from Tibber, Awattar, etc.) is composed of these 
 By configuring these according to the respective provider, the dynamic tariff of the provider is calculated.
 :::
 
-![image](/img/webinterface/energy_management/wem2-dynamic_tarrif1.png)
+<Screenshot id="energy_management/day_ahead_prices" alt="Settings of the dynamic tariff" />
 
 The source can be set to either **Automatic via spot market** or **Push via API**. With the automatic option, day-ahead prices are retrieved from [ENTSO-E](https://www.entsoe.eu/about/). In push mode, price data is provided via the API endpoint [day_ahead_prices/prices_update](/docs/interfaces/mqtt_http/api_reference/day_ahead_prices).
 
@@ -73,6 +73,6 @@ To represent this, the grid fee differences are entered in the calendar. For exa
 
 After the dynamic tariffs have been configured and activated, there is an overview of the electricity prices further down on the page.
 
-![image](/img/webinterface/energy_management/wem2-dynamic_tarrif2.png)
+<Screenshot id="energy_management/day_ahead_prices_chart" alt="Chart of the dynamic tariff" />
 
 The price chart shows the electricity price trend for today and tomorrow. If both the spot market price and the price calendar are enabled, the two components (spot market price and calendar price) are displayed separately and stacked in the chart.

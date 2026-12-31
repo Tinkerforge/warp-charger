@@ -18,7 +18,7 @@ Die Konfiguration eines Lastmanagement ist auch im Tutorial [Lastmanagement](/do
 Mit dem Lastmanagement ist es möglich, einen verfügbaren Gesamt-Ladestrom zwischen bis zu 64 WARP Chargern aufzuteilen. Hierbei wird ein [WARP Charger](@current-charger/introduction) oder [WARP Energy Manager](@current-wem/introduction) als
 Lastmanager konfiguriert, der die weiteren bis zu 63 Wallboxen (WARP Energy Manager: 64 Wallboxen) im Verbund steuert und ihnen Ladeströme zuweist.
 
-![image](/img/webinterface/energy_management/warp-loadmanagement.jpeg)
+<Screenshot id="energy_management/load_management" alt="Einstellungen des Lastmanagements" />
 
 Auf der Seite des Lastmanagement kann ein ***Automatischer minimaler Ladestrom*** aktiviert werden: Der Typ2 Ladestandard definiert als minimalen Ladestrom 6A. Aber nicht alle unterstützen diesen Ladestrom je nach Lademodus (1 phasig/3 phasig).
 Zum Teil muss ein etwas höherer minimaler Ladestrom gewählt werden.

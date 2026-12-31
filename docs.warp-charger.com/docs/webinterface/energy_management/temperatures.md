@@ -8,7 +8,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 <DeviceCompatibility supported={['wem2']} />
 
-![image](/img/webinterface/energy_management/wem2-temperatures.png)
+<Screenshot id="energy_management/temperatures" alt="Außentemperatur und Temperaturvorhersage" />
 
 Das Außentemperatur-Modul lädt Temperaturvorhersagen (Minimum, Maximum und Tagesmittel) für die konfigurierten GPS-Koordinaten herunter. Die Daten werden alle 6 Stunden von einem Wetterdienst abgerufen und liefern Vorhersagen für heute und morgen.
 

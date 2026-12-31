@@ -15,9 +15,9 @@ device's state. In part, it also offers
 configuration options, such as switching the charging mode
 of chargers.
 
-## Status (WARP3 Charger)
+## Status (WARP Charger)
 
-![image](/img/webinterface/status/warp3-status.jpeg)
+<Screenshot id="status/charger" alt="Status page of a WARP Charger while charging" />
 
 :::note
 
@@ -50,7 +50,7 @@ Additionally, information about the interfaces is provided, including IP address
 
 ### More Examples
 Example with eco charging mode and activated charging schedule in charge management with multiple chargers.
-![image](/img/webinterface/status/warp3-status3.jpeg)
+<Screenshot id="status/load_manager" alt="Status page of a load manager with charge mode, eco charge plan and managed chargers" />
 The **charging mode** section and its buttons can be used to permanently set
 the charging mode for all controlled chargers.
 Which charging modes are offered depends on whether the WARP Charger has been configured for
@@ -62,7 +62,7 @@ front button or the drop-down box. This setting only applies temporarily to the 
 
 ## Status (WARP Energy Manager)
 
-![image](/img/webinterface/status/wem2-status.jpeg)
+<Screenshot id="status/energy_manager" alt="Status page of a WARP Energy Manager" />
 
 :::note
 

@@ -16,7 +16,7 @@ At the top right, you can switch from a **daily view** to a **monthly view**.
 
 ### Daily View
 
-![image](/img/webinterface/energy_manager/wem2-energy-analysis.jpeg)
+<Screenshot id="energy_manager/energy_analysis_day" alt="Daily view of the energy analysis" />
 
 In the daily view, the power values of the configured energy meters are displayed for the selected
 day. If dynamic tariffs are configured, they are also shown.
@@ -27,11 +27,11 @@ Below the graph, an energy analysis of the meter values for the selected day is 
 
 ### Monthly View
 
-![image](/img/webinterface/energy_manager/wem2-energy-analysis2.jpeg)
+<Screenshot id="energy_manager/energy_analysis_month" alt="Monthly view of the energy balance" />
 
 In the monthly view, the daily summaries are displayed, as well as the minimum/mean and maximum
-of the electricity price, if configured. The screenshot was recorded on 02/26,
-so for 02/26 the values for the day so far are displayed. The remaining days of the month are
+of the electricity price, if configured. The screenshot was recorded on 06/17,
+so for 06/17 the values for the day so far are displayed. The remaining days of the month are
 in the future, so the dynamic tariffs are not yet determined and no energy meter readings are available.
 
 Below the graph, an energy analysis of the meter values for the selected month is displayed.

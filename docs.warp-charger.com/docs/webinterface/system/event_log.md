@@ -9,7 +9,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wc1', 'wc2', 'wc3', 'wc4', 'wem1', 'wem2']} />
 
 
-![image](/img/webinterface/system/warp-system_event_log.jpeg)
+<Screenshot id="system/event_log" alt="Ereignis-Log" />
 
 Das Ereignis-Log zeichnet relevante Informationen des Systemstarts, sowie WLAN- und MQTT Verbindungsabbrüche und Regelungsinformationen auf.
 Falls Probleme mit einem [WARP Charger](@current-charger/introduction) oder [WARP Energy Manager](@current-wem/introduction) auftreten, können diese mit dem Log diagnostiziert werden. Falls du ein Problem mit dem WARP Energy Manager an uns melden

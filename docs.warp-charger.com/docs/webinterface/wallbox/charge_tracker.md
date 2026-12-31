@@ -9,7 +9,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wc1', 'wc2', 'wc3', 'wc4', 'wem1', 'wem2']} />
 
 
-![image](/img/webinterface/wallbox/charge_tracker.png)
+<Screenshot id="wallbox/charge_tracker" alt="Einstellungen des Ladetrackers" />
 
 Der WARP Charger zeichnet alle durchgeführten Ladevorgänge auf.
 
@@ -79,7 +79,7 @@ Ist der Fernzugriff eingerichtet, kann das Dokument mit **E-Mail senden an** sta
 
 ## Aufgezeichnete Ladevorgänge
 
-![image](/img/webinterface/wallbox/charge_tracker2.png)
+<Screenshot id="wallbox/charge_tracker_records" alt="Aufgezeichnete Ladevorgänge" />
 
 Hier werden die Anzahl der aufgezeichneten Ladevorgänge und der Startzeitpunkt des ältesten aufgezeichneten Ladevorgangs angezeigt.
 Unter **Letzte Ladevorgänge** werden die letzten 30 Ladevorgänge mit Benutzer, Startzeitpunkt, geladener Energie, Dauer und Wallbox angezeigt. Ist ein Strompreis konfiguriert, werden zusätzlich die Kosten angezeigt.

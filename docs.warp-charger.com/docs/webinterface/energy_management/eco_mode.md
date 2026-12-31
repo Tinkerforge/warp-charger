@@ -20,7 +20,7 @@ verwalteten Wallboxen erstellt.
 
 ## Konfiguration
 
-![image](/img/webinterface/energy_management/warp-eco_mode1.png)
+<Screenshot id="energy_management/eco_mode" alt="Einstellungen des Eco-Modus" />
 
 Wenn die Ladeplanung aktiviert ist, wird auf der Status-Seite der konfigurierbare Ladeplan angezeigt.
 Es kann folgendes konfiguriert werden:
@@ -44,7 +44,7 @@ Um die Ladeplanung nutzen zu können muss der [Dynamische Strompreis](/docs/webi
 
 Wenn der Eco-Modus aktiviert ist und auf der Status-Seite ein Eco-Lademodus ausgewählt ist, erscheint ein konfigurierbarer Ladeplan:
 
-![image](/img/webinterface/energy_management/warp-eco_mode2.png)
+<Screenshot id="status/charge_plan" alt="Eco-Ladeplan auf der Statusseite" />
 
 Im Ladeplan kann die Abfahrt auf
 
@@ -56,7 +56,7 @@ konfiguriert werden und eine Abfahrtszeit sowie Ladedauer angegeben werden.
 
 Wenn der Eco-Modus auf einem Lastmanager aktiviert ist, dann wird der Ladeplan automatisch auf alle verwalteten WARP Charger angewedet. Die individuellen Ladepläne werden auch auf der Status-Seite angezeigt:
 
-![image](/img/webinterface/energy_management/warp-eco_mode3.png)
+<Screenshot id="status/managed_chargers" alt="Ladepläne der kontrollierten Wallboxen auf der Statusseite" />
 
 ## Beispielkonfigurationen
 

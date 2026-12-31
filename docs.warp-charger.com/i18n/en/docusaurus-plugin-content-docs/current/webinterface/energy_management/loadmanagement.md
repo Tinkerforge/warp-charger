@@ -18,7 +18,7 @@ The configuration of charge management is also described in the tutorial [Charge
 With charge management, it is possible to distribute an available total charging current among up to 64 WARP Chargers. A [WARP Charger](@current-charger/introduction) or [WARP Energy Manager](@current-wem/introduction) is configured as
 a charge manager, which controls the other up to 63 chargers (WARP Energy Manager: 64 chargers) in the cluster and assigns them charging currents.
 
-![image](/img/webinterface/energy_management/warp-loadmanagement.jpeg)
+<Screenshot id="energy_management/load_management" alt="Load management settings" />
 
 On the charge management page, an ***Automatic minimum charging current*** can be enabled: The Type 2 charging standard defines 6A as the minimum charging current. However, not all vehicles support this charging current depending on the charging mode (single-phase/three-phase).
 In some cases, a slightly higher minimum charging current must be selected.

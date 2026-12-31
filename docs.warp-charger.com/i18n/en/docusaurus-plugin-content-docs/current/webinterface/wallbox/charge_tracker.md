@@ -9,7 +9,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wc1', 'wc2', 'wc3', 'wc4', 'wem1', 'wem2']} />
 
 
-![image](/img/webinterface/wallbox/charge_tracker.png)
+<Screenshot id="wallbox/charge_tracker" alt="Charge tracker settings" />
 
 The WARP Charger records all charging processes performed.
 
@@ -78,7 +78,7 @@ If remote access is set up, **Send via email to** sends the document directly to
 
 ## Tracked charges
 
-![image](/img/webinterface/wallbox/charge_tracker2.png)
+<Screenshot id="wallbox/charge_tracker_records" alt="Tracked charges" />
 
 This section shows the number of recorded charging processes and the start time of the oldest recorded charging process.
 **Last charges** shows the last 30 charging processes with user, start time, charged energy, duration and charger. If an electricity price is configured, the costs are shown as well.

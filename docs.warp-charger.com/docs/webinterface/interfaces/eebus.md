@@ -9,6 +9,6 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wc2', 'wc3', 'wc4', 'wem1', 'wem2']} />
 
 
-![image](/img/interfaces/eebus/eebus.png)
+<Screenshot id="interfaces/eebus" alt="EEBUS-Einstellungen" />
 
 Die Beschreibung zur Konfiguration der EEBUS-Schnittstelle steht unter [Schnittstellen -> EEBUS](/docs/interfaces/eebus) zur Verfügung.

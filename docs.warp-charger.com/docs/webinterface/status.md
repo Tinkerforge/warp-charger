@@ -15,9 +15,9 @@ Zustand des Geräts bereit. Zum Teil bietet sie auch
 Einstellungsmöglichkeiten, so zum Beispiel das Umschalten des Lademodus
 von Wallboxen.
 
-## Status (WARP3 Charger)
+## Status (WARP Charger)
 
-![image](/img/webinterface/status/warp3-status.jpeg)
+<Screenshot id="status/charger" alt="Statusseite eines WARP Chargers während eines Ladevorgangs" />
 
 :::note
 
@@ -51,7 +51,7 @@ Zusätzlich werden Informationen zu den Schnittstellen gegeben. Darunter IP-Adre
 
 ### Weitere Beispiele
 Beispiel mit Eco-Lademodus und aktiviertem Ladeplan in einem Lastmanagement mit mehreren Wallboxen.
-![image](/img/webinterface/status/warp3-status3.jpeg)
+<Screenshot id="status/load_manager" alt="Statusseite eines Lastmanagers mit Lademodus, Eco-Ladeplan und kontrollierten Wallboxen" />
 Über den Abschnitt **Lademodus** und die entsprechenden Buttons kann der
 Lademodus dauerhaft für alle kontrollierten Wallboxen gesetzt werden.
 Welche Lademodi angeboten werden, hängt davon ab ob der WARP Charger für ein
@@ -64,7 +64,7 @@ gilt dann aber nur temporär für den aktuellen Ladevorgang.
 
 ## Status (WARP Energy Manager)
 
-![image](/img/webinterface/status/wem2-status.jpeg)
+<Screenshot id="status/energy_manager" alt="Statusseite eines WARP Energy Managers" />
 
 :::note
 

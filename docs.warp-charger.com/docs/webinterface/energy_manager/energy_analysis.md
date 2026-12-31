@@ -16,22 +16,22 @@ Oben rechts kann von einer **Tagesansicht** auf eine **Monatsansicht** umgestell
 
 ### Tagesansicht
 
-![image](/img/webinterface/energy_manager/wem2-energy-analysis.jpeg)
+<Screenshot id="energy_manager/energy_analysis_day" alt="Tagesansicht der Energiebilanz" />
 
 In der Tagesansicht werden die Leistungswerte der konfigurierten Stromzähler für den ausgewählten
 Tag dargestellt. Sind dynamische Strompreise konfiguriert, so werden diese ebenfalls eingezeichnet.
-Der Screenshot wurde gegen 17:00 Uhr aufgezeichet, so dass zwar die Strompreise des Tages eingezeichnet sind,
+Der Screenshot wurde gegen 17:00 Uhr aufgezeichnet, so dass zwar die Strompreise des Tages eingezeichnet sind,
 aber noch nicht die zukünftigen Zählerwerte.
 
 Unterhalb des Graphen wird eine Energiebilanz der Zählerwerte für den ausgewählten Tag dargestellt.
 
 ### Monatsansicht
 
-![image](/img/webinterface/energy_manager/wem2-energy-analysis2.jpeg)
+<Screenshot id="energy_manager/energy_analysis_month" alt="Monatsansicht der Energiebilanz" />
 
 In der Monatsansicht werden die Tageszusammenfassungen, sowie das Minimum/Mittelwert und Maximum
-des Strompreises angezeigt, sofern diese konfiguriert wurden. Der Screenshot wurde am 26.02. aufgezeichet,
-so dass für den 26.02. die bisherigen Tageswerte dargestellt werden. Die restlichen Tage des Monats liegen
+des Strompreises angezeigt, sofern diese konfiguriert wurden. Der Screenshot wurde am 17.06. aufgezeichnet,
+so dass für den 17.06. die bisherigen Tageswerte dargestellt werden. Die restlichen Tage des Monats liegen
 in der Zukunft, so dass die dynamischen Strompreise noch nicht feststehen und auch keine Stromzählermesswerte vorliegen.
 
 Unterhalb des Graphen wird eine Energiebilanz der Zählerwerte für den ausgewählten Monat dargestellt.

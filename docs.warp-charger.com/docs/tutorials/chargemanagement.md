@@ -47,7 +47,7 @@ die gesteuert werden sollen, der Fremdsteuerungsmodus unter
 konfiguriert werden. In diesem Modus lädt eine Wallbox nur noch, wenn
 der Ladevorgang vom Lastmanager freigegeben wird.
 
-![image](/img/tutorials/chargemanagement/load_management_external_control.jpg)
+<Screenshot id="energy_management/chargers_external_control" alt="Fremdgesteuerte Wallbox" />
 
 Mehr ist für die fremdgesteuerten Wallboxen nicht einzustellen.
 
@@ -77,13 +77,13 @@ so diese bekannt ist. Der Lastmanager kann bessere Entscheidungen treffen,
 wenn die Phasenrotation (eines Teils) der gesteuerten Wallboxen bekannst ist.
 [Siehe hier für Details](#phase_rotation)
 
-![image](/img/tutorials/chargemanagement/load_management_add_wallbox.png)
+<Screenshot id="energy_management/chargers_add" alt="Hinzufügen einer Wallbox mit Liste der gefundenen Wallboxen" />
 
 Nach Zuordnung der Wallboxen muss der "Maximale Gesamtstrom" konfiguriert
 werden. Dieser ist typischerweise die Belastbarkeit der gemeinsamen
 Zuleitung der Wallboxen.
 
-![image](/img/tutorials/chargemanagement/load_management_wallbox_added.png)
+<Screenshot id="energy_management/chargers" alt="Einstellungen der kontrollierten Wallboxen" />
 
 :::info
 Hier kann außerdem die zentrale Verwaltung aktiviert werden:
@@ -105,7 +105,7 @@ wie ein Zähler hinzugefügt wird.
 Nachdem ein Zähler hinzugefügt wurde, kann auf der `Energiemanagement`
 -> `Lastmanagement`-Unterseite das dynamische Lastmanagement aktiviert und konfiguriert werden.
 
-![image](/img/tutorials/chargemanagement/load_management_dynamic.png)
+<Screenshot id="energy_management/load_management_dynamic" alt="Einstellungen des dynamischen Lastmanagements" />
 
 Zunächst muss der eben konfigurierte Stromzähler ausgewählt werden.
 
@@ -133,7 +133,7 @@ können die folgenden Einstellungen hilfreich sein. Diese werden für eine
 einfache Lastverteilung, z.B. 16 A auf zwei Wallboxen, *nicht* benötigt.
 Die Optionen finden sich unter den "Experteneinstellungen".
 
-![image](/img/tutorials/chargemanagement/load_management_expert.png)
+<Screenshot id="energy_management/load_management_expert" alt="Experteneinstellungen des Lastmanagements" />
 
 ### Stromverteilungsprotokoll aktiviert
 

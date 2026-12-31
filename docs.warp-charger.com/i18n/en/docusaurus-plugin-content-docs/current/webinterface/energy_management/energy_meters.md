@@ -7,7 +7,7 @@ sidebar_position: 1
 import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 <DeviceCompatibility supported={['wc1', 'wc2', 'wc3', 'wc4', 'wem1', 'wem2']} />
-![image](/img/webinterface/energy_management/wem2-energy_meters.jpeg)
+<Screenshot id="energy_management/meters" alt="Energy meters page with three meters" />
 
 On this page, communication with energy meters can be configured. Since the WARP Charger Pro has a built-in energy meter,
 this is preconfigured for all WARP Chargers Pro. For the WARP Charger Smart, this meter can be removed.

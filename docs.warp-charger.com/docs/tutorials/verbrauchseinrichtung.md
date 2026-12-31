@@ -94,7 +94,7 @@ Im §14a-EnWG-Modul wird als Signalquelle **Abschalteingang der Wallbox**
 ausgewählt und **Diese Wallbox** aktiviert. Das Leistungslimit wird dann
 automatisch angewendet, sobald der Netzbetreiber den Eingang schaltet.
 
-![image](/img/webinterface/energy_management/p14a_enwg.png)
+<Screenshot id="energy_management/p14a_enwg" alt="Einstellungen für §14a EnWG" />
 
 ### Rundsteuerempfänger/Steuerbox am WARP Energy Manager
 

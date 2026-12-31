@@ -8,7 +8,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 
 <DeviceCompatibility supported={['wem2']} />
 
-![image](/img/webinterface/energy_management/wem2-temperatures.png)
+<Screenshot id="energy_management/temperatures" alt="Outdoor temperature and temperature forecast" />
 
 The outside temperature module downloads temperature forecasts (minimum, maximum, and daily average) for the configured GPS coordinates. The data is fetched from a weather service every 6 hours and provides forecasts for today and tomorrow.
 

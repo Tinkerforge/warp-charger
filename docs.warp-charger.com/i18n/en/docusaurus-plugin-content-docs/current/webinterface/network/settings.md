@@ -9,7 +9,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wc1', 'wc2', 'wc3', 'wc4', 'wem1', 'wem2']} />
 
 
-![image](/img/webinterface/network/settings.png)
+<Screenshot id="network/settings" alt="Network settings" />
 
 This page allows configuring the *hostname* of the [WARP Charger](@current-charger/introduction) or [WARP Energy Manager](@current-wem/introduction) for all
 connected networks. Additionally, *mDNS* can be enabled or disabled. Via mDNS, other devices on the network can find the WARP Charger or WARP Energy Manager.

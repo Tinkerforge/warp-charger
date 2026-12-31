@@ -100,7 +100,7 @@ In the §14a EnWG module, select **Charger shutdown input** as the signal
 source and enable **This charger**. The power limit is then automatically
 applied as soon as the grid operator switches the input.
 
-![image](/img/webinterface/energy_management/p14a_enwg.png)
+<Screenshot id="energy_management/p14a_enwg" alt="Settings for §14a EnWG" />
 
 ### Ripple Control Receiver/Control Box on the WARP Energy Manager
 

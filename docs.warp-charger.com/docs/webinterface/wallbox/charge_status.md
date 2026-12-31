@@ -9,7 +9,7 @@ import DeviceCompatibility from '@site/src/components/DeviceCompatibility';
 <DeviceCompatibility supported={['wc1', 'wc2', 'wc3', 'wc4']} />
 
 
-![image](/img/webinterface/wallbox/warp-charge_status.jpeg)
+<Screenshot id="wallbox/charge_status" alt="Ladestatus" />
 
 Die Unterseite Ladestatus gibt Auskunft über den Zustand des
 Ladecontrollers (EVSE) und dessen Hardwarekonfiguration.
@@ -46,13 +46,13 @@ Folgende Grenzen können Teil der Berechnung sein:
 
  * **Lastmanagement**: Wird vom Lastmanager bzw. dem PV-Überschussladen gesteuert, falls aktiviert.
 
-![image](/img/webinterface/wallbox/warp-charge_status2.jpeg)
-
  * **Externe Steuerung**: Wird durch eine externe Steuerung über die API, beispielsweise EVCC, gesteuert.
 
  * **Modbus TCP-Strom**: Beschränkung des Ladestroms bei aktivierter Modbus TCP Schnittstelle.
 
  * **Modbus TCP-Freigabe**: Freigabe/Blockierung des Ladevorgangs bei aktivierter Modbus TCP-Schnittstelle.
+
+<Screenshot id="wallbox/charge_status_limits" alt="Ladestromgrenzen und Hardware-Konfiguration" />
 
  * **OCPP**: Freigabe/Blockierung des Ladevorgangs bei aktivierter OCPP-Schnittstelle.
 

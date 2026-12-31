@@ -23,7 +23,7 @@ Es können bis zu 14 Regeln angelegt werden.
 
 ## Beispiel-Automatisierungen WARP Energy Manager
 
-![image](/img/webinterface/energy_manager/wem2-automation.jpeg)
+<Screenshot id="energy_manager/automation" alt="Automatisierung mit drei Regeln" />
 
 In diesem Beispiel wurden drei unabhängige Regeln definiert:
 
@@ -34,12 +34,12 @@ In diesem Beispiel wurden drei unabhängige Regeln definiert:
 Die ersten beiden Regeln setzen in ihrer Aktion Konfigurationen des Lastmanagement der vom Energy Manager gesteuerten Wallboxen und die dritte Regel schaltet als Aktion eines der im WARP Energy Manager verbauten Relais.
 
 Beispiel-Screenshot des Modulfensters zum bearbeiten der ersten Regel:
-![image](/img/webinterface/energy_manager/wem2-automation2.jpeg)
+<Screenshot id="energy_manager/automation_rule" alt="Bearbeiten einer Automatisierungsregel" />
 
 
 ## Beispiel-Automatisierungen WARP Charger
 
-![image](/img/webinterface/wallbox/warp-automation.png)
+<Screenshot id="wallbox/automation" alt="Automatisierung mit drei Regeln" />
 
 In diesem Beispiel wurden drei Regeln definiert:
 
@@ -50,4 +50,4 @@ In diesem Beispiel wurden drei Regeln definiert:
 Mit dieser Liste von Regeln wird eine Ladung Wochentags zwischen 07:00-16:00 nicht erlaubt (Regel 1 und 2), es ist allerdings möglich durch das Drücken des Fronttasters eine Ladung in diesem Zeitraum trotzdem freizuschalten (Regel 3).
 
 Beispiel-Screenshot des Modulfensters zum bearbeiten der dritten Regel:
-![image](/img/webinterface/wallbox/warp-automation-rule.png)
+<Screenshot id="wallbox/automation_rule" alt="Bearbeiten einer Automatisierungsregel" />

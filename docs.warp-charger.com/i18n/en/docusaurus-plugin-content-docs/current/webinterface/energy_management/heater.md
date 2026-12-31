@@ -18,7 +18,7 @@ it increases the target temperatures for hot water and heating flow.
 The following is a brief summary of the settings. Further information and configuration examples
 are available in the help texts in the web interface.
 
-![image](/img/webinterface/energy_management/wem2-heating1.jpg)
+<Screenshot id="energy_management/heating" alt="Heating settings" />
 
 - **Energy meter**: A previously configured energy meter at the grid connection must be selected here so that the PV excess can be measured.
 - **Minimum hold time**: Minimum time for which the state of the SG-Ready outputs is maintained.
@@ -35,7 +35,7 @@ Enhanced operation mode is activated,
  - **for the cheapest X hours** within the **control period**
  - but only when the **solar forecast** for the considered period is below the set threshold.
 
-![image](/img/webinterface/energy_management/wem2-heating2.jpg)
+<Screenshot id="energy_management/heating_extended" alt="Settings for the extended operation" />
 
 ## Blocking Operation Mode
 
@@ -45,14 +45,14 @@ Blocking operation mode is activated,
 If the threshold of the previously configured PV excess at the grid connection is exceeded,
 the blocking operation mode is lifted and the heat pump is put into enhanced operation mode.
 
-![image](/img/webinterface/energy_management/wem2-heating3.jpg)
+<Screenshot id="energy_management/heating_blocking" alt="Settings for the blocking operation" />
 
 At most, the sum of the configured hours for enhanced and blocking
 operation can correspond to the set control period. In this case, the heat pump is never in normal operation.
 
 ## Temperature Heating Curve
 
-![image](/img/webinterface/energy_management/wem2-heating-curve.png)
+<Screenshot id="energy_management/heating_curve" alt="Settings of the temperature heating curve" />
 
 The temperature heating curve allows the number of hours for extended and blocking operation to be automatically adjusted based on the daily average outside temperature. Two temperature endpoints are used: 20 °C (warm) and -10 °C (cold). The number of hours is linearly interpolated between these two endpoints based on the current daily average temperature.
 
@@ -72,7 +72,7 @@ Instead of selecting scattered individual time slots, contiguous blocks are chos
 The graph does not take into account the activation of enhanced operation mode in case of
 PV excess, but only the time-based control.
 
-![image](/img/webinterface/energy_management/wem2-heating4.jpg)
+<Screenshot id="energy_management/heating_status" alt="Price-based heating plan and heating status" />
 
 ## §14a EnWG
 

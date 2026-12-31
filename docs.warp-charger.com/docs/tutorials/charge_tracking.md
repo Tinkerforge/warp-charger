@@ -57,19 +57,17 @@ Die Benutzer können unter `Benutzer` -> `Benutzerverwaltung` bearbeitet werden.
 
 Weitere Informationen hierzu gibt es in der Webinterface-Dokumentation: [Benutzerverwaltung](/webinterface/users/user_management.md)
 
-![image](/img/tutorials/charge_tracking/user_configuration.png)
+<Screenshot id="users/overview" alt="Benutzerverwaltung" />
 
 Im Screenshot haben wir die Ladefreigabe aktiviert. Mit aktivierter Ladefreigabe
 muss eine Ladung ist erst per NFC freigegeben werden bevor die Wallbox
 die Ladung startet.
 
-Außerdem wurde zusätzlich zu den vorangelegten Benutzern einen "Doku-Nutzer"
-hinzugefügt der im auf 16A Ladestrom begrenzt ist.
-Dafür einfach auf das "+" unten rechts klicken und einen
+Um einen weiteren Benutzer hinzuzufügen, einfach auf das "+" unten rechts klicken und einen
 Benutzernamen, einen Anzeigenamen und den maximalen Ladestrom für diesen Nutzer
-eintragen.
+eintragen. Im Beispiel wird die Benutzerin "Clara" angelegt, deren Ladestrom auf 16 A begrenzt ist.
 
-![image](/img/tutorials/charge_tracking/user_configuration_2.png)
+<Screenshot id="users/add" alt="Hinzufügen eines Benutzers" />
 
 Hier können dem Benutzer außerdem NFC-Tags zugeordnet werden.
 Die WARP Charger unterstützen dabei die NFC Kartentypen
@@ -80,15 +78,15 @@ Es können beliebige NFC-Tags von den unterstützten Typen angelernt werden
 
 Zum Hinzufügen eines NFC-Tags wieder auf das "+" unten rechts klicken.
 
-![image](/img/tutorials/charge_tracking/nfc_configuration.png)
+<Screenshot id="users/add_tag" alt="Hinzufügen eines NFC-Tags" />
 
 Im Tag-hinzufügen-Fenster werden die zuletzt erkannten NFC-Tags angezeigt.
 D.h. man kann zum Anlernen eines Tags einfach das Tag vor der Konfiguration
 einmal an die Wallbox halten um es dann hier auszuwählen.
 
-Im Beispiel ordnen wir dem "Doku-Nutzer" ein NFC-Forum-Typ2-Tag zu.
+Im Beispiel ist der Benutzerin "Anna" ein NFC-Forum-Typ-2-Tag zugeordnet.
 
-![image](/img/tutorials/charge_tracking/nfc_configuration_done.png)
+<Screenshot id="users/edit" alt="Bearbeiten eines Benutzers mit NFC-Tag und Fahrzeug" />
 
 Nach dem Hinzufügen muss noch gespeichert werden und danach kennt die
 Wallbox einen neuen Benutzer der auch vom Ladelogbuch genutzt wird.
@@ -102,7 +100,7 @@ werden. Außerdem kann das erzeugte Dokument vorgefiltert werden, um
 beispielsweise nur Ladevorgänge eines bestimmten Benutzers in einem
 festgelegten Zeitraum zu erhalten.
 
-![image](/img/tutorials/charge_tracking/charge_tracker_export.png)
+<Screenshot id="wallbox/charge_tracker_download" alt="Ladelog als PDF mit Briefkopf herunterladen" />
 
 Werden die Ladevorgänge als PDF heruntergeladen, so kann zusätzlich ein
 Briefkopf angegeben werden. Dieser kann maximal 6 Zeilen zu je 50
@@ -135,6 +133,6 @@ Feldtrenner ist ein Komma, die Datei wird UTF-8 kodiert.
 Weiter unten auf der `Ladetracker`-Unterseite können die letzten 30
 Ladevorgänge auch direkt eingesehen werden.
 
-![image](/img/tutorials/charge_tracking/charge_tracker_records.png)
+<Screenshot id="wallbox/charge_tracker_records" alt="Aufgezeichnete Ladevorgänge" />
 
 Weitere Informationen hierzu gibt es in der Webinterface-Dokumentation: [Ladetracker](/webinterface/wallbox/charge_tracker.md)

@@ -37,7 +37,7 @@ EEBUS definiert verschiedene Use Cases für unterschiedliche Anwendungsbereiche.
 
 Die EEBUS-Schnittstelle wird über die Seite **EEBUS** im Webinterface konfiguriert.
 
-![image](/img/interfaces/eebus/eebus.png)
+<Screenshot id="interfaces/eebus" alt="EEBUS-Einstellungen" />
 
 ### SKI (Subject Key Identifier)
 
@@ -57,7 +57,7 @@ EEBUS-Geräte müssen sich gegenseitig vertrauen, bevor sie kommunizieren könne
 
 Über den "+"-Button können neue Geräte hinzugefügt werden.
 
-![image](/img/interfaces/eebus/eebus_add.png)
+<Screenshot id="interfaces/eebus_add" alt="Hinzufügen eines EEBUS-Geräts" />
 
 Falls ein Gerät nicht automatisch erkannt wird, ist es möglich die SKI und Adresse/Port/WSS-Pfad manuell anzugeben. Einem hinzugefügten Gerät wird standardmäßig vertraut.
 
