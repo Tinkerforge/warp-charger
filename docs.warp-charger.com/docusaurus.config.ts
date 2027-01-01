@@ -71,6 +71,7 @@ const config: Config = {
   ],
 
   plugins: [
+    ['./src/plugins/searchIndex.js', {current: [CURRENT_CHARGER, CURRENT_WEM, 'warp4_stand']}],
     [
       '@docusaurus/plugin-client-redirects',
       {
@@ -109,43 +110,6 @@ const config: Config = {
   themeConfig: {
     colorMode: {
       respectPrefersColorScheme: true,
-    },
-    algolia: {
-      // The application ID provided by Algolia
-      appId: 'WDTZV3KHAX',
-
-      // Public API key: it is safe to commit it
-      apiKey: '7e97a190bd91b4399f37ba2a3f42f3f4',
-
-      indexName: 'warp-charger',
-
-      // Optional: see doc section below
-      contextualSearch: true,
-
-      // The stable alias paths (/docs/warp_charger, /docs/warp_energy_manager,
-      // /docs/warp4_charger) are served as static client-side redirect pages, not
-      // as SPA routes. A search result pointing at one of them must therefore be
-      // opened with a full page load (window.location) so the redirect HTML runs;
-      // a normal history.push would render "page not found". Matching these paths
-      // here makes DocSearch navigate to them via window.location instead.
-      externalUrlRegex: '/docs/(warp_charger|warp_energy_manager|warp4_charger)/',
-
-      // Optional: Replace parts of the item URLs from Algolia. Useful when using the same search index for multiple deployments using a different baseUrl. You can use regexp or string in the `from` param. For example: localhost:3000 vs myCompany.com/docs
-//      replaceSearchResultPathname: {
-//	     from: '/docs/', // or as RegExp: /\/docs\//
-//        to: '/',
-//      },
-
-      // Optional: Algolia search parameters
-//      searchParameters: {},
-
-      // Optional: path for search page that enabled by default (`false` to disable it)
-      searchPagePath: 'search',
-
-      // Optional: whether the insights feature is enabled or not on Docsearch (`false` by default)
-//      insights: false,
-
-      //... other Algolia params
     },
     // Replace with your project's social card
     // image: '',

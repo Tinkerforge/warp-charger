@@ -24,6 +24,11 @@ $ npm run build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
+### Search
+
+The search runs in the browser, without an external service. `src/plugins/searchIndex.js` writes all headings and texts to `search-index/pages.json` during the build, `src/theme/SearchBar` loads this file when the search is opened.
+`npm run start` uses the index of the last build, so run `npm run build` once before testing the search with it.
+
 ### Screenshots
 
 The screenshots of the web interface are made with emulated devices, for German and English and for light and dark mode.
